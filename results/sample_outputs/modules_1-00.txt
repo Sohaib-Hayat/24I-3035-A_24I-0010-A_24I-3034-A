@@ -1,0 +1,52 @@
+Module A on case 1-00 (tier S, scenario 1)
+  crates 13, capacity 60
+  knapsack DP : value 558, weight 60, crates [1, 3, 6, 7, 8, 9, 11, 12]
+  greedy ratio: value 530, weight 54 (95.0% of optimum)
+  claim cargo_opt 558 -> MATCH
+
+Module B on case 1-00 (tier S, scenario 1)
+  target 10: cheapest cost 73 via [0, 1, 10]; fewest roads cost 73 via [0, 1, 10]
+  target 6: cheapest cost 128 via [0, 1, 4, 2, 6]; fewest roads cost 137 via [0, 1, 2, 6]
+  target 1: cheapest cost 42 via [0, 1]; fewest roads cost 42 via [0, 1]
+  with ALL waves closed: 2 of 11 locations reachable; target 10 UNREACHABLE
+
+Module C on case 1-00 (tier S, scenario 1)
+  windows 13
+  most windows (earliest finish): 5 -> [10, 12, 6, 7, 11]
+  most value (weighted DP)      : 345 with 5 windows -> [10, 12, 6, 7, 11]
+  value-greedy baseline          : 304 (88.1%)
+  claims count 5 value 345 -> MATCH
+
+Module D on case 1-00 (tier S, scenario 1)
+  alarms 34; first releases (tick, alarm_id): [(0, 3), (1, 4), (2, 5), (3, 7), (4, 8), (5, 9), (6, 11), (7, 10), (8, 14), (9, 13)]
+  mean wait 5.24, max wait 27, max backlog 12, last tick 33
+
+Module E on case 1-00 (tier S, scenario 1)
+  pattern 0 (len 2): 7 occurrences [22, 65, 157, 169, 180, 403, 472] (stored count 7)
+  pattern 1 (len 4): 1 occurrences [10] (stored count 1)
+  pattern 2 (len 8): 7 occurrences [20, 63, 155, 167, 178, 401, 470] (stored count 7)
+  pattern 3 (len 12): 1 occurrences [398] (stored count 1)
+  pattern 4 (len 20): 1 occurrences [344] (stored count 1)
+  pattern 5 (len 40): 0 occurrences [] (stored count 0)
+  edit distance 1 (edit_bound 1); script: R25
+  Huffman: 2308 bits vs fixed 6-bit 2880 bits (80.1%), 37 distinct symbols
+
+Module F on case 1-00 (tier S, scenario 1)
+  Kruskal: 10 roads, cable 365 (Prim 365)
+  all waves closed: links 2 of 11 locations, cable 45
+
+Module G on case 1-00 (tier S, scenario 1)
+  chain of 5 matrices: optimum 1050210, left-to-right 1610775 (1.53x)
+  bracketing: ((A1 (A2 (A3 A4))) A5)
+  drum L=8: best price 33 with pieces [8]; greedy 26
+  claim drum_opt 33 -> MATCH
+
+Module H on case 1-00 (tier S, scenario 1)
+  safety: 9 switches, 40 rules -> satisfiable, ON = [2, 5, 6, 7]
+  rations: target 1280 -> items [0, 5, 9]
+  tour over 5 sites: length 2990 by held-karp (exact) (planted 3114)
+  sensors: k=3 -> cover of 3: [5, 7, 10]; 2-approx gives 6 nodes
+
+Module I on case 1-00 (tier S, scenario 1)
+  closest sites: 0 (686, 105) and 2 (728, 85), squared distance 2164
+  serial product: 56-digit x 48-digit = 104 digits, starts 87550842193572041547..., ends ...51060913001271180490

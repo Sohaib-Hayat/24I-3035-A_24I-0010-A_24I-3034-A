@@ -1,0 +1,5 @@
+Module B on case 4-48 (tier X, scenario 1)
+  target 258: cheapest cost 59 via [0, 362, 278, 1071, 847, 1123, 2015, 980, 1941, 680, 792, 177, ... (39 total)]; fewest roads cost 187 via [0, 1352, 87, 258]
+  target 80: cheapest cost 11428 via [0, 362, 278, 1071, 847, 1123, 2015, 980, 1941, 680, 792, 177, ... (943 total)]; fewest roads cost 12862 via [0, 1352, 87, 258, 1327, 1674, 351, 13, 1790, 609, 645, 952, ... (885 total)]
+  target 1298: cheapest cost 10846 via [0, 362, 278, 1071, 847, 1123, 2015, 980, 1941, 680, 792, 177, ... (895 total)]; fewest roads cost 12235 via [0, 1352, 87, 258, 1327, 1674, 351, 13, 1790, 609, 645, 952, ... (839 total)]
+  with ALL waves closed: 151 of 2055 locations reachable; target 258 cost 59

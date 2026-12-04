@@ -1,0 +1,49 @@
+Module A on case 1-46 (tier X, scenario 5)
+  crates 3000, capacity 5133
+  knapsack DP : value 33541, weight 5133, crates [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, ... (1196 total)]
+  greedy ratio: value 33519, weight 5129 (99.9% of optimum)
+
+Module B on case 1-46 (tier X, scenario 5)
+  target 890: cheapest cost 18515 via [0, 1, 3, 5, 6, 8, 10, 12, 13, 14, 16, 17, ... (570 total)]; fewest roads cost 18813 via [0, 1, 3, 5, 6, 8, 10, 12, 13, 14, 16, 17, ... (564 total)]
+  target 185: cheapest cost 4026 via [0, 1, 3, 5, 6, 8, 10, 12, 13, 14, 16, 17, ... (122 total)]; fewest roads cost 4066 via [0, 1, 3, 5, 6, 8, 10, 12, 13, 14, 16, 17, ... (122 total)]
+  target 873: cheapest cost 18270 via [0, 1, 3, 5, 6, 8, 10, 12, 13, 14, 16, 17, ... (562 total)]; fewest roads cost 18585 via [0, 1, 3, 5, 6, 8, 10, 12, 13, 14, 16, 17, ... (556 total)]
+  with ALL waves closed: 1 of 1575 locations reachable; target 890 UNREACHABLE
+
+Module C on case 1-46 (tier X, scenario 5)
+  windows 1652
+  most windows (earliest finish): 46 -> [1037, 177, 631, 1081, 462, 214, 580, 608, 986, 1536, 1639, 594, ... (46 total)]
+  most value (weighted DP)      : 2752 with 39 windows -> [1511, 1081, 221, 214, 580, 608, 992, 1536, 1639, 594, 991, 576, ... (39 total)]
+  value-greedy baseline          : 1564 (56.8%)
+
+Module D on case 1-46 (tier X, scenario 5)
+  alarms 2778; first releases (tick, alarm_id): [(0, 1), (1, 3), (2, 5), (3, 7), (4, 10), (5, 4), (6, 2), (7, 14), (8, 15), (9, 8)]
+  mean wait 582.19, max wait 2480, max backlog 1165, last tick 2777
+
+Module E on case 1-46 (tier X, scenario 5)
+  pattern 0 (len 2): 37 occurrences [27, 1351, 1437, 1489, 1665, 2189, 3147, 3406, ... (37 total)] (stored count 37)
+  pattern 1 (len 4): 10 occurrences [3480, 4439, 6545, 12690, 14050, 15349, 16274, 17716, ... (10 total)] (stored count 10)
+  pattern 2 (len 8): 19 occurrences [124, 438, 598, 1029, 3175, 6283, 6337, 9099, ... (19 total)] (stored count 19)
+  pattern 3 (len 12): 1 occurrences [4078] (stored count 1)
+  pattern 4 (len 20): 1 occurrences [15865] (stored count 1)
+  pattern 5 (len 40): 0 occurrences [] (stored count 0)
+  edit distance 26 (edit_bound 26); script: I17 I19 D21 I47 I56 R75 D82 D87 R92 D100 R112 I127 D129 D166 R188 R229 R236 I238 I241 R245 R248 D269 D275 R285 D289 I292
+  Huffman: 100791 bits vs fixed 6-bit 122556 bits (82.2%), 38 distinct symbols
+
+Module F on case 1-46 (tier X, scenario 5)
+  Kruskal: 1574 roads, cable 77860 (Prim 77860)
+  all waves closed: links 1 of 1575 locations, cable 0
+
+Module G on case 1-46 (tier X, scenario 5)
+  chain of 297 matrices: optimum 1491946, left-to-right 62211492 (41.70x)
+  bracketing: ((A1 (A2 (A3 (A4 (A5 (A6 (A7 (A8 (A9 (A10 (A11 (A12 (A13 (A14 (A15 (A16 (A17 A18))))))))))))))))) ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((A19 A20) A21) A2...
+  drum L=1523: best price 12938 with pieces [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, ... (762 total)]; greedy 12938
+
+Module H on case 1-46 (tier X, scenario 5)
+  safety: 22 switches, 123 rules -> satisfiable, ON = [1, 3, 4, 5, 6, 9, 12, 14, 18, 22]
+  rations: target 8057 -> items [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 12, 13, ... (18 total)]
+  tour over 353 sites: length 19062 by nn+2opt (heuristic) (planted 21364)
+  sensors: k=90 -> cover of 69: [1, 3, 5, 6, 9, 12, 15, 16, 17, 19, 20, 23, ... (69 total)]; 2-approx gives 120 nodes
+
+Module I on case 1-46 (tier X, scenario 5)
+  closest sites: 154 (427, 561) and 255 (428, 558), squared distance 10
+  serial product: 12000-digit x 12000-digit = 23999 digits, starts 10034955470606754615..., ends ...68354832932244703088

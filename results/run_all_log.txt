@@ -1,0 +1,1292 @@
+start 23:18:28
+data source : data\master_v1
+version     : master_release_v1
+sha256      : 44ea4c6504689f5490bcccefc06919c1951472f93b4c0bf649917437a46dc359 (all 20 tables, concatenated in name order)
+CHECKSUMS.txt: 20 of 20 files match
+cases       : 3622
+tier S: 1429 cases; sample(N=20, s=35) = [1-00, 1-07, 1-14, 2-01, 2-08, 2-15, 3-02, 3-09, ... (20 total)]
+tier M: 1461 cases; sample(N=20, s=35) = [1-20, 1-27, 1-34, 2-21, 2-28, 2-35, 3-22, 3-29, ... (20 total)]
+tier L:  440 cases; sample(N=6, s=35) = ['1-40', '2-41', '3-42', '4-43', '6-44', '7-45']
+tier X:  292 cases; sample(N=8, s=35) = ['1-46', '2-49', '4-48', '7-47', '9-46', '10-49', '12-48', '14-47']
+  trap46          1-46
+  trap47          7-47
+  trap48          4-48
+  trap49          2-49
+  campaign        ['1-00', '1-34', '1-40', '2-41', '7-47', '4-48']
+  module_samples  ['1-00', '1-27', '1-46']
+  sat_cases       ['1-07', '2-15', '3-02', '3-22', '2-28', '4-43']
+  huffman_cases   ['4-17', '2-35', '7-47', '1-14', '2-49']
+  cover_cases     ['1-34', '2-41', '7-45', '4-48']
+  large_cases     ['1-40', '7-45', '4-48']
+  queue_cases     ['1-14', '2-21', '2-41', '2-49']
+  chain_cases     ['1-00', '2-35', '2-41']
+  tour_cases      ['1-40', '1-46']
+Module A on case 1-00 (tier S, scenario 1)
+  crates 13, capacity 60
+  knapsack DP : value 558, weight 60, crates [1, 3, 6, 7, 8, 9, 11, 12]
+  greedy ratio: value 530, weight 54 (95.0% of optimum)
+  claim cargo_opt 558 -> MATCH
+
+Module B on case 1-00 (tier S, scenario 1)
+  target 10: cheapest cost 73 via [0, 1, 10]; fewest roads cost 73 via [0, 1, 10]
+  target 6: cheapest cost 128 via [0, 1, 4, 2, 6]; fewest roads cost 137 via [0, 1, 2, 6]
+  target 1: cheapest cost 42 via [0, 1]; fewest roads cost 42 via [0, 1]
+  with ALL waves closed: 2 of 11 locations reachable; target 10 UNREACHABLE
+
+Module C on case 1-00 (tier S, scenario 1)
+  windows 13
+  most windows (earliest finish): 5 -> [10, 12, 6, 7, 11]
+  most value (weighted DP)      : 345 with 5 windows -> [10, 12, 6, 7, 11]
+  value-greedy baseline          : 304 (88.1%)
+  claims count 5 value 345 -> MATCH
+
+Module D on case 1-00 (tier S, scenario 1)
+  alarms 34; first releases (tick, alarm_id): [(0, 3), (1, 4), (2, 5), (3, 7), (4, 8), (5, 9), (6, 11), (7, 10), (8, 14), (9, 13)]
+  mean wait 5.24, max wait 27, max backlog 12, last tick 33
+
+Module E on case 1-00 (tier S, scenario 1)
+  pattern 0 (len 2): 7 occurrences [22, 65, 157, 169, 180, 403, 472] (stored count 7)
+  pattern 1 (len 4): 1 occurrences [10] (stored count 1)
+  pattern 2 (len 8): 7 occurrences [20, 63, 155, 167, 178, 401, 470] (stored count 7)
+  pattern 3 (len 12): 1 occurrences [398] (stored count 1)
+  pattern 4 (len 20): 1 occurrences [344] (stored count 1)
+  pattern 5 (len 40): 0 occurrences [] (stored count 0)
+  edit distance 1 (edit_bound 1); script: R25
+  Huffman: 2308 bits vs fixed 6-bit 2880 bits (80.1%), 37 distinct symbols
+
+Module F on case 1-00 (tier S, scenario 1)
+  Kruskal: 10 roads, cable 365 (Prim 365)
+  all waves closed: links 2 of 11 locations, cable 45
+
+Module G on case 1-00 (tier S, scenario 1)
+  chain of 5 matrices: optimum 1050210, left-to-right 1610775 (1.53x)
+  bracketing: ((A1 (A2 (A3 A4))) A5)
+  drum L=8: best price 33 with pieces [8]; greedy 26
+  claim drum_opt 33 -> MATCH
+
+Module H on case 1-00 (tier S, scenario 1)
+  safety: 9 switches, 40 rules -> satisfiable, ON = [2, 5, 6, 7]
+  rations: target 1280 -> items [0, 5, 9]
+  tour over 5 sites: length 2990 by held-karp (exact) (planted 3114)
+  sensors: k=3 -> cover of 3: [5, 7, 10]; 2-approx gives 6 nodes
+
+Module I on case 1-00 (tier S, scenario 1)
+  closest sites: 0 (686, 105) and 2 (728, 85), squared distance 2164
+  serial product: 56-digit x 48-digit = 104 digits, starts 87550842193572041547..., ends ...51060913001271180490
+
+Module A on case 1-27 (tier M, scenario 4)
+  crates 81, capacity 324
+  knapsack DP : value 2671, weight 324, crates [1, 2, 4, 5, 11, 13, 15, 18, 19, 20, 22, 24, ... (37 total)]
+  greedy ratio: value 2667, weight 323 (99.9% of optimum)
+
+Module B on case 1-27 (tier M, scenario 4)
+  target 46: cheapest cost 70 via [0, 7, 21, 46]; fewest roads cost 70 via [0, 7, 21, 46]
+  target 16: cheapest cost 45 via [0, 7, 36, 16]; fewest roads cost 72 via [0, 14, 16]
+  target 45: cheapest cost 60 via [0, 7, 36, 45]; fewest roads cost 65 via [0, 2, 43, 45]
+  with ALL waves closed: 43 of 50 locations reachable; target 46 cost 70
+
+Module C on case 1-27 (tier M, scenario 4)
+  windows 289
+  most windows (earliest finish): 25 -> [147, 142, 1, 48, 62, 239, 247, 167, 52, 23, 196, 157, ... (25 total)]
+  most value (weighted DP)      : 1531 with 23 windows -> [147, 142, 97, 48, 62, 224, 247, 160, 23, 110, 27, 258, ... (23 total)]
+  value-greedy baseline          : 890 (58.1%)
+
+Module D on case 1-27 (tier M, scenario 4)
+  alarms 598; first releases (tick, alarm_id): [(0, 2), (1, 5), (2, 6), (3, 7), (4, 9), (5, 4), (6, 11), (7, 12), (8, 14), (9, 18)]
+  mean wait 113.47, max wait 536, max backlog 247, last tick 597
+
+Module E on case 1-27 (tier M, scenario 4)
+  pattern 0 (len 2): 66 occurrences [64, 89, 206, 253, 296, 330, 382, 1134, ... (66 total)] (stored count 66)
+  pattern 1 (len 4): 1 occurrences [2999] (stored count 1)
+  pattern 2 (len 8): 1 occurrences [3801] (stored count 1)
+  pattern 3 (len 12): 1 occurrences [5912] (stored count 1)
+  pattern 4 (len 20): 1 occurrences [4401] (stored count 1)
+  pattern 5 (len 40): 0 occurrences [] (stored count 0)
+  edit distance 7 (edit_bound 9); script: D8 I11 D16 D38 D49 R51 I58
+  Huffman: 35641 bits vs fixed 6-bit 42954 bits (83.0%), 38 distinct symbols
+
+Module F on case 1-27 (tier M, scenario 4)
+  Kruskal: 49 roads, cable 1339 (Prim 1339)
+  all waves closed: links 43 of 50 locations, cable 1436
+
+Module G on case 1-27 (tier M, scenario 4)
+  chain of 33 matrices: optimum 203523, left-to-right 5295144 (26.02x)
+  bracketing: ((A1 (A2 (A3 (A4 (A5 (A6 (A7 (A8 (A9 (A10 (A11 (A12 (A13 (A14 (A15 (A16 (A17 (A18 (A19 (A20 (A21 (A22 (A23 (A24 (A25 A26))))))))))))))))))))))))) ((((((A27 A28) A29) A30) A31) A32) A33))
+  drum L=126: best price 1386 with pieces [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, ... (63 total)]; greedy 1386
+
+Module H on case 1-27 (tier M, scenario 4)
+  safety: 49 switches, 207 rules -> satisfiable, ON = [1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, ... (30 total)]
+  rations: target 381 -> items [2, 10, 16]
+  tour over 14 sites: length 4062 by held-karp (exact) (planted 8740)
+  sensors: k=14 -> cover of 13: [2, 3, 4, 6, 7, 11, 12, 15, 16, 22, 26, 27, ... (13 total)]; 2-approx gives 18 nodes
+
+Module I on case 1-27 (tier M, scenario 4)
+  closest sites: 0 (785, 307) and 6 (742, 312), squared distance 1874
+  serial product: 328-digit x 320-digit = 647 digits, starts 90283329012582464435..., ends ...88745669505439350794
+
+Module A on case 1-46 (tier X, scenario 5)
+  crates 3000, capacity 5133
+  knapsack DP : value 33541, weight 5133, crates [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, ... (1196 total)]
+  greedy ratio: value 33519, weight 5129 (99.9% of optimum)
+
+Module B on case 1-46 (tier X, scenario 5)
+  target 890: cheapest cost 18515 via [0, 1, 3, 5, 6, 8, 10, 12, 13, 14, 16, 17, ... (570 total)]; fewest roads cost 18813 via [0, 1, 3, 5, 6, 8, 10, 12, 13, 14, 16, 17, ... (564 total)]
+  target 185: cheapest cost 4026 via [0, 1, 3, 5, 6, 8, 10, 12, 13, 14, 16, 17, ... (122 total)]; fewest roads cost 4066 via [0, 1, 3, 5, 6, 8, 10, 12, 13, 14, 16, 17, ... (122 total)]
+  target 873: cheapest cost 18270 via [0, 1, 3, 5, 6, 8, 10, 12, 13, 14, 16, 17, ... (562 total)]; fewest roads cost 18585 via [0, 1, 3, 5, 6, 8, 10, 12, 13, 14, 16, 17, ... (556 total)]
+  with ALL waves closed: 1 of 1575 locations reachable; target 890 UNREACHABLE
+
+Module C on case 1-46 (tier X, scenario 5)
+  windows 1652
+  most windows (earliest finish): 46 -> [1037, 177, 631, 1081, 462, 214, 580, 608, 986, 1536, 1639, 594, ... (46 total)]
+  most value (weighted DP)      : 2752 with 39 windows -> [1511, 1081, 221, 214, 580, 608, 992, 1536, 1639, 594, 991, 576, ... (39 total)]
+  value-greedy baseline          : 1564 (56.8%)
+
+Module D on case 1-46 (tier X, scenario 5)
+  alarms 2778; first releases (tick, alarm_id): [(0, 1), (1, 3), (2, 5), (3, 7), (4, 10), (5, 4), (6, 2), (7, 14), (8, 15), (9, 8)]
+  mean wait 582.19, max wait 2480, max backlog 1165, last tick 2777
+
+Module E on case 1-46 (tier X, scenario 5)
+  pattern 0 (len 2): 37 occurrences [27, 1351, 1437, 1489, 1665, 2189, 3147, 3406, ... (37 total)] (stored count 37)
+  pattern 1 (len 4): 10 occurrences [3480, 4439, 6545, 12690, 14050, 15349, 16274, 17716, ... (10 total)] (stored count 10)
+  pattern 2 (len 8): 19 occurrences [124, 438, 598, 1029, 3175, 6283, 6337, 9099, ... (19 total)] (stored count 19)
+  pattern 3 (len 12): 1 occurrences [4078] (stored count 1)
+  pattern 4 (len 20): 1 occurrences [15865] (stored count 1)
+  pattern 5 (len 40): 0 occurrences [] (stored count 0)
+  edit distance 26 (edit_bound 26); script: I17 I19 D21 I47 I56 R75 D82 D87 R92 D100 R112 I127 D129 D166 R188 R229 R236 I238 I241 R245 R248 D269 D275 R285 D289 I292
+  Huffman: 100791 bits vs fixed 6-bit 122556 bits (82.2%), 38 distinct symbols
+
+Module F on case 1-46 (tier X, scenario 5)
+  Kruskal: 1574 roads, cable 77860 (Prim 77860)
+  all waves closed: links 1 of 1575 locations, cable 0
+
+Module G on case 1-46 (tier X, scenario 5)
+  chain of 297 matrices: optimum 1491946, left-to-right 62211492 (41.70x)
+  bracketing: ((A1 (A2 (A3 (A4 (A5 (A6 (A7 (A8 (A9 (A10 (A11 (A12 (A13 (A14 (A15 (A16 (A17 A18))))))))))))))))) ((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((((A19 A20) A21) A2...
+  drum L=1523: best price 12938 with pieces [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, ... (762 total)]; greedy 12938
+
+Module H on case 1-46 (tier X, scenario 5)
+  safety: 22 switches, 123 rules -> satisfiable, ON = [1, 3, 4, 5, 6, 9, 12, 14, 18, 22]
+  rations: target 8057 -> items [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 12, 13, ... (18 total)]
+  tour over 353 sites: length 19062 by nn+2opt (heuristic) (planted 21364)
+  sensors: k=90 -> cover of 69: [1, 3, 5, 6, 9, 12, 15, 16, 17, 19, 20, 23, ... (69 total)]; 2-approx gives 120 nodes
+
+Module I on case 1-46 (tier X, scenario 5)
+  closest sites: 154 (427, 561) and 255 (428, 558), squared distance 10
+  serial product: 12000-digit x 12000-digit = 23999 digits, starts 10034955470606754615..., ends ...68354832932244703088
+
+==============================================================================
+LIFELINE seven-day campaign  case 1-00  tier S  scenario 1  V=11 E=15 crates=13 windows=13 alarms=34
+targets [10, 6, 1], capacity 60, waves {0: 3, 1: 1, 2: 2, 3: 1, 4: 1}
+==============================================================================
+
+Day 1 - Normal
+  INPUT     destination 10; closed roads: 0 ; minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 11 of 11
+            cheapest (Dijkstra): cost 73 via 0 -> 1 -> 10
+            fewest roads (BFS) : cost 73 via 0 -> 1 -> 10
+  CABLE     Kruskal: 10 roads, cable cost 365, links 11 locations (Prim baseline cost 365)
+  LOAD      DP: value 558, weight 60/60, 8 crates [Food 3, Water 2, Medicine 1, Tool 2]
+            greedy baseline: value 530 (95.0% of DP)
+  WINDOWS   11 available; most windows: 5 (EF greedy); most value: 345 with 5 windows (DP); value-greedy baseline: 304
+  ALARMS    34 alarms released over ticks 0..33; mean wait 5.2 ticks, max wait 27, priority>=9 mean wait 0.0, max backlog 12
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0001 (Prim 0.0001) | load 0.0001 (greedy 0.0000) | windows 0.0001 (greedy 0.0000) | queue 0.0001 (scan 0.0001)
+  CHECKS    11/11 passed
+
+Day 2 - Storm
+  INPUT     destination 6; closed roads: 3 (3,4,8); minutes x1.5; penalties as given; value multipliers {'Tool': 'x2'}; extra alarms [9]
+  ROUTE     reachable locations 10 of 11
+            cheapest (Dijkstra): cost 225 via 0 -> 8 -> 7 -> 6
+            fewest roads (BFS) : cost 225 via 0 -> 8 -> 7 -> 6
+  CABLE     Kruskal: 9 roads, cable cost 408, links 10 locations (Prim baseline cost 408)
+  LOAD      DP: value 699, weight 60/60, 8 crates [Food 3, Water 2, Medicine 1, Tool 2]
+            greedy baseline: value 671 (96.0% of DP)
+  WINDOWS   10 available; most windows: 5 (EF greedy); most value: 345 with 5 windows (DP); value-greedy baseline: 304
+  ALARMS    35 alarms released over ticks 0..34; mean wait 6.1 ticks, max wait 28, priority>=9 mean wait 0.0, max backlog 13; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0001 (Prim 0.0001) | load 0.0001 (greedy 0.0000) | windows 0.0001 (greedy 0.0000) | queue 0.0001 (scan 0.0001)
+  CHECKS    11/11 passed
+
+Day 3 - Food shortage
+  INPUT     destination 1; closed roads: 1 (5); minutes as given; penalties as given; value multipliers {'Food': 'x2'}; extra alarms none
+  ROUTE     reachable locations 11 of 11
+            cheapest (Dijkstra): cost 42 via 0 -> 1
+            fewest roads (BFS) : cost 42 via 0 -> 1
+  CABLE     Kruskal: 10 roads, cable cost 365, links 11 locations (Prim baseline cost 365)
+  LOAD      DP: value 802, weight 58/60, 7 crates [Food 4, Water 1, Tool 2]
+            greedy baseline: value 780 (97.3% of DP)
+  WINDOWS   10 available; most windows: 4 (EF greedy); most value: 202 with 3 windows (DP); value-greedy baseline: 202
+  ALARMS    34 alarms released over ticks 0..33; mean wait 5.2 ticks, max wait 27, priority>=9 mean wait 0.0, max backlog 12
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0001 (Prim 0.0001) | load 0.0001 (greedy 0.0000) | windows 0.0001 (greedy 0.0000) | queue 0.0001 (scan 0.0001)
+  CHECKS    11/11 passed
+
+Day 4 - Dangerous area
+  INPUT     destination 10; closed roads: 2 (1,10); minutes as given; penalties doubled if >= 2; value multipliers none; extra alarms none
+  ROUTE     reachable locations 11 of 11
+            cheapest (Dijkstra): cost 79 via 0 -> 1 -> 10
+            fewest roads (BFS) : cost 79 via 0 -> 1 -> 10
+  CABLE     Kruskal: 10 roads, cable cost 382, links 11 locations (Prim baseline cost 382)
+  LOAD      DP: value 558, weight 60/60, 8 crates [Food 3, Water 2, Medicine 1, Tool 2]
+            greedy baseline: value 530 (95.0% of DP)
+  WINDOWS   10 available; most windows: 4 (EF greedy); most value: 270 with 4 windows (DP); value-greedy baseline: 270
+  ALARMS    34 alarms released over ticks 0..33; mean wait 5.2 ticks, max wait 27, priority>=9 mean wait 0.0, max backlog 12
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0001 (Prim 0.0001) | load 0.0001 (greedy 0.0000) | windows 0.0001 (greedy 0.0000) | queue 0.0001 (scan 0.0001)
+  CHECKS    11/11 passed
+
+Day 5 - Medical emergency
+  INPUT     destination 6; closed roads: 1 (9); minutes as given; penalties as given; value multipliers {'Medicine': 'x3'}; extra alarms [10]
+  ROUTE     reachable locations 11 of 11
+            cheapest (Dijkstra): cost 128 via 0 -> 1 -> 4 -> 2 -> 6
+            fewest roads (BFS) : cost 137 via 0 -> 1 -> 2 -> 6
+  CABLE     Kruskal: 10 roads, cable cost 403, links 11 locations (Prim baseline cost 403)
+  LOAD      DP: value 736, weight 60/60, 8 crates [Food 3, Water 2, Medicine 1, Tool 2]
+            greedy baseline: value 708 (96.2% of DP)
+  WINDOWS   11 available; most windows: 4 (EF greedy); most value: 306 with 4 windows (DP); value-greedy baseline: 265
+  ALARMS    35 alarms released over ticks 0..34; mean wait 6.1 ticks, max wait 28, priority>=9 mean wait 0.0, max backlog 13; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0001 (Prim 0.0001) | load 0.0001 (greedy 0.0000) | windows 0.0001 (greedy 0.0000) | queue 0.0001 (scan 0.0001)
+  CHECKS    11/11 passed
+
+Day 6 - Flood
+  INPUT     destination 1; closed roads: 8 (1,2,3,4,5,8,9,10); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 2 of 11
+            cheapest (Dijkstra): cost 42 via 0 -> 1
+            fewest roads (BFS) : cost 42 via 0 -> 1
+  CABLE     Kruskal: 1 roads, cable cost 45, links 2 locations (Prim baseline cost 45)
+  LOAD      DP: value 558, weight 60/60, 8 crates [Food 3, Water 2, Medicine 1, Tool 2]
+            greedy baseline: value 530 (95.0% of DP)
+  WINDOWS   11 available; most windows: 5 (EF greedy); most value: 345 with 5 windows (DP); value-greedy baseline: 304
+  ALARMS    34 alarms released over ticks 0..33; mean wait 5.2 ticks, max wait 27, priority>=9 mean wait 0.0, max backlog 12
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0000 (Prim 0.0000) | load 0.0001 (greedy 0.0000) | windows 0.0001 (greedy 0.0000) | queue 0.0001 (scan 0.0001)
+  CHECKS    11/11 passed
+
+Day 7 - Evacuation
+  INPUT     destination 10; closed roads: 8 (1,2,3,4,5,8,9,10); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 2 of 11
+            destination 10 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 1 roads, cable cost 45, links 2 locations (Prim baseline cost 45)
+  LOAD      none (no loading on day 7)
+  WINDOWS   10 available; most windows: 5 (EF greedy); most value: 345 with 5 windows (DP); value-greedy baseline: 304
+  ALARMS    34 alarms released over ticks 0..33; mean wait 5.2 ticks, max wait 27, priority>=9 mean wait 0.0, max backlog 12
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0000 (Prim 0.0000) | load - | windows 0.0001 (greedy 0.0000) | queue 0.0001 (scan 0.0001)
+  CHECKS    7/7 passed
+
+SUMMARY (primary vs baseline)
+  day  trip  route cost (Dij/BFS)   load value (DP/greedy)   window value (DP/greedy)   queue time s (heap/scan)
+    1  yes   73/73                  558/530                  345/304                    0.0001/0.0001
+    2  yes   225/225                699/671                  345/304                    0.0001/0.0001
+    3  yes   42/42                  802/780                  202/202                    0.0001/0.0001
+    4  yes   79/79                  558/530                  270/270                    0.0001/0.0001
+    5  yes   128/137                736/708                  306/265                    0.0001/0.0001
+    6  yes   42/42                  558/530                  345/304                    0.0001/0.0001
+    7  no    skipped                -                        345/304                    0.0001/0.0001
+
+DIFFICULT SITUATIONS DETECTED
+  - day 7: destination 10 unreachable after closures; trip skipped instead of returning a fake route
+(campaign 1-00 finished in 0.01 s)
+
+==============================================================================
+LIFELINE seven-day campaign  case 1-34  tier M  scenario 5  V=117 E=129 crates=66 windows=154 alarms=717
+targets [9, 83, 39], capacity 322, waves {0: 29, 1: 9, 2: 9}
+==============================================================================
+
+Day 1 - Normal
+  INPUT     destination 9; closed roads: 0 ; minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 117 of 117
+            cheapest (Dijkstra): cost 179 via 0 -> 1 -> 2 -> 3 -> 4 -> 6 -> 7 -> 9
+            fewest roads (BFS) : cost 179 via 0 -> 1 -> 2 -> 3 -> 4 -> 6 -> 7 -> 9
+  CABLE     Kruskal: 116 roads, cable cost 6049, links 117 locations (Prim baseline cost 6049)
+  LOAD      DP: value 2816, weight 321/322, 42 crates [Food 10, Water 6, Medicine 8, Tool 5, Rare 13]
+            greedy baseline: value 2806 (99.6% of DP)
+  WINDOWS   123 available; most windows: 14 (EF greedy); most value: 935 with 13 windows (DP); value-greedy baseline: 739
+  ALARMS    717 alarms released over ticks 0..716; mean wait 123.5 ticks, max wait 630, priority>=9 mean wait 0.2, max backlog 238
+  TIME (s)  route 0.0002 (BF 0.0002) | cable 0.0007 (Prim 0.0005) | load 0.0021 (greedy 0.0002) | windows 0.0010 (greedy 0.0005) | queue 0.0032 (scan 0.0080)
+  CHECKS    11/11 passed
+
+Day 2 - Storm
+  INPUT     destination 83; closed roads: 29 (6,8,13,15,17,25,26,30,31,32...); minutes x1.5; penalties as given; value multipliers {'Tool': 'x2'}; extra alarms [9]
+  ROUTE     reachable locations 7 of 117
+            destination 83 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 6 roads, cable cost 349, links 7 locations (Prim baseline cost 349)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   123 available; most windows: 14 (EF greedy); most value: 933 with 13 windows (DP); value-greedy baseline: 813
+  ALARMS    718 alarms released over ticks 0..717; mean wait 124.3 ticks, max wait 631, priority>=9 mean wait 0.2, max backlog 239; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0000 (BF 0.0001) | cable 0.0003 (Prim 0.0003) | load - | windows 0.0010 (greedy 0.0006) | queue 0.0033 (scan 0.0086)
+  CHECKS    7/7 passed
+
+Day 3 - Food shortage
+  INPUT     destination 39; closed roads: 9 (20,22,24,35,51,57,103,114,117); minutes as given; penalties as given; value multipliers {'Food': 'x2'}; extra alarms none
+  ROUTE     reachable locations 22 of 117
+            destination 39 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 21 roads, cable cost 1233, links 22 locations (Prim baseline cost 1233)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   123 available; most windows: 12 (EF greedy); most value: 768 with 11 windows (DP); value-greedy baseline: 507
+  ALARMS    717 alarms released over ticks 0..716; mean wait 123.5 ticks, max wait 630, priority>=9 mean wait 0.2, max backlog 238
+  TIME (s)  route 0.0000 (BF 0.0001) | cable 0.0004 (Prim 0.0003) | load - | windows 0.0011 (greedy 0.0006) | queue 0.0033 (scan 0.0085)
+  CHECKS    7/7 passed
+
+Day 4 - Dangerous area
+  INPUT     destination 9; closed roads: 9 (2,50,63,68,74,88,97,111,121); minutes as given; penalties doubled if >= 2; value multipliers none; extra alarms none
+  ROUTE     reachable locations 3 of 117
+            destination 9 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 2 roads, cable cost 161, links 3 locations (Prim baseline cost 161)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   123 available; most windows: 13 (EF greedy); most value: 786 with 12 windows (DP); value-greedy baseline: 673
+  ALARMS    717 alarms released over ticks 0..716; mean wait 123.5 ticks, max wait 630, priority>=9 mean wait 0.2, max backlog 238
+  TIME (s)  route 0.0000 (BF 0.0001) | cable 0.0003 (Prim 0.0003) | load - | windows 0.0010 (greedy 0.0006) | queue 0.0034 (scan 0.0094)
+  CHECKS    7/7 passed
+
+Day 5 - Medical emergency
+  INPUT     destination 83; closed roads: 29 (6,8,13,15,17,25,26,30,31,32...); minutes as given; penalties as given; value multipliers {'Medicine': 'x3'}; extra alarms [10]
+  ROUTE     reachable locations 7 of 117
+            destination 83 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 6 roads, cable cost 349, links 7 locations (Prim baseline cost 349)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   124 available; most windows: 14 (EF greedy); most value: 859 with 13 windows (DP); value-greedy baseline: 812
+  ALARMS    718 alarms released over ticks 0..717; mean wait 124.3 ticks, max wait 631, priority>=9 mean wait 0.2, max backlog 239; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0003 (Prim 0.0003) | load - | windows 0.0010 (greedy 0.0006) | queue 0.0034 (scan 0.0083)
+  CHECKS    7/7 passed
+
+Day 6 - Flood
+  INPUT     destination 39; closed roads: 47 (2,6,8,13,15,17,20,22,24,25...); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 3 of 117
+            destination 39 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 2 roads, cable cost 161, links 3 locations (Prim baseline cost 161)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   123 available; most windows: 14 (EF greedy); most value: 935 with 13 windows (DP); value-greedy baseline: 739
+  ALARMS    717 alarms released over ticks 0..716; mean wait 123.5 ticks, max wait 630, priority>=9 mean wait 0.2, max backlog 238
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0003 (Prim 0.0003) | load - | windows 0.0011 (greedy 0.0006) | queue 0.0034 (scan 0.0085)
+  CHECKS    7/7 passed
+
+Day 7 - Evacuation
+  INPUT     destination 9; closed roads: 47 (2,6,8,13,15,17,20,22,24,25...); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 3 of 117
+            destination 9 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 2 roads, cable cost 161, links 3 locations (Prim baseline cost 161)
+  LOAD      none (no loading on day 7)
+  WINDOWS   123 available; most windows: 14 (EF greedy); most value: 933 with 13 windows (DP); value-greedy baseline: 813
+  ALARMS    717 alarms released over ticks 0..716; mean wait 123.5 ticks, max wait 630, priority>=9 mean wait 0.2, max backlog 238
+  TIME (s)  route 0.0000 (BF 0.0001) | cable 0.0003 (Prim 0.0004) | load - | windows 0.0011 (greedy 0.0006) | queue 0.0040 (scan 0.0083)
+  CHECKS    7/7 passed
+
+SUMMARY (primary vs baseline)
+  day  trip  route cost (Dij/BFS)   load value (DP/greedy)   window value (DP/greedy)   queue time s (heap/scan)
+    1  yes   179/179                2816/2806                935/739                    0.0032/0.0080
+    2  no    skipped                -                        933/813                    0.0033/0.0086
+    3  no    skipped                -                        768/507                    0.0033/0.0085
+    4  no    skipped                -                        786/673                    0.0034/0.0094
+    5  no    skipped                -                        859/812                    0.0034/0.0083
+    6  no    skipped                -                        935/739                    0.0034/0.0085
+    7  no    skipped                -                        933/813                    0.0040/0.0083
+
+DIFFICULT SITUATIONS DETECTED
+  - day 1: value-greedy windows reach only 79.0% of the optimal value
+  - day 2: destination 83 unreachable after closures; trip skipped instead of returning a fake route
+  - day 3: destination 39 unreachable after closures; trip skipped instead of returning a fake route
+  - day 3: value-greedy windows reach only 66.0% of the optimal value
+  - day 4: destination 9 unreachable after closures; trip skipped instead of returning a fake route
+  - day 5: destination 83 unreachable after closures; trip skipped instead of returning a fake route
+  - day 6: destination 39 unreachable after closures; trip skipped instead of returning a fake route
+  - day 6: value-greedy windows reach only 79.0% of the optimal value
+  - day 7: destination 9 unreachable after closures; trip skipped instead of returning a fake route
+(campaign 1-34 finished in 0.11 s)
+
+==============================================================================
+LIFELINE seven-day campaign  case 1-40  tier L  scenario 5  V=710 E=747 crates=1266 windows=2560 alarms=3593
+targets [378, 108, 580], capacity 4677, waves {0: 115, 1: 128, 2: 114, 3: 48}
+==============================================================================
+
+Day 1 - Normal
+  INPUT     destination 378; closed roads: 0 ; minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 710 of 710
+            cheapest (Dijkstra): cost 7688 via 0 -> 2 -> 3 -> 4 -> 5 -> 6 -> ... -> 370 -> 372 -> 374 -> 376 -> 378 (243 roads)
+            fewest roads (BFS) : cost 7709 via 0 -> 2 -> 3 -> 4 -> 5 -> 6 -> ... -> 370 -> 372 -> 374 -> 376 -> 378 (242 roads)
+  CABLE     Kruskal: 709 roads, cable cost 33138, links 710 locations (Prim baseline cost 33138)
+  LOAD      DP: value 44468, weight 4677/4677, 656 crates [Food 128, Water 147, Medicine 115, Tool 142, Rare 124]
+            greedy baseline: value 44463 (100.0% of DP)
+  WINDOWS   2048 available; most windows: 48 (EF greedy); most value: 3267 with 43 windows (DP); value-greedy baseline: 2114
+  ALARMS    3593 alarms released over ticks 0..3592; mean wait 665.5 ticks, max wait 3226, priority>=9 mean wait 0.2, max backlog 1338
+  TIME (s)  route 0.0014 (BF 0.0012) | cable 0.0056 (Prim 0.0036) | load 0.6949 (greedy 0.0074) | windows 0.0380 (greedy 0.0123) | queue 0.0218 (scan 0.2658)
+  CHECKS    11/11 passed
+
+Day 2 - Storm
+  INPUT     destination 108; closed roads: 115 (5,8,11,12,21,24,27,31,37,47...); minutes x1.5; penalties as given; value multipliers {'Tool': 'x2'}; extra alarms [9]
+  ROUTE     reachable locations 7 of 710
+            destination 108 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 6 roads, cable cost 351, links 7 locations (Prim baseline cost 351)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   2048 available; most windows: 51 (EF greedy); most value: 3380 with 45 windows (DP); value-greedy baseline: 2391
+  ALARMS    3594 alarms released over ticks 0..3593; mean wait 666.3 ticks, max wait 3227, priority>=9 mean wait 0.2, max backlog 1339; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0000 (BF 0.0006) | cable 0.0032 (Prim 0.0019) | load - | windows 0.0263 (greedy 0.0135) | queue 0.0258 (scan 0.2799)
+  CHECKS    7/7 passed
+
+Day 3 - Food shortage
+  INPUT     destination 580; closed roads: 128 (0,2,13,18,19,22,29,33,34,39...); minutes as given; penalties as given; value multipliers {'Food': 'x2'}; extra alarms none
+  ROUTE     reachable locations 2 of 710
+            destination 580 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 1 roads, cable cost 62, links 2 locations (Prim baseline cost 62)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   2048 available; most windows: 51 (EF greedy); most value: 3430 with 45 windows (DP); value-greedy baseline: 1981
+  ALARMS    3593 alarms released over ticks 0..3592; mean wait 665.5 ticks, max wait 3226, priority>=9 mean wait 0.2, max backlog 1338
+  TIME (s)  route 0.0000 (BF 0.0003) | cable 0.0026 (Prim 0.0030) | load - | windows 0.0388 (greedy 0.0203) | queue 0.0294 (scan 0.2855)
+  CHECKS    7/7 passed
+
+Day 4 - Dangerous area
+  INPUT     destination 378; closed roads: 114 (9,14,17,23,25,26,30,43,44,46...); minutes as given; penalties doubled if >= 2; value multipliers none; extra alarms none
+  ROUTE     reachable locations 22 of 710
+            destination 378 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 21 roads, cable cost 1059, links 22 locations (Prim baseline cost 1059)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   2048 available; most windows: 52 (EF greedy); most value: 3611 with 48 windows (DP); value-greedy baseline: 1934
+  ALARMS    3593 alarms released over ticks 0..3592; mean wait 665.5 ticks, max wait 3226, priority>=9 mean wait 0.2, max backlog 1338
+  TIME (s)  route 0.0001 (BF 0.0009) | cable 0.0031 (Prim 0.0030) | load - | windows 0.0399 (greedy 0.0227) | queue 0.0258 (scan 0.2276)
+  CHECKS    7/7 passed
+
+Day 5 - Medical emergency
+  INPUT     destination 108; closed roads: 48 (28,35,61,62,63,66,84,91,119,148...); minutes as given; penalties as given; value multipliers {'Medicine': 'x3'}; extra alarms [10]
+  ROUTE     reachable locations 27 of 710
+            destination 108 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 26 roads, cable cost 1324, links 27 locations (Prim baseline cost 1324)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   2048 available; most windows: 53 (EF greedy); most value: 3595 with 48 windows (DP); value-greedy baseline: 2434
+  ALARMS    3594 alarms released over ticks 0..3593; mean wait 666.3 ticks, max wait 3227, priority>=9 mean wait 0.2, max backlog 1339; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0001 (BF 0.0003) | cable 0.0022 (Prim 0.0019) | load - | windows 0.0238 (greedy 0.0131) | queue 0.0225 (scan 0.2124)
+  CHECKS    7/7 passed
+
+Day 6 - Flood
+  INPUT     destination 580; closed roads: 405 (0,2,5,8,9,11,12,13,14,17...); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 2 of 710
+            destination 580 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 1 roads, cable cost 62, links 2 locations (Prim baseline cost 62)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   2048 available; most windows: 48 (EF greedy); most value: 3267 with 43 windows (DP); value-greedy baseline: 2114
+  ALARMS    3593 alarms released over ticks 0..3592; mean wait 665.5 ticks, max wait 3226, priority>=9 mean wait 0.2, max backlog 1338
+  TIME (s)  route 0.0000 (BF 0.0002) | cable 0.0018 (Prim 0.0017) | load - | windows 0.0246 (greedy 0.0136) | queue 0.0209 (scan 0.2101)
+  CHECKS    7/7 passed
+
+Day 7 - Evacuation
+  INPUT     destination 378; closed roads: 405 (0,2,5,8,9,11,12,13,14,17...); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 2 of 710
+            destination 378 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 1 roads, cable cost 62, links 2 locations (Prim baseline cost 62)
+  LOAD      none (no loading on day 7)
+  WINDOWS   2048 available; most windows: 51 (EF greedy); most value: 3380 with 45 windows (DP); value-greedy baseline: 2391
+  ALARMS    3593 alarms released over ticks 0..3592; mean wait 665.5 ticks, max wait 3226, priority>=9 mean wait 0.2, max backlog 1338
+  TIME (s)  route 0.0000 (BF 0.0002) | cable 0.0018 (Prim 0.0021) | load - | windows 0.0247 (greedy 0.0136) | queue 0.0205 (scan 0.2200)
+  CHECKS    7/7 passed
+
+SUMMARY (primary vs baseline)
+  day  trip  route cost (Dij/BFS)   load value (DP/greedy)   window value (DP/greedy)   queue time s (heap/scan)
+    1  yes   7688/7709              44468/44463              3267/2114                  0.0218/0.2658
+    2  no    skipped                -                        3380/2391                  0.0258/0.2799
+    3  no    skipped                -                        3430/1981                  0.0294/0.2855
+    4  no    skipped                -                        3611/1934                  0.0258/0.2276
+    5  no    skipped                -                        3595/2434                  0.0225/0.2124
+    6  no    skipped                -                        3267/2114                  0.0209/0.2101
+    7  no    skipped                -                        3380/2391                  0.0205/0.2200
+
+DIFFICULT SITUATIONS DETECTED
+  - day 1: value-greedy windows reach only 64.7% of the optimal value
+  - day 2: destination 108 unreachable after closures; trip skipped instead of returning a fake route
+  - day 2: value-greedy windows reach only 70.7% of the optimal value
+  - day 3: destination 580 unreachable after closures; trip skipped instead of returning a fake route
+  - day 3: value-greedy windows reach only 57.8% of the optimal value
+  - day 4: destination 378 unreachable after closures; trip skipped instead of returning a fake route
+  - day 4: value-greedy windows reach only 53.6% of the optimal value
+  - day 5: destination 108 unreachable after closures; trip skipped instead of returning a fake route
+  - day 5: value-greedy windows reach only 67.7% of the optimal value
+  - day 6: destination 580 unreachable after closures; trip skipped instead of returning a fake route
+  - day 6: value-greedy windows reach only 64.7% of the optimal value
+  - day 7: destination 378 unreachable after closures; trip skipped instead of returning a fake route
+  - day 7: value-greedy windows reach only 70.7% of the optimal value
+(campaign 1-40 finished in 2.99 s)
+
+==============================================================================
+LIFELINE seven-day campaign  case 2-41  tier L  scenario 6  V=542 E=759 crates=675 windows=1075 alarms=2372
+targets [402, 165, 420], capacity 1738, waves {0: 126, 1: 126}
+==============================================================================
+
+Day 1 - Normal
+  INPUT     destination 402; closed roads: 0 ; minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 542 of 542
+            cheapest (Dijkstra): cost 217 via 0 -> 485 -> 299 -> 265 -> 501 -> 477 -> 13 -> 368 -> 380 -> 342 -> 362 -> 423 -> 402
+            fewest roads (BFS) : cost 254 via 0 -> 485 -> 480 -> 467 -> 217 -> 214 -> 197 -> 304 -> 423 -> 402
+  CABLE     Kruskal: 541 roads, cable cost 20292, links 542 locations (Prim baseline cost 20292)
+  LOAD      DP: value 20121, weight 1738/1738, 297 crates [Food 26, Water 109, Medicine 113, Tool 22, Rare 27]
+            greedy baseline: value 20121 (100.0% of DP)
+  WINDOWS   860 available; most windows: 64 (EF greedy); most value: 4200 with 61 windows (DP); value-greedy baseline: 2185
+  ALARMS    2372 alarms released over ticks 0..2371; mean wait 395.5 ticks, max wait 2156, priority>=9 mean wait 0.1, max backlog 792
+  TIME (s)  route 0.0018 (BF 0.0021) | cable 0.0050 (Prim 0.0050) | load 0.1284 (greedy 0.0029) | windows 0.0097 (greedy 0.0058) | queue 0.0125 (scan 0.0807)
+  CHECKS    11/11 passed
+
+Day 2 - Storm
+  INPUT     destination 165; closed roads: 126 (2,5,6,14,18,27,32,38,42,45...); minutes x1.5; penalties as given; value multipliers {'Tool': 'x2'}; extra alarms [9]
+  ROUTE     reachable locations 509 of 542
+            cheapest (Dijkstra): cost 324 via 0 -> 38 -> 539 -> 177 -> 135 -> 441 -> 226 -> 210 -> 223 -> 49 -> 32 -> 181 -> 165
+            fewest roads (BFS) : cost 333 via 0 -> 485 -> 299 -> 265 -> 501 -> 477 -> 210 -> 223 -> 49 -> 32 -> 181 -> 165
+  CABLE     Kruskal: 508 roads, cable cost 21977, links 509 locations (Prim baseline cost 21977)
+  LOAD      DP: value 22246, weight 1738/1738, 296 crates [Food 24, Water 104, Medicine 105, Tool 37, Rare 26]
+            greedy baseline: value 22239 (100.0% of DP)
+  WINDOWS   860 available; most windows: 66 (EF greedy); most value: 4155 with 59 windows (DP); value-greedy baseline: 2368
+  ALARMS    2373 alarms released over ticks 0..2372; mean wait 396.3 ticks, max wait 2157, priority>=9 mean wait 0.1, max backlog 793; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0018 (BF 0.0019) | cable 0.0043 (Prim 0.0037) | load 0.1296 (greedy 0.0027) | windows 0.0090 (greedy 0.0055) | queue 0.0134 (scan 0.0825)
+  CHECKS    11/11 passed
+
+Day 3 - Food shortage
+  INPUT     destination 420; closed roads: 126 (16,17,23,25,26,41,43,52,56,57...); minutes as given; penalties as given; value multipliers {'Food': 'x2'}; extra alarms none
+  ROUTE     reachable locations 520 of 542
+            destination 420 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 519 roads, cable cost 22438, links 520 locations (Prim baseline cost 22438)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   860 available; most windows: 61 (EF greedy); most value: 3850 with 55 windows (DP); value-greedy baseline: 2639
+  ALARMS    2372 alarms released over ticks 0..2371; mean wait 395.5 ticks, max wait 2156, priority>=9 mean wait 0.1, max backlog 792
+  TIME (s)  route 0.0016 (BF 0.0021) | cable 0.0044 (Prim 0.0040) | load - | windows 0.0107 (greedy 0.0049) | queue 0.0137 (scan 0.0828)
+  CHECKS    7/7 passed
+
+Day 4 - Dangerous area
+  INPUT     destination 402; closed roads: 126 (2,5,6,14,18,27,32,38,42,45...); minutes as given; penalties doubled if >= 2; value multipliers none; extra alarms none
+  ROUTE     reachable locations 509 of 542
+            cheapest (Dijkstra): cost 307 via 0 -> 485 -> 299 -> 265 -> 501 -> 477 -> ... -> 540 -> 98 -> 127 -> 130 -> 402 (14 roads)
+            fewest roads (BFS) : cost 307 via 0 -> 485 -> 299 -> 265 -> 501 -> 477 -> ... -> 540 -> 98 -> 127 -> 130 -> 402 (14 roads)
+  CABLE     Kruskal: 508 roads, cable cost 21977, links 509 locations (Prim baseline cost 21977)
+  LOAD      DP: value 20121, weight 1738/1738, 297 crates [Food 26, Water 109, Medicine 113, Tool 22, Rare 27]
+            greedy baseline: value 20121 (100.0% of DP)
+  WINDOWS   860 available; most windows: 62 (EF greedy); most value: 4054 with 60 windows (DP); value-greedy baseline: 2373
+  ALARMS    2372 alarms released over ticks 0..2371; mean wait 395.5 ticks, max wait 2156, priority>=9 mean wait 0.1, max backlog 792
+  TIME (s)  route 0.0016 (BF 0.0017) | cable 0.0042 (Prim 0.0040) | load 0.1271 (greedy 0.0026) | windows 0.0088 (greedy 0.0049) | queue 0.0135 (scan 0.0948)
+  CHECKS    11/11 passed
+
+Day 5 - Medical emergency
+  INPUT     destination 165; closed roads: 126 (16,17,23,25,26,41,43,52,56,57...); minutes as given; penalties as given; value multipliers {'Medicine': 'x3'}; extra alarms [10]
+  ROUTE     reachable locations 520 of 542
+            cheapest (Dijkstra): cost 186 via 0 -> 38 -> 289 -> 318 -> 75 -> 240 -> 32 -> 181 -> 165
+            fewest roads (BFS) : cost 186 via 0 -> 38 -> 289 -> 318 -> 75 -> 240 -> 32 -> 181 -> 165
+  CABLE     Kruskal: 519 roads, cable cost 22438, links 520 locations (Prim baseline cost 22438)
+  LOAD      DP: value 41137, weight 1738/1738, 260 crates [Food 10, Water 54, Medicine 175, Tool 9, Rare 12]
+            greedy baseline: value 41135 (100.0% of DP)
+  WINDOWS   860 available; most windows: 59 (EF greedy); most value: 3891 with 56 windows (DP); value-greedy baseline: 2229
+  ALARMS    2373 alarms released over ticks 0..2372; mean wait 396.3 ticks, max wait 2157, priority>=9 mean wait 0.1, max backlog 793; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0015 (BF 0.0020) | cable 0.0042 (Prim 0.0038) | load 0.1268 (greedy 0.0026) | windows 0.0089 (greedy 0.0059) | queue 0.0138 (scan 0.0808)
+  CHECKS    11/11 passed
+
+Day 6 - Flood
+  INPUT     destination 420; closed roads: 252 (2,5,6,14,16,17,18,23,25,26...); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 380 of 542
+            destination 420 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 379 roads, cable cost 18131, links 380 locations (Prim baseline cost 18131)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   860 available; most windows: 64 (EF greedy); most value: 4200 with 61 windows (DP); value-greedy baseline: 2185
+  ALARMS    2372 alarms released over ticks 0..2371; mean wait 395.5 ticks, max wait 2156, priority>=9 mean wait 0.1, max backlog 792
+  TIME (s)  route 0.0011 (BF 0.0015) | cable 0.0036 (Prim 0.0033) | load - | windows 0.0093 (greedy 0.0049) | queue 0.0130 (scan 0.0827)
+  CHECKS    7/7 passed
+
+Day 7 - Evacuation
+  INPUT     destination 402; closed roads: 252 (2,5,6,14,16,17,18,23,25,26...); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 380 of 542
+            destination 402 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 379 roads, cable cost 18131, links 380 locations (Prim baseline cost 18131)
+  LOAD      none (no loading on day 7)
+  WINDOWS   860 available; most windows: 66 (EF greedy); most value: 4155 with 59 windows (DP); value-greedy baseline: 2368
+  ALARMS    2372 alarms released over ticks 0..2371; mean wait 395.5 ticks, max wait 2156, priority>=9 mean wait 0.1, max backlog 792
+  TIME (s)  route 0.0011 (BF 0.0014) | cable 0.0032 (Prim 0.0028) | load - | windows 0.0088 (greedy 0.0048) | queue 0.0134 (scan 0.0796)
+  CHECKS    7/7 passed
+
+SUMMARY (primary vs baseline)
+  day  trip  route cost (Dij/BFS)   load value (DP/greedy)   window value (DP/greedy)   queue time s (heap/scan)
+    1  yes   217/254                20121/20121              4200/2185                  0.0125/0.0807
+    2  yes   324/333                22246/22239              4155/2368                  0.0134/0.0825
+    3  no    skipped                -                        3850/2639                  0.0137/0.0828
+    4  yes   307/307                20121/20121              4054/2373                  0.0135/0.0948
+    5  yes   186/186                41137/41135              3891/2229                  0.0138/0.0808
+    6  no    skipped                -                        4200/2185                  0.0130/0.0827
+    7  no    skipped                -                        4155/2368                  0.0134/0.0796
+
+DIFFICULT SITUATIONS DETECTED
+  - day 1: value-greedy windows reach only 52.0% of the optimal value
+  - day 2: value-greedy windows reach only 57.0% of the optimal value
+  - day 3: destination 420 unreachable after closures; trip skipped instead of returning a fake route
+  - day 3: value-greedy windows reach only 68.5% of the optimal value
+  - day 4: value-greedy windows reach only 58.5% of the optimal value
+  - day 5: value-greedy windows reach only 57.3% of the optimal value
+  - day 6: destination 420 unreachable after closures; trip skipped instead of returning a fake route
+  - day 6: value-greedy windows reach only 52.0% of the optimal value
+  - day 7: destination 402 unreachable after closures; trip skipped instead of returning a fake route
+  - day 7: value-greedy windows reach only 57.0% of the optimal value
+(campaign 2-41 finished in 1.42 s)
+
+==============================================================================
+LIFELINE seven-day campaign  case 7-47  tier X  scenario 6  V=1861 E=2640 crates=14 windows=1710 alarms=2681
+targets [1593, 967, 1819], capacity 20, waves {1: 53, 2: 275}
+==============================================================================
+
+Day 1 - Normal
+  INPUT     destination 1593; closed roads: 0 ; minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 1861 of 1861
+            cheapest (Dijkstra): cost 5331 via 0 -> 4 -> 10 -> 8 -> 12 -> 20 -> ... -> 1574 -> 1575 -> 1579 -> 1584 -> 1593 (364 roads)
+            fewest roads (BFS) : cost 6069 via 0 -> 1 -> 6 -> 8 -> 12 -> 20 -> ... -> 1574 -> 1575 -> 1579 -> 1584 -> 1593 (343 roads)
+  CABLE     Kruskal: 1860 roads, cable cost 72216, links 1861 locations (Prim baseline cost 72216)
+  LOAD      DP: value 94, weight 20/20, 1 crates [Tool 1]
+            greedy baseline: value 40 (42.6% of DP)
+  WINDOWS   1368 available; most windows: 44 (EF greedy); most value: 1698 with 38 windows (DP); value-greedy baseline: 968
+  ALARMS    2681 alarms released over ticks 0..2682; mean wait 293.7 ticks, max wait 2499, priority>=9 mean wait 0.1, max backlog 608
+  TIME (s)  route 0.0042 (BF 0.0231) | cable 0.0197 (Prim 0.0160) | load 0.0001 (greedy 0.0000) | windows 0.0183 (greedy 0.0110) | queue 0.0154 (scan 0.0676)
+  CHECKS    11/11 passed
+
+Day 2 - Storm
+  INPUT     destination 967; closed roads: 53 (29,38,95,115,138,189,333,475,770,778...); minutes x1.5; penalties as given; value multipliers {'Tool': 'x2'}; extra alarms [9]
+  ROUTE     reachable locations 1060 of 1861
+            cheapest (Dijkstra): cost 5049 via 0 -> 4 -> 10 -> 8 -> 12 -> 20 -> ... -> 951 -> 958 -> 959 -> 962 -> 967 (228 roads)
+            fewest roads (BFS) : cost 5796 via 0 -> 1 -> 6 -> 8 -> 12 -> 20 -> ... -> 951 -> 958 -> 959 -> 962 -> 967 (218 roads)
+  CABLE     Kruskal: 1059 roads, cable cost 41443, links 1060 locations (Prim baseline cost 41443)
+  LOAD      DP: value 188, weight 20/20, 1 crates [Tool 1]
+            greedy baseline: value 40 (21.3% of DP)
+  WINDOWS   1368 available; most windows: 43 (EF greedy); most value: 1686 with 41 windows (DP); value-greedy baseline: 912
+  ALARMS    2682 alarms released over ticks 0..2682; mean wait 293.6 ticks, max wait 2499, priority>=9 mean wait 0.1, max backlog 608; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0022 (BF 0.0132) | cable 0.0146 (Prim 0.0117) | load 0.0001 (greedy 0.0000) | windows 0.0170 (greedy 0.0089) | queue 0.0140 (scan 0.0695)
+  CHECKS    11/11 passed
+
+Day 3 - Food shortage
+  INPUT     destination 1819; closed roads: 275 (7,12,13,26,43,48,53,66,84,91...); minutes as given; penalties as given; value multipliers {'Food': 'x2'}; extra alarms none
+  ROUTE     reachable locations 51 of 1861
+            destination 1819 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 50 roads, cable cost 2148, links 51 locations (Prim baseline cost 2148)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   1368 available; most windows: 45 (EF greedy); most value: 1750 with 41 windows (DP); value-greedy baseline: 934
+  ALARMS    2681 alarms released over ticks 0..2682; mean wait 293.7 ticks, max wait 2499, priority>=9 mean wait 0.1, max backlog 608
+  TIME (s)  route 0.0001 (BF 0.0014) | cable 0.0062 (Prim 0.0063) | load - | windows 0.0152 (greedy 0.0082) | queue 0.0144 (scan 0.0729)
+  CHECKS    7/7 passed
+
+Day 4 - Dangerous area
+  INPUT     destination 1593; closed roads: 53 (29,38,95,115,138,189,333,475,770,778...); minutes as given; penalties doubled if >= 2; value multipliers none; extra alarms none
+  ROUTE     reachable locations 1060 of 1861
+            destination 1593 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 1059 roads, cable cost 41443, links 1060 locations (Prim baseline cost 41443)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   1368 available; most windows: 44 (EF greedy); most value: 1739 with 38 windows (DP); value-greedy baseline: 914
+  ALARMS    2681 alarms released over ticks 0..2682; mean wait 293.7 ticks, max wait 2499, priority>=9 mean wait 0.1, max backlog 608
+  TIME (s)  route 0.0022 (BF 0.0098) | cable 0.0126 (Prim 0.0105) | load - | windows 0.0152 (greedy 0.0088) | queue 0.0160 (scan 0.0794)
+  CHECKS    7/7 passed
+
+Day 5 - Medical emergency
+  INPUT     destination 967; closed roads: 275 (7,12,13,26,43,48,53,66,84,91...); minutes as given; penalties as given; value multipliers {'Medicine': 'x3'}; extra alarms [10]
+  ROUTE     reachable locations 51 of 1861
+            destination 967 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 50 roads, cable cost 2148, links 51 locations (Prim baseline cost 2148)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   1368 available; most windows: 43 (EF greedy); most value: 1706 with 39 windows (DP); value-greedy baseline: 923
+  ALARMS    2682 alarms released over ticks 0..2682; mean wait 293.6 ticks, max wait 2499, priority>=9 mean wait 0.1, max backlog 608; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0001 (BF 0.0014) | cable 0.0063 (Prim 0.0083) | load - | windows 0.0148 (greedy 0.0081) | queue 0.0141 (scan 0.0719)
+  CHECKS    7/7 passed
+
+Day 6 - Flood
+  INPUT     destination 1819; closed roads: 328 (7,12,13,26,29,38,43,48,53,66...); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 51 of 1861
+            destination 1819 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 50 roads, cable cost 2253, links 51 locations (Prim baseline cost 2253)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   1368 available; most windows: 44 (EF greedy); most value: 1698 with 38 windows (DP); value-greedy baseline: 968
+  ALARMS    2681 alarms released over ticks 0..2682; mean wait 293.7 ticks, max wait 2499, priority>=9 mean wait 0.1, max backlog 608
+  TIME (s)  route 0.0001 (BF 0.0015) | cable 0.0067 (Prim 0.0066) | load - | windows 0.0154 (greedy 0.0082) | queue 0.0142 (scan 0.0688)
+  CHECKS    7/7 passed
+
+Day 7 - Evacuation
+  INPUT     destination 1593; closed roads: 328 (7,12,13,26,29,38,43,48,53,66...); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 51 of 1861
+            destination 1593 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 50 roads, cable cost 2253, links 51 locations (Prim baseline cost 2253)
+  LOAD      none (no loading on day 7)
+  WINDOWS   1368 available; most windows: 43 (EF greedy); most value: 1686 with 41 windows (DP); value-greedy baseline: 912
+  ALARMS    2681 alarms released over ticks 0..2682; mean wait 293.7 ticks, max wait 2499, priority>=9 mean wait 0.1, max backlog 608
+  TIME (s)  route 0.0001 (BF 0.0016) | cable 0.0064 (Prim 0.0072) | load - | windows 0.0255 (greedy 0.0137) | queue 0.0191 (scan 0.0707)
+  CHECKS    7/7 passed
+
+SUMMARY (primary vs baseline)
+  day  trip  route cost (Dij/BFS)   load value (DP/greedy)   window value (DP/greedy)   queue time s (heap/scan)
+    1  yes   5331/6069              94/40                    1698/968                   0.0154/0.0676
+    2  yes   5049/5796              188/40                   1686/912                   0.0140/0.0695
+    3  no    skipped                -                        1750/934                   0.0144/0.0729
+    4  no    skipped                -                        1739/914                   0.0160/0.0794
+    5  no    skipped                -                        1706/923                   0.0141/0.0719
+    6  no    skipped                -                        1698/968                   0.0142/0.0688
+    7  no    skipped                -                        1686/912                   0.0191/0.0707
+
+DIFFICULT SITUATIONS DETECTED
+  - day 1: value-per-kg greedy loads only 42.6% of the optimal value (best-looking-crate trap)
+  - day 1: value-greedy windows reach only 57.0% of the optimal value
+  - day 2: value-per-kg greedy loads only 21.3% of the optimal value (best-looking-crate trap)
+  - day 2: value-greedy windows reach only 54.1% of the optimal value
+  - day 3: destination 1819 unreachable after closures; trip skipped instead of returning a fake route
+  - day 3: value-greedy windows reach only 53.4% of the optimal value
+  - day 4: destination 1593 unreachable after closures; trip skipped instead of returning a fake route
+  - day 4: value-greedy windows reach only 52.6% of the optimal value
+  - day 5: destination 967 unreachable after closures; trip skipped instead of returning a fake route
+  - day 5: value-greedy windows reach only 54.1% of the optimal value
+  - day 6: destination 1819 unreachable after closures; trip skipped instead of returning a fake route
+  - day 6: value-greedy windows reach only 57.0% of the optimal value
+  - day 7: destination 1593 unreachable after closures; trip skipped instead of returning a fake route
+  - day 7: value-greedy windows reach only 54.1% of the optimal value
+(campaign 7-47 finished in 1.09 s)
+
+==============================================================================
+LIFELINE seven-day campaign  case 4-48  tier X  scenario 1  V=2055 E=2363 crates=1058 windows=2440 alarms=2449
+targets [258, 80, 1298], capacity 3206, waves {0: 70, 1: 95, 2: 100}
+==============================================================================
+
+Day 1 - Normal
+  INPUT     destination 258; closed roads: 0 ; minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 2055 of 2055
+            cheapest (Dijkstra): cost 59 via 0 -> 362 -> 278 -> 1071 -> 847 -> 1123 -> ... -> 1353 -> 1382 -> 1100 -> 1532 -> 258 (38 roads)
+            fewest roads (BFS) : cost 187 via 0 -> 1352 -> 87 -> 258
+  CABLE     Kruskal: 2054 roads, cable cost 64357, links 2055 locations (Prim baseline cost 64357)
+  LOAD      DP: value 30987, weight 3206/3206, 500 crates [Food 138, Water 10, Medicine 207, Tool 101, Rare 44]
+            greedy baseline: value 30983 (100.0% of DP)
+  WINDOWS   1952 available; most windows: 79 (EF greedy); most value: 1962 with 66 windows (DP); value-greedy baseline: 439
+  ALARMS    2449 alarms released over ticks 0..2448; mean wait 414.4 ticks, max wait 2304, priority>=9 mean wait 0.2, max backlog 833
+  TIME (s)  route 0.0032 (BF 0.4615) | cable 0.0170 (Prim 0.0155) | load 0.3907 (greedy 0.0049) | windows 0.0258 (greedy 0.0124) | queue 0.0129 (scan 0.0888)
+  CHECKS    11/11 passed
+
+Day 2 - Storm
+  INPUT     destination 80; closed roads: 70 (102,103,106,233,234,298,299,302,303,322...); minutes x1.5; penalties as given; value multipliers {'Tool': 'x2'}; extra alarms [9]
+  ROUTE     reachable locations 1367 of 2055
+            cheapest (Dijkstra): cost 16284 via 0 -> 362 -> 278 -> 1071 -> 847 -> 1123 -> ... -> 1995 -> 941 -> 1168 -> 1883 -> 80 (942 roads)
+            fewest roads (BFS) : cost 18438 via 0 -> 1352 -> 87 -> 258 -> 1327 -> 1674 -> ... -> 1995 -> 941 -> 1168 -> 1883 -> 80 (884 roads)
+  CABLE     Kruskal: 1366 roads, cable cost 41868, links 1367 locations (Prim baseline cost 41868)
+  LOAD      DP: value 39114, weight 3206/3206, 481 crates [Food 92, Water 2, Medicine 207, Tool 144, Rare 36]
+            greedy baseline: value 39103 (100.0% of DP)
+  WINDOWS   1952 available; most windows: 80 (EF greedy); most value: 1999 with 68 windows (DP); value-greedy baseline: 465
+  ALARMS    2450 alarms released over ticks 0..2449; mean wait 415.3 ticks, max wait 2305, priority>=9 mean wait 0.2, max backlog 834; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0022 (BF 0.2273) | cable 0.0126 (Prim 0.0138) | load 0.3915 (greedy 0.0051) | windows 0.0252 (greedy 0.0113) | queue 0.0133 (scan 0.0917)
+  CHECKS    11/11 passed
+
+Day 3 - Food shortage
+  INPUT     destination 1298; closed roads: 95 (2,3,18,19,20,21,55,57,92,93...); minutes as given; penalties as given; value multipliers {'Food': 'x2'}; extra alarms none
+  ROUTE     reachable locations 1445 of 2055
+            cheapest (Dijkstra): cost 10846 via 0 -> 362 -> 278 -> 1071 -> 847 -> 1123 -> ... -> 200 -> 1312 -> 1706 -> 1697 -> 1298 (894 roads)
+            fewest roads (BFS) : cost 12235 via 0 -> 1352 -> 87 -> 258 -> 1327 -> 1674 -> ... -> 200 -> 1312 -> 1706 -> 1697 -> 1298 (838 roads)
+  CABLE     Kruskal: 1444 roads, cable cost 44223, links 1445 locations (Prim baseline cost 44223)
+  LOAD      DP: value 39251, weight 3206/3206, 514 crates [Food 221, Medicine 206, Tool 56, Rare 31]
+            greedy baseline: value 39250 (100.0% of DP)
+  WINDOWS   1952 available; most windows: 76 (EF greedy); most value: 1853 with 63 windows (DP); value-greedy baseline: 451
+  ALARMS    2449 alarms released over ticks 0..2448; mean wait 414.4 ticks, max wait 2304, priority>=9 mean wait 0.2, max backlog 833
+  TIME (s)  route 0.0026 (BF 0.2929) | cable 0.0157 (Prim 0.0148) | load 0.4038 (greedy 0.0051) | windows 0.0315 (greedy 0.0141) | queue 0.0161 (scan 0.1091)
+  CHECKS    11/11 passed
+
+Day 4 - Dangerous area
+  INPUT     destination 258; closed roads: 100 (83,84,177,178,179,242,243,257,258,259...); minutes as given; penalties doubled if >= 2; value multipliers none; extra alarms none
+  ROUTE     reachable locations 151 of 2055
+            cheapest (Dijkstra): cost 59 via 0 -> 362 -> 278 -> 1071 -> 847 -> 1123 -> ... -> 1353 -> 1382 -> 1100 -> 1532 -> 258 (38 roads)
+            fewest roads (BFS) : cost 199 via 0 -> 1352 -> 87 -> 258
+  CABLE     Kruskal: 150 roads, cable cost 4637, links 151 locations (Prim baseline cost 4637)
+  LOAD      DP: value 30987, weight 3206/3206, 500 crates [Food 138, Water 10, Medicine 207, Tool 101, Rare 44]
+            greedy baseline: value 30983 (100.0% of DP)
+  WINDOWS   1952 available; most windows: 78 (EF greedy); most value: 2043 with 65 windows (DP); value-greedy baseline: 426
+  ALARMS    2449 alarms released over ticks 0..2448; mean wait 414.4 ticks, max wait 2304, priority>=9 mean wait 0.2, max backlog 833
+  TIME (s)  route 0.0003 (BF 0.0198) | cable 0.0079 (Prim 0.0087) | load 0.5042 (greedy 0.0079) | windows 0.0424 (greedy 0.0197) | queue 0.0199 (scan 0.1010)
+  CHECKS    11/11 passed
+
+Day 5 - Medical emergency
+  INPUT     destination 80; closed roads: 70 (102,103,106,233,234,298,299,302,303,322...); minutes as given; penalties as given; value multipliers {'Medicine': 'x3'}; extra alarms [10]
+  ROUTE     reachable locations 1367 of 2055
+            cheapest (Dijkstra): cost 11428 via 0 -> 362 -> 278 -> 1071 -> 847 -> 1123 -> ... -> 1995 -> 941 -> 1168 -> 1883 -> 80 (942 roads)
+            fewest roads (BFS) : cost 12862 via 0 -> 1352 -> 87 -> 258 -> 1327 -> 1674 -> ... -> 1995 -> 941 -> 1168 -> 1883 -> 80 (884 roads)
+  CABLE     Kruskal: 1366 roads, cable cost 41868, links 1367 locations (Prim baseline cost 41868)
+  LOAD      DP: value 58885, weight 3206/3206, 500 crates [Food 138, Water 10, Medicine 207, Tool 101, Rare 44]
+            greedy baseline: value 58881 (100.0% of DP)
+  WINDOWS   1952 available; most windows: 76 (EF greedy); most value: 2014 with 66 windows (DP); value-greedy baseline: 506
+  ALARMS    2450 alarms released over ticks 0..2449; mean wait 415.3 ticks, max wait 2305, priority>=9 mean wait 0.2, max backlog 834; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0026 (BF 0.2519) | cable 0.0133 (Prim 0.0156) | load 0.3948 (greedy 0.0046) | windows 0.0238 (greedy 0.0128) | queue 0.0160 (scan 0.1028)
+  CHECKS    11/11 passed
+
+Day 6 - Flood
+  INPUT     destination 1298; closed roads: 265 (2,3,18,19,20,21,55,57,83,84...); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 151 of 2055
+            destination 1298 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 150 roads, cable cost 4637, links 151 locations (Prim baseline cost 4637)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   1952 available; most windows: 79 (EF greedy); most value: 1962 with 66 windows (DP); value-greedy baseline: 439
+  ALARMS    2449 alarms released over ticks 0..2448; mean wait 414.4 ticks, max wait 2304, priority>=9 mean wait 0.2, max backlog 833
+  TIME (s)  route 0.0005 (BF 0.0224) | cable 0.0095 (Prim 0.0094) | load - | windows 0.0364 (greedy 0.0176) | queue 0.0165 (scan 0.1180)
+  CHECKS    7/7 passed
+
+Day 7 - Evacuation
+  INPUT     destination 258; closed roads: 265 (2,3,18,19,20,21,55,57,83,84...); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 151 of 2055
+            cheapest (Dijkstra): cost 59 via 0 -> 362 -> 278 -> 1071 -> 847 -> 1123 -> ... -> 1353 -> 1382 -> 1100 -> 1532 -> 258 (38 roads)
+            fewest roads (BFS) : cost 187 via 0 -> 1352 -> 87 -> 258
+  CABLE     Kruskal: 150 roads, cable cost 4637, links 151 locations (Prim baseline cost 4637)
+  LOAD      none (no loading on day 7)
+  WINDOWS   1952 available; most windows: 80 (EF greedy); most value: 1999 with 68 windows (DP); value-greedy baseline: 465
+  ALARMS    2449 alarms released over ticks 0..2448; mean wait 414.4 ticks, max wait 2304, priority>=9 mean wait 0.2, max backlog 833
+  TIME (s)  route 0.0003 (BF 0.0140) | cable 0.0084 (Prim 0.0077) | load - | windows 0.0300 (greedy 0.0152) | queue 0.0148 (scan 0.0921)
+  CHECKS    9/9 passed
+
+SUMMARY (primary vs baseline)
+  day  trip  route cost (Dij/BFS)   load value (DP/greedy)   window value (DP/greedy)   queue time s (heap/scan)
+    1  yes   59/187                 30987/30983              1962/439                   0.0129/0.0888
+    2  yes   16284/18438            39114/39103              1999/465                   0.0133/0.0917
+    3  yes   10846/12235            39251/39250              1853/451                   0.0161/0.1091
+    4  yes   59/199                 30987/30983              2043/426                   0.0199/0.1010
+    5  yes   11428/12862            58885/58881              2014/506                   0.0160/0.1028
+    6  no    skipped                -                        1962/439                   0.0165/0.1180
+    7  yes   59/187                 -                        1999/465                   0.0148/0.0921
+
+DIFFICULT SITUATIONS DETECTED
+  - day 1: fewest-roads route costs 187 = 3.17x the cheapest route 59 (shortest looks cheapest trap)
+  - day 1: value-greedy windows reach only 22.4% of the optimal value
+  - day 2: value-greedy windows reach only 23.3% of the optimal value
+  - day 3: value-greedy windows reach only 24.3% of the optimal value
+  - day 4: fewest-roads route costs 199 = 3.37x the cheapest route 59 (shortest looks cheapest trap)
+  - day 4: value-greedy windows reach only 20.9% of the optimal value
+  - day 5: value-greedy windows reach only 25.1% of the optimal value
+  - day 6: destination 1298 unreachable after closures; trip skipped instead of returning a fake route
+  - day 6: value-greedy windows reach only 22.4% of the optimal value
+  - day 7: fewest-roads route costs 187 = 3.17x the cheapest route 59 (shortest looks cheapest trap)
+  - day 7: value-greedy windows reach only 23.3% of the optimal value
+(campaign 4-48 finished in 4.82 s)
+
+date: 2026-11-29 23:18:58 +0500
+cpu: AMD Ryzen 5 5500U with Radeon Graphics (12 logical cores; experiments run single-threaded)
+memory: 7.3 GB
+os: Windows-11-10.0.26200-SP0
+python: 3.13.7 (CPython)
+numpy (fits only): 2.5.5
+data: master_v1, version master_release_v1, sha256 (20 tables) 44ea4c6504689f5490bcccefc06919c1951472f93b4c0bf649917437a46dc359, 3622 cases
+timer: time.perf_counter; warm-up 1 run discarded; median of 5 runs; IQR = Q3-Q1
+memory: tracemalloc peak during one extra run (allocations beyond the prebuilt input)
+group seed s = 35; DNF limit 300 s
+A  A1_knapsack_scaling    knapsack-dp          pool@1-40  size=32      OK   t=0.000801   ops=3749       value=1183; counts cells=3749,items_examined=32,table_bytes=5080
+A  A1_knapsack_scaling    greedy-ratio         pool@1-40  size=32      OK   t=0.0002847  ops=155        value=1173, 0.9915 of optimum; counts comparisons=123,items_examined=3
+A  A1_knapsack_scaling    knapsack-dp          pool@1-40  size=64      OK   t=0.0043552  ops=17528      value=2458; counts cells=17528,items_examined=64,table_bytes=20520
+A  A1_knapsack_scaling    greedy-ratio         pool@1-40  size=64      OK   t=0.0003849  ops=368        value=2452, 0.9976 of optimum; counts comparisons=304,items_examined=6
+A  A1_knapsack_scaling    knapsack-dp          pool@1-40  size=128     OK   t=0.0125163  ops=70155      value=4807; counts cells=70155,items_examined=128,table_bytes=76024
+A  A1_knapsack_scaling    greedy-ratio         pool@1-40  size=128     OK   t=0.0007365  ops=864        value=4799, 0.9983 of optimum; counts comparisons=736,items_examined=1
+A  A1_knapsack_scaling    knapsack-dp          pool@1-40  size=256     OK   t=0.0497267  ops=287725     value=9489; counts cells=287725,items_examined=256,table_bytes=299640
+A  A1_knapsack_scaling    greedy-ratio         pool@1-40  size=256     OK   t=0.000988   ops=1988       value=9478, 0.9988 of optimum; counts comparisons=1732,items_examined=
+A  A1_knapsack_scaling    knapsack-dp          pool@1-40  size=512     OK   t=0.128672   ops=1089313    value=19763; counts cells=1089313,items_examined=512,table_bytes=11117
+A  A1_knapsack_scaling    greedy-ratio         pool@1-40  size=512     OK   t=0.0026717  ops=4485       value=19758, 0.9997 of optimum; counts comparisons=3973,items_examined
+A  A1_knapsack_scaling    knapsack-dp          pool@1-40  size=1024    OK   t=0.563996   ops=4437398    value=38779; counts cells=4437398,items_examined=1024,table_bytes=4483
+A  A1_knapsack_scaling    greedy-ratio         pool@1-40  size=1024    OK   t=0.0051291  ops=9986       value=38770, 0.9998 of optimum; counts comparisons=8962,items_examined
+A  A1_knapsack_scaling    knapsack-dp          pool@1-40  size=2048    OK   t=2.25155    ops=17750851   value=78602; counts cells=17750851,items_examined=2048,table_bytes=178
+A  A1_knapsack_scaling    greedy-ratio         pool@1-40  size=2048    OK   t=0.0153148  ops=22004      value=78602, 1.0000 of optimum; counts comparisons=19956,items_examine
+A  A2_knapsack_exact      exhaustive           pool@1-00  size=8       OK   t=0.000161   ops=256        value=339; counts subsets=256
+A  A2_knapsack_exact      knapsack-dp          pool@1-00  size=8       OK   t=6.07e-05   ops=145        value=339; counts cells=145,items_examined=8,table_bytes=416
+A  A2_knapsack_exact      exhaustive           pool@1-00  size=10      OK   t=0.0003641  ops=1024       value=421; counts subsets=1024
+A  A2_knapsack_exact      knapsack-dp          pool@1-00  size=10      OK   t=7.22e-05   ops=294        value=421; counts cells=294,items_examined=10,table_bytes=702
+A  A2_knapsack_exact      exhaustive           pool@1-00  size=12      OK   t=0.0012843  ops=4096       value=462; counts subsets=4096
+A  A2_knapsack_exact      knapsack-dp          pool@1-00  size=12      OK   t=8.9e-05    ops=438        value=462; counts cells=438,items_examined=12,table_bytes=920
+A  A2_knapsack_exact      exhaustive           pool@1-00  size=15      OK   t=0.0116204  ops=32768      value=558; counts subsets=32768
+A  A2_knapsack_exact      knapsack-dp          pool@1-00  size=15      OK   t=0.0001221  ops=801        value=558; counts cells=801,items_examined=15,table_bytes=1472
+A  A2_knapsack_exact      exhaustive           pool@1-00  size=19      OK   t=0.171204   ops=524288     value=694; counts subsets=524288
+A  A2_knapsack_exact      knapsack-dp          pool@1-00  size=19      OK   t=0.0003333  ops=1569       value=694; counts cells=1569,items_examined=19,table_bytes=2565
+A  A2_knapsack_exact      exhaustive           pool@1-00  size=24      OK   t=7.40617    ops=16777216   value=892; counts subsets=16777216
+A  A2_knapsack_exact      knapsack-dp          pool@1-00  size=24      OK   t=0.0003022  ops=2604       value=892; counts cells=2604,items_examined=24,table_bytes=3872
+A  A3_sort_dock_order     merge-sort           1-46 dock-order size=125     OK   t=0.0002457  ops=1367       counts comparisons=492,moves=875
+A  A3_sort_dock_order     quicksort-first-pivot 1-46 dock-order size=125     OK   t=0.0010044  ops=3447       counts comparisons=2905,max_stack_depth=64,moves=542
+A  A3_sort_dock_order     merge-sort           1-46 shuffled size=125     OK   t=0.0003014  ops=1583       counts comparisons=708,moves=875
+A  A3_sort_dock_order     quicksort-first-pivot 1-46 shuffled size=125     OK   t=0.0002934  ops=1529       counts comparisons=793,max_stack_depth=14,moves=736
+A  A3_sort_dock_order     merge-sort           1-46 dock-order size=250     OK   t=0.0004979  ops=3241       counts comparisons=1241,moves=2000
+A  A3_sort_dock_order     quicksort-first-pivot 1-46 dock-order size=250     OK   t=0.001095   ops=5228       counts comparisons=3822,max_stack_depth=50,moves=1406
+A  A3_sort_dock_order     merge-sort           1-46 shuffled size=250     OK   t=0.0006492  ops=3675       counts comparisons=1675,moves=2000
+A  A3_sort_dock_order     quicksort-first-pivot 1-46 shuffled size=250     OK   t=0.0006918  ops=4175       counts comparisons=2203,max_stack_depth=15,moves=1972
+A  A3_sort_dock_order     merge-sort           1-46 dock-order size=500     OK   t=0.0014604  ops=7447       counts comparisons=2947,moves=4500
+A  A3_sort_dock_order     quicksort-first-pivot 1-46 dock-order size=500     OK   t=0.0054255  ops=15190      counts comparisons=12344,max_stack_depth=71,moves=2846
+A  A3_sort_dock_order     merge-sort           1-46 shuffled size=500     OK   t=0.0020077  ops=8352       counts comparisons=3852,moves=4500
+A  A3_sort_dock_order     quicksort-first-pivot 1-46 shuffled size=500     OK   t=0.0021695  ops=10071      counts comparisons=4935,max_stack_depth=21,moves=5136
+A  A3_sort_dock_order     merge-sort           1-46 dock-order size=1000    OK   t=0.0033923  ops=16783      counts comparisons=6783,moves=10000
+A  A3_sort_dock_order     quicksort-first-pivot 1-46 dock-order size=1000    OK   t=0.0100487  ops=35594      counts comparisons=29638,max_stack_depth=83,moves=5956
+A  A3_sort_dock_order     merge-sort           1-46 shuffled size=1000    OK   t=0.0032871  ops=18711      counts comparisons=8711,moves=10000
+A  A3_sort_dock_order     quicksort-first-pivot 1-46 shuffled size=1000    OK   t=0.0034034  ops=21861      counts comparisons=11519,max_stack_depth=25,moves=10342
+A  A3_sort_dock_order     merge-sort           1-46 dock-order size=2000    OK   t=0.0056071  ops=37386      counts comparisons=15386,moves=22000
+A  A3_sort_dock_order     quicksort-first-pivot 1-46 dock-order size=2000    OK   t=0.0203781  ops=86661      counts comparisons=75179,max_stack_depth=104,moves=11482
+A  A3_sort_dock_order     merge-sort           1-46 shuffled size=2000    OK   t=0.0070065  ops=41414      counts comparisons=19414,moves=22000
+A  A3_sort_dock_order     quicksort-first-pivot 1-46 shuffled size=2000    OK   t=0.0087996  ops=52729      counts comparisons=26495,max_stack_depth=25,moves=26234
+B  B1_route_scaling       dijkstra-heap        synthetic  size=250     OK   t=0.0010594  ops=1123       counts edges_examined=998,heap_comparisons=3763,heap_moves=2714,max_qu
+B  B1_route_scaling       bellman-ford         synthetic  size=250     OK   t=0.0007883  ops=4314       agrees with Dijkstra: True; counts edges_examined=4990,relaxations=431
+B  B1_route_scaling       bfs                  synthetic  size=250     OK   t=0.000196   ops=998        counts edges_examined=998,nodes_visited=250,queue_ops=500
+B  B1_route_scaling       dijkstra-heap        synthetic  size=500     OK   t=0.0023599  ops=2275       counts edges_examined=1998,heap_comparisons=8780,heap_moves=6071,max_q
+B  B1_route_scaling       bellman-ford         synthetic  size=500     OK   t=0.0019934  ops=10381      agrees with Dijkstra: True; counts edges_examined=11988,relaxations=10
+B  B1_route_scaling       bfs                  synthetic  size=500     OK   t=0.0004116  ops=1998       counts edges_examined=1998,nodes_visited=500,queue_ops=1000
+B  B1_route_scaling       dijkstra-heap        synthetic  size=1000    OK   t=0.0048751  ops=4513       counts edges_examined=3998,heap_comparisons=19785,heap_moves=13170,max
+B  B1_route_scaling       bellman-ford         synthetic  size=1000    OK   t=0.0041925  ops=22439      agrees with Dijkstra: True; counts edges_examined=27986,relaxations=22
+B  B1_route_scaling       bfs                  synthetic  size=1000    OK   t=0.0007375  ops=3998       counts edges_examined=3998,nodes_visited=1000,queue_ops=2000
+B  B1_route_scaling       dijkstra-heap        synthetic  size=2000    OK   t=0.0111095  ops=9111       counts edges_examined=7998,heap_comparisons=45717,heap_moves=29570,max
+B  B1_route_scaling       bellman-ford         synthetic  size=2000    OK   t=0.0109918  ops=55383      agrees with Dijkstra: True; counts edges_examined=63984,relaxations=55
+B  B1_route_scaling       bfs                  synthetic  size=2000    OK   t=0.0014899  ops=7998       counts edges_examined=7998,nodes_visited=2000,queue_ops=4000
+B  B1_route_scaling       dijkstra-heap        synthetic  size=4000    OK   t=0.0251689  ops=18121      counts edges_examined=15998,heap_comparisons=100091,heap_moves=63198,m
+B  B1_route_scaling       bellman-ford         synthetic  size=4000    OK   t=0.0237448  ops=120048     agrees with Dijkstra: True; counts edges_examined=143982,relaxations=1
+B  B1_route_scaling       bfs                  synthetic  size=4000    OK   t=0.003292   ops=15998      counts edges_examined=15998,nodes_visited=4000,queue_ops=8000
+B  B1_route_scaling       dijkstra-heap        synthetic  size=8000    OK   t=0.0566268  ops=36317      counts edges_examined=31998,heap_comparisons=220905,heap_moves=136955,
+B  B1_route_scaling       bellman-ford         synthetic  size=8000    OK   t=0.0697698  ops=279780     agrees with Dijkstra: True; counts edges_examined=319980,relaxations=2
+B  B1_route_scaling       bfs                  synthetic  size=8000    OK   t=0.0079763  ops=31998      counts edges_examined=31998,nodes_visited=8000,queue_ops=16000
+B  B1_route_scaling       dijkstra-heap        synthetic  size=16000   OK   t=0.121013   ops=72685      counts edges_examined=63998,heap_comparisons=483721,heap_moves=294973,
+B  B1_route_scaling       bellman-ford         synthetic  size=16000   OK   t=0.16247    ops=578727     agrees with Dijkstra: True; counts edges_examined=703978,relaxations=5
+B  B1_route_scaling       bfs                  synthetic  size=16000   OK   t=0.0200917  ops=63998      counts edges_examined=63998,nodes_visited=16000,queue_ops=32000
+B  B2_trap48_quality      dijkstra-heap        4-48 target 258 size=2055    OK   t=0.0110766  ops=2363       cheapest=59, fewest-roads cost=187 (3.17x), roads 38 vs 3; counts edge
+B  B2_trap48_quality      dijkstra-heap        4-48 target 80 size=2055    OK   t=0.0114008  ops=2363       cheapest=11428, fewest-roads cost=12862 (1.13x), roads 942 vs 884; cou
+B  B2_trap48_quality      dijkstra-heap        4-48 target 1298 size=2055    OK   t=0.0113615  ops=2363       cheapest=10846, fewest-roads cost=12235 (1.13x), roads 894 vs 838; cou
+C  C1_windows_scaling     earliest-finish      pool@1-20  size=125     OK   t=0.0004864  ops=840        count=35; counts comparisons=715,items_examined=125,moves=875
+C  C1_windows_scaling     weighted-dp          pool@1-20  size=125     OK   t=0.0006016  ops=1531       value=2032; counts cells=125,comparisons=715,items_examined=125,moves=
+C  C1_windows_scaling     greedy-value         pool@1-20  size=125     OK   t=0.0005882  ops=839        value=1860, 0.9154 of optimum; counts comparisons=714,items_examined=1
+C  C1_windows_scaling     earliest-finish      pool@1-20  size=250     OK   t=0.0009594  ops=1827       count=52; counts comparisons=1577,items_examined=250,moves=2000
+C  C1_windows_scaling     weighted-dp          pool@1-20  size=250     OK   t=0.0012138  ops=3448       value=3068; counts cells=250,comparisons=1577,items_examined=250,moves
+C  C1_windows_scaling     greedy-value         pool@1-20  size=250     OK   t=0.0012004  ops=1916       value=2799, 0.9123 of optimum; counts comparisons=1666,items_examined=
+C  C1_windows_scaling     earliest-finish      pool@1-20  size=500     OK   t=0.0021201  ops=4020       count=76; counts comparisons=3520,items_examined=500,moves=4500
+C  C1_windows_scaling     weighted-dp          pool@1-20  size=500     OK   t=0.0026156  ops=7781       value=4357; counts cells=500,comparisons=3520,items_examined=500,moves
+C  C1_windows_scaling     greedy-value         pool@1-20  size=500     OK   t=0.0025868  ops=4337       value=3548, 0.8143 of optimum; counts comparisons=3837,items_examined=
+C  C1_windows_scaling     earliest-finish      pool@1-20  size=1000    OK   t=0.0040941  ops=8544       count=142; counts comparisons=7544,items_examined=1000,moves=10000
+C  C1_windows_scaling     weighted-dp          pool@1-20  size=1000    OK   t=0.0055076  ops=17076      value=8403; counts cells=1000,comparisons=7544,items_examined=1000,mov
+C  C1_windows_scaling     greedy-value         pool@1-20  size=1000    OK   t=0.0056902  ops=9686       value=6681, 0.7951 of optimum; counts comparisons=8686,items_examined=
+C  C1_windows_scaling     earliest-finish      pool@1-20  size=2000    OK   t=0.0088842  ops=18156      count=277; counts comparisons=16156,items_examined=2000,moves=22000
+C  C1_windows_scaling     weighted-dp          pool@1-20  size=2000    OK   t=0.012416   ops=37235      value=16854; counts cells=2000,comparisons=16156,items_examined=2000,m
+C  C1_windows_scaling     greedy-value         pool@1-20  size=2000    OK   t=0.0124467  ops=21414      value=12663, 0.7513 of optimum; counts comparisons=19414,items_examine
+C  C1_windows_scaling     earliest-finish      pool@1-20  size=4000    OK   t=0.0189913  ops=39384      count=437; counts comparisons=35384,items_examined=4000,moves=48000
+C  C1_windows_scaling     weighted-dp          pool@1-20  size=4000    OK   t=0.0254879  ops=81565      value=27223; counts cells=4000,comparisons=35384,items_examined=4000,m
+C  C1_windows_scaling     greedy-value         pool@1-20  size=4000    OK   t=0.0273154  ops=46821      value=20482, 0.7524 of optimum; counts comparisons=42821,items_examine
+C  C1_windows_scaling     earliest-finish      pool@1-20  size=8000    OK   t=0.0445316  ops=90793      count=519; counts comparisons=82793,items_examined=8000,moves=104000
+C  C1_windows_scaling     weighted-dp          pool@1-20  size=8000    OK   t=0.0598979  ops=183293     value=32572; counts cells=8000,comparisons=82793,items_examined=8000,m
+C  C1_windows_scaling     greedy-value         pool@1-20  size=8000    OK   t=0.0594689  ops=101590     value=23074, 0.7084 of optimum; counts comparisons=93590,items_examine
+C  C1_windows_scaling     earliest-finish      pool@1-20  size=16000   OK   t=0.103457   ops=194301     count=775; counts comparisons=178301,items_examined=16000,moves=224000
+C  C1_windows_scaling     weighted-dp          pool@1-20  size=16000   OK   t=0.139813   ops=395490     value=49016; counts cells=16000,comparisons=178301,items_examined=1600
+C  C1_windows_scaling     greedy-value         pool@1-20  size=16000   OK   t=0.154095   ops=219087     value=29870, 0.6094 of optimum; counts comparisons=203087,items_examin
+C  C2_windows_exact       exhaustive           pool@1-00  size=8       OK   t=9.43e-05   ops=81         value=153; counts subsets=81
+C  C2_windows_exact       weighted-dp          pool@1-00  size=8       OK   t=6.29e-05   ops=39         value=153; counts cells=8,comparisons=16,items_examined=8,moves=24,pro
+C  C2_windows_exact       exhaustive           pool@1-00  size=10      OK   t=0.0001516  ops=204        value=192; counts subsets=204
+C  C2_windows_exact       weighted-dp          pool@1-00  size=10      OK   t=7.14e-05   ops=58         value=192; counts cells=10,comparisons=26,items_examined=10,moves=40,p
+C  C2_windows_exact       exhaustive           pool@1-00  size=12      OK   t=0.0002577  ops=458        value=345; counts subsets=458
+C  C2_windows_exact       weighted-dp          pool@1-00  size=12      OK   t=7.85e-05   ops=72         value=345; counts cells=12,comparisons=32,items_examined=12,moves=48,p
+C  C2_windows_exact       exhaustive           pool@1-00  size=15      OK   t=0.0007943  ops=1379       value=439; counts subsets=1379
+C  C2_windows_exact       weighted-dp          pool@1-00  size=15      OK   t=8.54e-05   ops=96         value=439; counts cells=15,comparisons=42,items_examined=15,moves=60,p
+C  C2_windows_exact       exhaustive           pool@1-00  size=19      OK   t=0.0046766  ops=9317       value=495; counts subsets=9317
+C  C2_windows_exact       weighted-dp          pool@1-00  size=19      OK   t=0.0001104  ops=138        value=495; counts cells=19,comparisons=64,items_examined=19,moves=95,p
+C  C2_windows_exact       exhaustive           pool@1-00  size=24      OK   t=0.0302233  ops=60473      value=561; counts subsets=60473
+C  C2_windows_exact       weighted-dp          pool@1-00  size=24      OK   t=0.0002045  ops=182        value=561; counts cells=24,comparisons=81,items_examined=24,moves=120,
+C  C2_windows_exact       exhaustive           pool@1-00  size=30      OK   t=0.305847   ops=512939     value=607; counts subsets=512939
+C  C2_windows_exact       weighted-dp          pool@1-00  size=30      OK   t=0.0001697  ops=235        value=607; counts cells=30,comparisons=101,items_examined=30,moves=150
+D  D1_queue_scaling       binary-heap          pool@1-20  size=500     OK   t=0.0022796  ops=12795      max_backlog=211; counts comparisons=7193,moves=5602,queue_ops=1000
+D  D1_queue_scaling       linear-scan          pool@1-20  size=500     OK   t=0.0054813  ops=53743      max_backlog=211; counts comparisons=52831,moves=912,queue_ops=1000
+D  D1_queue_scaling       binary-heap          pool@1-20  size=1000    OK   t=0.0053329  ops=29544      max_backlog=416; counts comparisons=16863,moves=12681,queue_ops=2000
+D  D1_queue_scaling       linear-scan          pool@1-20  size=1000    OK   t=0.0251662  ops=212567     max_backlog=416; counts comparisons=210734,moves=1833,queue_ops=2000
+D  D1_queue_scaling       binary-heap          pool@1-20  size=2000    OK   t=0.0107311  ops=66944      max_backlog=732; counts comparisons=38553,moves=28391,queue_ops=4000
+D  D1_queue_scaling       linear-scan          pool@1-20  size=2000    OK   t=0.0667641  ops=783841     max_backlog=732; counts comparisons=780204,moves=3637,queue_ops=4000
+D  D1_queue_scaling       binary-heap          pool@1-20  size=4000    OK   t=0.0310684  ops=148897     max_backlog=1393; counts comparisons=86430,moves=62467,queue_ops=8000
+D  D1_queue_scaling       linear-scan          pool@1-20  size=4000    OK   t=0.244019   ops=2913464    max_backlog=1393; counts comparisons=2906209,moves=7255,queue_ops=8000
+D  D1_queue_scaling       binary-heap          pool@1-20  size=8000    OK   t=0.0509007  ops=329167     max_backlog=2518; counts comparisons=192017,moves=137150,queue_ops=160
+D  D1_queue_scaling       linear-scan          pool@1-20  size=8000    OK   t=0.932217   ops=10837704   max_backlog=2518; counts comparisons=10823338,moves=14366,queue_ops=16
+D  D1_queue_scaling       binary-heap          pool@1-20  size=16000   OK   t=0.207129   ops=718114     max_backlog=5334; counts comparisons=421576,moves=296538,queue_ops=320
+D  D1_queue_scaling       linear-scan          pool@1-20  size=16000   OK   t=8.75561    ops=41841756   max_backlog=5334; counts comparisons=41812834,moves=28922,queue_ops=32
+E  E1_search_scaling      kmp                  pool@1-40  size=12500   OK   t=0.0035585  ops=12677      occurrences=0; counts char_comparisons=12665,pre_comparisons=12,table_
+E  E1_search_scaling      naive                pool@1-40  size=12500   OK   t=0.0035033  ops=12658      occurrences=0; counts char_comparisons=12658
+E  E1_search_scaling      kmp                  pool@1-40  size=25000   OK   t=0.0073607  ops=25348      occurrences=1; counts char_comparisons=25336,pre_comparisons=12,table_
+E  E1_search_scaling      naive                pool@1-40  size=25000   OK   t=0.0081549  ops=25345      occurrences=1; counts char_comparisons=25345
+E  E1_search_scaling      kmp                  pool@1-40  size=50000   OK   t=0.0118747  ops=50659      occurrences=1; counts char_comparisons=50647,pre_comparisons=12,table_
+E  E1_search_scaling      naive                pool@1-40  size=50000   OK   t=0.0118565  ops=50662      occurrences=1; counts char_comparisons=50662
+E  E1_search_scaling      kmp                  pool@1-40  size=100000  OK   t=0.019974   ops=101118     occurrences=1; counts char_comparisons=101106,pre_comparisons=12,table
+E  E1_search_scaling      naive                pool@1-40  size=100000  OK   t=0.0275063  ops=101133     occurrences=1; counts char_comparisons=101133
+E  E1_search_scaling      kmp                  pool@1-40  size=200000  OK   t=0.0580177  ops=202311     occurrences=1; counts char_comparisons=202299,pre_comparisons=12,table
+E  E1_search_scaling      naive                pool@1-40  size=200000  OK   t=0.0578959  ops=202352     occurrences=1; counts char_comparisons=202352
+E  E1_search_scaling      kmp                  pool@1-40  size=400000  OK   t=0.106163   ops=404738     occurrences=1; counts char_comparisons=404726,pre_comparisons=12,table
+E  E1_search_scaling      naive                pool@1-40  size=400000  OK   t=0.115805   ops=404839     occurrences=1; counts char_comparisons=404839
+E  E2_search_trap49       kmp                  2-49       size=3539    OK   t=0.001612   ops=5347       occurrences=0; counts char_comparisons=5289,pre_comparisons=58,table_e
+E  E2_search_trap49       naive                2-49       size=3539    OK   t=0.0124486  ops=71750      occurrences=0; counts char_comparisons=71750
+E  E2_search_trap49       kmp                  2-49       size=7078    OK   t=0.001996   ops=10656      occurrences=0; counts char_comparisons=10598,pre_comparisons=58,table_
+E  E2_search_trap49       naive                2-49       size=7078    OK   t=0.0257077  ops=144319     occurrences=0; counts char_comparisons=144319
+E  E2_search_trap49       kmp                  2-49       size=14156   OK   t=0.0047694  ops=21273      occurrences=0; counts char_comparisons=21215,pre_comparisons=58,table_
+E  E2_search_trap49       naive                2-49       size=14156   OK   t=0.0466268  ops=289418     occurrences=0; counts char_comparisons=289418
+E  E2_search_trap49       kmp                  2-49       size=28312   OK   t=0.0082708  ops=42507      occurrences=0; counts char_comparisons=42449,pre_comparisons=58,table_
+E  E2_search_trap49       naive                2-49       size=28312   OK   t=0.0826166  ops=579616     occurrences=0; counts char_comparisons=579616
+E  E2_search_trap49       kmp                  2-49       size=56624   OK   t=0.0194877  ops=84975      occurrences=0; counts char_comparisons=84917,pre_comparisons=58,table_
+E  E2_search_trap49       naive                2-49       size=56624   OK   t=0.21621    ops=1160012    occurrences=0; counts char_comparisons=1160012
+E  E3_edit_scaling        edit-dp              pooled reports size=64      OK   t=0.0013739  ops=4096       distance=3; counts cells=4096,char_comparisons=4096
+E  E3_edit_scaling        edit-dp              pooled reports size=128     OK   t=0.0045741  ops=16384      distance=6; counts cells=16384,char_comparisons=16384
+E  E3_edit_scaling        edit-dp              pooled reports size=256     OK   t=0.0183123  ops=65536      distance=17; counts cells=65536,char_comparisons=65536
+E  E3_edit_scaling        edit-dp              pooled reports size=512     OK   t=0.0827682  ops=262144     distance=60; counts cells=262144,char_comparisons=262144
+E  E3_edit_scaling        edit-dp              pooled reports size=1024    OK   t=0.413671   ops=1048576    distance=116; counts cells=1048576,char_comparisons=1048576
+E  E3_edit_scaling        edit-dp              pooled reports size=2048    OK   t=1.46512    ops=4194304    distance=235; counts cells=4194304,char_comparisons=4194304
+E  E4_huffman_scaling     huffman              pool@1-40  size=12500   OK   t=0.0025414  ops=13056      bits=61673, 0.8223 of 6-bit; counts comparisons=556,distinct=38,moves=
+E  E4_huffman_scaling     fixed-6bit           pool@1-40  size=12500   OK   t=0.0004815  ops=12500      bits=75000; counts 
+E  E4_huffman_scaling     huffman              pool@1-40  size=25000   OK   t=0.0048362  ops=25555      bits=123074, 0.8205 of 6-bit; counts comparisons=555,distinct=38,moves
+E  E4_huffman_scaling     fixed-6bit           pool@1-40  size=25000   OK   t=0.0008277  ops=25000      bits=150000; counts 
+E  E4_huffman_scaling     huffman              pool@1-40  size=50000   OK   t=0.0113807  ops=50551      bits=246885, 0.8229 of 6-bit; counts comparisons=551,distinct=38,moves
+E  E4_huffman_scaling     fixed-6bit           pool@1-40  size=50000   OK   t=0.001565   ops=50000      bits=300000; counts 
+E  E4_huffman_scaling     huffman              pool@1-40  size=100000  OK   t=0.0179385  ops=100551     bits=465661, 0.7761 of 6-bit; counts comparisons=551,distinct=38,moves
+E  E4_huffman_scaling     fixed-6bit           pool@1-40  size=100000  OK   t=0.0025915  ops=100000     bits=600000; counts 
+E  E4_huffman_scaling     huffman              pool@1-40  size=200000  OK   t=0.032853   ops=200562     bits=949271, 0.7911 of 6-bit; counts comparisons=562,distinct=38,moves
+E  E4_huffman_scaling     fixed-6bit           pool@1-40  size=200000  OK   t=0.0059421  ops=200000     bits=1200000; counts 
+E  E4_huffman_scaling     huffman              pool@1-40  size=400000  OK   t=0.0814952  ops=400560     bits=1933813, 0.8058 of 6-bit; counts comparisons=560,distinct=38,move
+E  E4_huffman_scaling     fixed-6bit           pool@1-40  size=400000  OK   t=0.0086511  ops=400000     bits=2400000; counts 
+E  E5_huffman_quality     huffman              4-17       size=452     OK   t=0.0003081  ops=452        scenario 6: 0.6073 of 6-bit (1647 vs 2712 bits); counts comparisons=43
+E  E5_huffman_quality     huffman              2-35       size=2076    OK   t=0.0006837  ops=2076       scenario 6: 0.7187 of 6-bit (8952 vs 12456 bits); counts comparisons=5
+E  E5_huffman_quality     huffman              7-47       size=80156   OK   t=0.0118848  ops=80156      scenario 6: 0.6661 of 6-bit (320359 vs 480936 bits); counts comparison
+E  E5_huffman_quality     huffman              1-14       size=352     OK   t=0.0004281  ops=352        scenario 3: 0.7628 of 6-bit (1611 vs 2112 bits); counts comparisons=53
+E  E5_huffman_quality     huffman              2-49       size=56624   OK   t=0.0110617  ops=56624      scenario 2: 0.1667 of 6-bit (56624 vs 339744 bits); counts comparisons
+F  F1_mst_scaling         kruskal-uf           synthetic  size=250     OK   t=0.0052167  ops=5173       cost=6733; counts comparisons=3823,edges_examined=463,find_steps=638,m
+F  F1_mst_scaling         prim-heap            synthetic  size=250     OK   t=0.0041405  ops=9538       cost=6733, equal to Kruskal: True; counts edges_examined=998,heap_comp
+F  F1_mst_scaling         kruskal-uf           synthetic  size=500     OK   t=0.010756   ops=11576      cost=14111; counts comparisons=8697,edges_examined=988,find_steps=1392
+F  F1_mst_scaling         prim-heap            synthetic  size=500     OK   t=0.0124492  ops=21583      cost=14111, equal to Kruskal: True; counts edges_examined=1998,heap_co
+F  F1_mst_scaling         kruskal-uf           synthetic  size=1000    OK   t=0.0160483  ops=25234      cost=28912; counts comparisons=19424,edges_examined=1969,find_steps=28
+F  F1_mst_scaling         prim-heap            synthetic  size=1000    OK   t=0.0258783  ops=47562      cost=28912, equal to Kruskal: True; counts edges_examined=3998,heap_co
+F  F1_mst_scaling         kruskal-uf           synthetic  size=2000    OK   t=0.0510516  ops=54377      cost=58372; counts comparisons=42780,edges_examined=3934,find_steps=56
+F  F1_mst_scaling         prim-heap            synthetic  size=2000    OK   t=0.0566301  ops=104921     cost=58372, equal to Kruskal: True; counts edges_examined=7998,heap_co
+F  F1_mst_scaling         kruskal-uf           synthetic  size=4000    OK   t=0.152566   ops=116997     cost=116183; counts comparisons=93581,edges_examined=7956,find_steps=1
+F  F1_mst_scaling         prim-heap            synthetic  size=4000    OK   t=0.157799   ops=227835     cost=116183, equal to Kruskal: True; counts edges_examined=15998,heap_
+F  F1_mst_scaling         kruskal-uf           synthetic  size=8000    OK   t=0.400557   ops=249886     cost=228494; counts comparisons=202980,edges_examined=15897,find_steps
+F  F1_mst_scaling         prim-heap            synthetic  size=8000    OK   t=0.28569    ops=493220     cost=228494, equal to Kruskal: True; counts edges_examined=31998,heap_
+F  F1_mst_scaling         kruskal-uf           synthetic  size=16000   OK   t=0.441971   ops=531968     cost=465488; counts comparisons=438126,edges_examined=31829,find_steps
+F  F1_mst_scaling         prim-heap            synthetic  size=16000   OK   t=0.611793   ops=1059462    cost=465488, equal to Kruskal: True; counts edges_examined=63998,heap_
+F  F2_mst_dense           kruskal-uf           synthetic dense size=50      OK   t=0.0036628  ops=6097       cost=265; counts comparisons=5681,edges_examined=143,find_steps=224,mo
+F  F2_mst_dense           prim-heap            synthetic dense size=50      OK   t=0.0036229  ops=13540      cost=265; counts edges_examined=1348,heap_comparisons=10844,queue_ops=
+F  F2_mst_dense           kruskal-uf           synthetic dense size=100     OK   t=0.0239726  ops=27877      cost=271; counts comparisons=27164,edges_examined=243,find_steps=371,m
+F  F2_mst_dense           prim-heap            synthetic dense size=100     OK   t=0.0234521  ops=62853      cost=271; counts edges_examined=5198,heap_comparisons=52457,queue_ops=
+F  F2_mst_dense           kruskal-uf           synthetic dense size=200     OK   t=0.0962142  ops=127026     cost=322; counts comparisons=125737,edges_examined=442,find_steps=648,
+F  F2_mst_dense           prim-heap            synthetic dense size=200     OK   t=0.111479   ops=286203     cost=322; counts edges_examined=20398,heap_comparisons=245407,queue_op
+F  F2_mst_dense           kruskal-uf           synthetic dense size=400     OK   t=0.59262    ops=582259     cost=468; counts comparisons=578421,edges_examined=1298,find_steps=214
+F  F2_mst_dense           prim-heap            synthetic dense size=400     OK   t=1.21901    ops=1292660    cost=468; counts edges_examined=80798,heap_comparisons=1131064,queue_o
+F  F2_mst_dense           kruskal-uf           synthetic dense size=800     OK   t=5.63672    ops=2632158    cost=819; counts comparisons=2623775,edges_examined=2827,find_steps=47
+F  F2_mst_dense           prim-heap            synthetic dense size=800     OK   t=2.11928    ops=5782013    cost=819; counts edges_examined=321598,heap_comparisons=5138817,queue_
+G  G1_chain_scaling       chain-dp             pool@1-40  size=16      OK   t=0.0002941  ops=680        cost=151881; counts cells=120,splits_tried=680
+G  G1_chain_scaling       left-to-right        pool@1-40  size=16      OK   t=6.58e-05   ops=15         cost=202536, 1.334x optimum; counts cells=15
+G  G1_chain_scaling       chain-dp             pool@1-40  size=32      OK   t=0.0013684  ops=5456       cost=302664; counts cells=496,splits_tried=5456
+G  G1_chain_scaling       left-to-right        pool@1-40  size=32      OK   t=5.3e-05    ops=31         cost=403644, 1.334x optimum; counts cells=31
+G  G1_chain_scaling       chain-dp             pool@1-40  size=64      OK   t=0.0101781  ops=43680      cost=589163; counts cells=2016,splits_tried=43680
+G  G1_chain_scaling       left-to-right        pool@1-40  size=64      OK   t=0.000102   ops=63         cost=785504, 1.333x optimum; counts cells=63
+G  G1_chain_scaling       chain-dp             pool@1-40  size=128     OK   t=0.133883   ops=349504     cost=1190600; counts cells=8128,splits_tried=349504
+G  G1_chain_scaling       left-to-right        pool@1-40  size=128     OK   t=0.0002833  ops=127        cost=1588588, 1.334x optimum; counts cells=127
+G  G1_chain_scaling       chain-dp             pool@1-40  size=256     OK   t=1.14974    ops=2796160    cost=2161700; counts cells=32640,splits_tried=2796160
+G  G1_chain_scaling       left-to-right        pool@1-40  size=256     OK   t=0.0005632  ops=255        cost=2883376, 1.334x optimum; counts cells=255
+G  G1_chain_scaling       chain-dp             pool@1-40  size=512     OK   t=21.9288    ops=22369536   cost=2801000; counts cells=130816,splits_tried=22369536
+G  G1_chain_scaling       left-to-right        pool@1-40  size=512     OK   t=0.001465   ops=511        cost=5603064, 2.000x optimum; counts cells=511
+G  G2_drum_scaling        drum-dp              pool@7-47  size=64      OK   t=0.0003491  ops=2080       price=64; counts cells=2080
+G  G2_drum_scaling        drum-greedy          pool@7-47  size=64      OK   t=0.000263   ops=1          price=64, 1.0000 of optimum; counts items_examined=1
+G  G2_drum_scaling        drum-dp              pool@7-47  size=128     OK   t=0.0011224  ops=8256       price=128; counts cells=8256
+G  G2_drum_scaling        drum-greedy          pool@7-47  size=128     OK   t=0.0005731  ops=1          price=128, 1.0000 of optimum; counts items_examined=1
+G  G2_drum_scaling        drum-dp              pool@7-47  size=256     OK   t=0.0044983  ops=32896      price=256; counts cells=32896
+G  G2_drum_scaling        drum-greedy          pool@7-47  size=256     OK   t=0.0015176  ops=1          price=256, 1.0000 of optimum; counts items_examined=1
+G  G2_drum_scaling        drum-dp              pool@7-47  size=512     OK   t=0.0162955  ops=131328     price=512; counts cells=131328
+G  G2_drum_scaling        drum-greedy          pool@7-47  size=512     OK   t=0.0028042  ops=1          price=512, 1.0000 of optimum; counts items_examined=1
+G  G2_drum_scaling        drum-dp              pool@7-47  size=1024    OK   t=0.0569214  ops=524800     price=1024; counts cells=524800
+G  G2_drum_scaling        drum-greedy          pool@7-47  size=1024    OK   t=0.0060245  ops=1          price=1024, 1.0000 of optimum; counts items_examined=1
+G  G2_drum_scaling        drum-dp              pool@7-47  size=2048    OK   t=0.293299   ops=2098176    price=2048; counts cells=2098176
+G  G2_drum_scaling        drum-greedy          pool@7-47  size=2048    OK   t=0.0145003  ops=1          price=2048, 1.0000 of optimum; counts items_examined=1
+G  G2_drum_scaling        drum-dp              pool@7-47  size=4096    OK   t=1.20328    ops=8390656    price=4096; counts cells=8390656
+G  G2_drum_scaling        drum-greedy          pool@7-47  size=4096    OK   t=0.0304736  ops=1          price=4096, 1.0000 of optimum; counts items_examined=1
+H  H1_sat                 dpll                 1-07       size=7       OK   t=0.0004426  ops=5          satisfiable=True, ratio=2.86; counts clause_checks=107,search_nodes=5,
+H  H1_sat                 brute-sat            1-07       size=7       OK   t=0.000371   ops=4          satisfiable=True; counts assignments=4,clause_checks=45
+H  H1_sat                 dpll                 2-15       size=10      OK   t=0.0008338  ops=6          satisfiable=True, ratio=3.00; counts clause_checks=242,search_nodes=6,
+H  H1_sat                 brute-sat            2-15       size=10      OK   t=0.0003724  ops=25         satisfiable=True; counts assignments=25,clause_checks=303
+H  H1_sat                 dpll                 3-02       size=14      OK   t=0.0009222  ops=7          satisfiable=True, ratio=2.29; counts clause_checks=299,search_nodes=7,
+H  H1_sat                 brute-sat            3-02       size=14      OK   t=0.0005151  ops=59         satisfiable=True; counts assignments=59,clause_checks=417
+H  H1_sat                 dpll                 3-22       size=20      OK   t=0.0021634  ops=13         satisfiable=True, ratio=2.80; counts clause_checks=815,search_nodes=13
+H  H1_sat                 brute-sat            3-22       size=20      OK   t=0.0134796  ops=2828       satisfiable=True; counts assignments=2828,clause_checks=15934
+H  H1_sat                 dpll                 2-28       size=29      OK   t=0.005086   ops=11         satisfiable=True, ratio=3.97; counts clause_checks=3788,search_nodes=1
+H  H1_sat                 brute-sat            2-28       size=29      DNF  t=           ops=           warm-up run exceeded 300 s
+H  H1_sat                 dpll                 4-43       size=41      OK   t=0.0103496  ops=10         satisfiable=True, ratio=2.73; counts clause_checks=2759,search_nodes=1
+H  H1_sat                 brute-sat            4-43       size=41      DNF  t=           ops=           not started: predicted 1236 s > 300 s from the two previous sizes
+H  H1b_sat_all_cases      dpll                 1-00       size=9       OK   t=0.0014265  ops=5          ratio=4.444; counts clause_checks=261,search_nodes=5,unit_props=4
+H  H1b_sat_all_cases      dpll                 1-07       size=7       OK   t=0.0006428  ops=5          ratio=2.857; counts clause_checks=107,search_nodes=5,unit_props=1
+H  H1b_sat_all_cases      dpll                 1-14       size=6       OK   t=0.0004168  ops=5          ratio=2.667; counts clause_checks=86,search_nodes=5,unit_props=1
+H  H1b_sat_all_cases      dpll                 2-01       size=9       OK   t=0.0007313  ops=5          ratio=3.000; counts clause_checks=185,search_nodes=5,unit_props=4
+H  H1b_sat_all_cases      dpll                 2-08       size=7       OK   t=0.0008697  ops=5          ratio=3.000; counts clause_checks=122,search_nodes=5,unit_props=2
+H  H1b_sat_all_cases      dpll                 2-15       size=10      OK   t=0.0015151  ops=6          ratio=3.000; counts clause_checks=242,search_nodes=6,unit_props=4
+H  H1b_sat_all_cases      dpll                 3-02       size=14      OK   t=0.0013068  ops=7          ratio=2.286; counts clause_checks=299,search_nodes=7,unit_props=4
+H  H1b_sat_all_cases      dpll                 3-09       size=9       OK   t=0.0023058  ops=10         ratio=4.222; counts clause_checks=686,search_nodes=10,unit_props=25
+H  H1b_sat_all_cases      dpll                 3-16       size=8       OK   t=0.0008461  ops=3          ratio=3.500; counts clause_checks=139,search_nodes=3,unit_props=4
+H  H1b_sat_all_cases      dpll                 4-03       size=12      OK   t=0.0049824  ops=11         ratio=5.667; counts clause_checks=1519,search_nodes=11,unit_props=34
+H  H1b_sat_all_cases      dpll                 4-10       size=6       OK   t=0.0010534  ops=4          ratio=4.167; counts clause_checks=142,search_nodes=4,unit_props=3
+H  H1b_sat_all_cases      dpll                 4-17       size=7       OK   t=0.0008463  ops=4          ratio=4.714; counts clause_checks=204,search_nodes=4,unit_props=3
+H  H1b_sat_all_cases      dpll                 6-04       size=14      OK   t=0.0016588  ops=6          ratio=3.000; counts clause_checks=252,search_nodes=6,unit_props=0
+H  H1b_sat_all_cases      dpll                 6-11       size=15      OK   t=0.0016452  ops=8          ratio=3.000; counts clause_checks=360,search_nodes=8,unit_props=0
+H  H1b_sat_all_cases      dpll                 6-18       size=12      OK   t=0.0012381  ops=6          ratio=3.000; counts clause_checks=216,search_nodes=6,unit_props=0
+H  H1b_sat_all_cases      dpll                 7-05       size=9       OK   t=0.0011808  ops=5          ratio=2.889; counts clause_checks=187,search_nodes=5,unit_props=3
+H  H1b_sat_all_cases      dpll                 7-12       size=14      OK   t=0.0031834  ops=4          ratio=5.500; counts clause_checks=704,search_nodes=4,unit_props=11
+H  H1b_sat_all_cases      dpll                 7-19       size=10      OK   t=0.0018286  ops=5          ratio=4.600; counts clause_checks=500,search_nodes=5,unit_props=14
+H  H1b_sat_all_cases      dpll                 8-06       size=13      OK   t=0.0019686  ops=5          ratio=5.462; counts clause_checks=878,search_nodes=5,unit_props=19
+H  H1b_sat_all_cases      dpll                 8-13       size=13      OK   t=0.0031182  ops=5          ratio=5.385; counts clause_checks=668,search_nodes=5,unit_props=9
+H  H1b_sat_all_cases      dpll                 1-20       size=26      OK   t=0.0052489  ops=11         ratio=2.846; counts clause_checks=1278,search_nodes=11,unit_props=12
+H  H1b_sat_all_cases      dpll                 1-27       size=49      OK   t=0.0255823  ops=18         ratio=4.224; counts clause_checks=6515,search_nodes=18,unit_props=26
+H  H1b_sat_all_cases      dpll                 1-34       size=45      OK   t=0.0660441  ops=24         ratio=5.867; counts clause_checks=27258,search_nodes=24,unit_props=238
+H  H1b_sat_all_cases      dpll                 2-21       size=28      OK   t=0.0072033  ops=16         ratio=2.750; counts clause_checks=1534,search_nodes=16,unit_props=7
+H  H1b_sat_all_cases      dpll                 2-28       size=29      OK   t=0.0098207  ops=11         ratio=3.966; counts clause_checks=3788,search_nodes=11,unit_props=51
+H  H1b_sat_all_cases      dpll                 2-35       size=32      OK   t=0.0104841  ops=14         ratio=4.125; counts clause_checks=2673,search_nodes=14,unit_props=13
+H  H1b_sat_all_cases      dpll                 3-22       size=20      OK   t=0.0046711  ops=13         ratio=2.800; counts clause_checks=815,search_nodes=13,unit_props=3
+H  H1b_sat_all_cases      dpll                 3-29       size=24      OK   t=0.0032963  ops=7          ratio=2.792; counts clause_checks=1049,search_nodes=7,unit_props=17
+H  H1b_sat_all_cases      dpll                 3-36       size=38      OK   t=0.0172706  ops=14         ratio=4.947; counts clause_checks=4649,search_nodes=14,unit_props=19
+H  H1b_sat_all_cases      dpll                 4-23       size=44      OK   t=0.0604235  ops=28         ratio=5.386; counts clause_checks=32293,search_nodes=28,unit_props=297
+H  H1b_sat_all_cases      dpll                 4-30       size=22      OK   t=0.0067573  ops=10         ratio=4.182; counts clause_checks=2481,search_nodes=10,unit_props=40
+H  H1b_sat_all_cases      dpll                 4-37       size=38      OK   t=0.0124482  ops=17         ratio=2.816; counts clause_checks=2662,search_nodes=17,unit_props=15
+H  H1b_sat_all_cases      dpll                 6-24       size=37      OK   t=0.0090318  ops=17         ratio=2.514; counts clause_checks=1581,search_nodes=17,unit_props=0
+H  H1b_sat_all_cases      dpll                 6-31       size=34      OK   t=0.0129408  ops=20         ratio=4.118; counts clause_checks=2800,search_nodes=20,unit_props=0
+H  H1b_sat_all_cases      dpll                 6-38       size=21      OK   t=0.0068284  ops=12         ratio=5.714; counts clause_checks=1440,search_nodes=12,unit_props=0
+H  H1b_sat_all_cases      dpll                 7-25       size=47      OK   t=0.124295   ops=58         ratio=5.319; counts clause_checks=61345,search_nodes=58,unit_props=555
+H  H1b_sat_all_cases      dpll                 7-32       size=25      OK   t=0.0046355  ops=15         ratio=2.560; counts clause_checks=1192,search_nodes=15,unit_props=6
+H  H1b_sat_all_cases      dpll                 7-39       size=30      OK   t=0.0162496  ops=18         ratio=4.300; counts clause_checks=5884,search_nodes=18,unit_props=71
+H  H1b_sat_all_cases      dpll                 8-26       size=44      OK   t=0.0124094  ops=13         ratio=4.568; counts clause_checks=5296,search_nodes=13,unit_props=28
+H  H1b_sat_all_cases      dpll                 8-33       size=35      OK   t=0.0090817  ops=14         ratio=4.343; counts clause_checks=3487,search_nodes=14,unit_props=18
+H  H1b_sat_all_cases      dpll                 1-40       size=36      OK   t=0.0420768  ops=27         ratio=5.167; counts clause_checks=22465,search_nodes=27,unit_props=228
+H  H1b_sat_all_cases      dpll                 2-41       size=46      DNF  t=           ops=           not started: predicted 191778 s > 300 s from the two previous sizes
+H  H1b_sat_all_cases      dpll                 3-42       size=24      OK   t=0.0070582  ops=5          ratio=5.750; counts clause_checks=2598,search_nodes=5,unit_props=37
+H  H1b_sat_all_cases      dpll                 4-43       size=41      OK   t=0.0100868  ops=10         ratio=2.732; counts clause_checks=2759,search_nodes=10,unit_props=26
+H  H1b_sat_all_cases      dpll                 6-44       size=42      OK   t=0.0277016  ops=24         ratio=5.714; counts clause_checks=5760,search_nodes=24,unit_props=0
+H  H1b_sat_all_cases      dpll                 7-45       size=45      OK   t=0.0176945  ops=25         ratio=3.978; counts clause_checks=5714,search_nodes=25,unit_props=12
+H  H1b_sat_all_cases      dpll                 1-46       size=22      OK   t=0.0060651  ops=9          ratio=5.591; counts clause_checks=2446,search_nodes=9,unit_props=34
+H  H1b_sat_all_cases      dpll                 2-49       size=31      OK   t=0.0077587  ops=14         ratio=3.000; counts clause_checks=2063,search_nodes=14,unit_props=14
+H  H1b_sat_all_cases      dpll                 4-48       size=42      OK   t=0.0397534  ops=23         ratio=3.881; counts clause_checks=17780,search_nodes=23,unit_props=225
+H  H1b_sat_all_cases      dpll                 7-47       size=49      OK   t=0.0584101  ops=31         ratio=4.755; counts clause_checks=22958,search_nodes=31,unit_props=178
+H  H1b_sat_all_cases      dpll                 9-46       size=34      OK   t=0.010106   ops=14         ratio=4.206; counts clause_checks=3120,search_nodes=14,unit_props=17
+H  H1b_sat_all_cases      dpll                 10-49      size=22      OK   t=0.0059206  ops=6          ratio=5.591; counts clause_checks=1730,search_nodes=6,unit_props=16
+H  H1b_sat_all_cases      dpll                 12-48      size=45      OK   t=0.0220211  ops=21         ratio=4.156; counts clause_checks=5742,search_nodes=21,unit_props=17
+H  H1b_sat_all_cases      dpll                 14-47      size=31      OK   t=0.0058327  ops=6          ratio=3.290; counts clause_checks=1691,search_nodes=6,unit_props=23
+H  H2_subset_exact        brute-subset         pool@1-00  size=8       OK   t=0.0002426  ops=256        found=False; counts subsets=256
+H  H2_subset_exact        subset-dp            pool@1-00  size=8       OK   t=0.0018496  ops=10047      found=False; counts cells=10047
+H  H2_subset_exact        brute-subset         pool@1-00  size=10      OK   t=0.0011167  ops=1024       found=False; counts subsets=1024
+H  H2_subset_exact        subset-dp            pool@1-00  size=10      OK   t=0.0036809  ops=15364      found=False; counts cells=15364
+H  H2_subset_exact        brute-subset         pool@1-00  size=12      OK   t=0.0006998  ops=717        found=True; counts subsets=717
+H  H2_subset_exact        subset-dp            pool@1-00  size=12      OK   t=0.004439   ops=21544      found=True; counts cells=21544
+H  H2_subset_exact        brute-subset         pool@1-00  size=15      OK   t=0.0036325  ops=2803       found=True; counts subsets=2803
+H  H2_subset_exact        subset-dp            pool@1-00  size=15      OK   t=0.0072028  ops=33520      found=True; counts cells=33520
+H  H2_subset_exact        brute-subset         pool@1-00  size=19      OK   t=0.0050044  ops=4760       found=True; counts subsets=4760
+H  H2_subset_exact        subset-dp            pool@1-00  size=19      OK   t=0.0112285  ops=51218      found=True; counts cells=51218
+H  H2_subset_exact        brute-subset         pool@1-00  size=24      OK   t=0.0704207  ops=71258      found=True; counts subsets=71258
+H  H2_subset_exact        subset-dp            pool@1-00  size=24      OK   t=0.0165811  ops=88033      found=True; counts cells=88033
+H  H2_subset_scaling      subset-dp            pool@1-00  size=25      OK   t=0.0195998  ops=85180      found=True; counts cells=85180
+H  H2_subset_scaling      subset-dp            pool@1-00  size=50      OK   t=0.0493132  ops=295538     found=True; counts cells=295538
+H  H2_subset_scaling      subset-dp            pool@1-00  size=100     OK   t=0.157201   ops=1149042    found=True; counts cells=1149042
+H  H2_subset_scaling      subset-dp            pool@1-00  size=200     OK   t=0.621216   ops=4782066    found=True; counts cells=4782066
+H  H2_subset_scaling      subset-dp            pool@1-00  size=400     OK   t=2.67049    ops=18857221   found=True; counts cells=18857221
+H  H2_subset_scaling      subset-dp            pool@1-00  size=800     OK   t=13.6935    ops=81099037   found=True; counts cells=81099037
+H  H3_tour_exact          held-karp            pool@1-00  size=6       OK   t=0.0003636  ops=160        length=4714; counts states=160
+H  H3_tour_exact          nn+2opt              pool@1-00  size=6       OK   t=0.0001985  ops=33         length=4714, 1.0000 of optimum; counts distance_checks=15,two_opt_eval
+H  H3_tour_exact          brute-tour           pool@1-00  size=6       OK   t=0.0008208  ops=120        length=4714; counts tours=120
+H  H3_tour_exact          held-karp            pool@1-00  size=8       OK   t=0.0018809  ops=1344       length=4932; counts states=1344
+H  H3_tour_exact          nn+2opt              pool@1-00  size=8       OK   t=0.0002383  ops=68         length=4932, 1.0000 of optimum; counts distance_checks=28,two_opt_eval
+H  H3_tour_exact          brute-tour           pool@1-00  size=8       OK   t=0.0376956  ops=5040       length=4932; counts tours=5040
+H  H3_tour_exact          held-karp            pool@1-00  size=10      OK   t=0.0068481  ops=9216       length=5050; counts states=9216
+H  H3_tour_exact          nn+2opt              pool@1-00  size=10      OK   t=0.0003487  ops=115        length=5050, 1.0000 of optimum; counts distance_checks=45,two_opt_eval
+H  H3_tour_exact          brute-tour           pool@1-00  size=10      OK   t=3.42715    ops=362880     length=5050; counts tours=362880
+H  H3_tour_exact          held-karp            pool@1-00  size=12      OK   t=0.0276416  ops=56320      length=5384; counts states=56320
+H  H3_tour_exact          nn+2opt              pool@1-00  size=12      OK   t=0.0001249  ops=120        length=5384, 1.0000 of optimum; counts distance_checks=66,two_opt_eval
+H  H3_tour_exact          held-karp            pool@1-00  size=14      OK   t=0.158097   ops=319488     length=7576; counts states=319488
+H  H3_tour_exact          nn+2opt              pool@1-00  size=14      OK   t=0.0002537  ops=322        length=7576, 1.0000 of optimum; counts distance_checks=91,two_opt_eval
+H  H3_tour_exact          held-karp            pool@1-00  size=16      OK   t=0.947477   ops=1720320    length=7906; counts states=1720320
+H  H3_tour_exact          nn+2opt              pool@1-00  size=16      OK   t=0.0002962  ops=328        length=7996, 1.0114 of optimum; counts distance_checks=120,two_opt_eva
+H  H3b_tour_brute         brute-tour           pool@1-00  size=6       OK   t=0.0003841  ops=120        length=4714; counts tours=120
+H  H3b_tour_brute         brute-tour           pool@1-00  size=7       OK   t=0.0021995  ops=720        length=4932; counts tours=720
+H  H3b_tour_brute         brute-tour           pool@1-00  size=8       OK   t=0.0183693  ops=5040       length=4932; counts tours=5040
+H  H3b_tour_brute         brute-tour           pool@1-00  size=9       OK   t=0.141946   ops=40320      length=4960; counts tours=40320
+H  H3b_tour_brute         brute-tour           pool@1-00  size=10      OK   t=1.71535    ops=362880     length=5050; counts tours=362880
+H  H3b_tour_brute         brute-tour           pool@1-00  size=11      OK   t=20.3273    ops=3628800    length=5384; counts tours=3628800
+H  H3c_tour_heuristic     nearest-neighbour    pool@1-40  size=62      OK   t=0.0012887  ops=1891       length=9648; counts distance_checks=1891
+H  H3c_tour_heuristic     nn+2opt              pool@1-40  size=62      OK   t=0.0058107  ops=7378       length=8868, 0.9192 of plain NN; counts distance_checks=1891,two_opt_e
+H  H3c_tour_heuristic     nearest-neighbour    pool@1-40  size=125     OK   t=0.0042317  ops=7750       length=13922; counts distance_checks=7750
+H  H3c_tour_heuristic     nn+2opt              pool@1-40  size=125     OK   t=0.0473406  ops=45875      length=11938, 0.8575 of plain NN; counts distance_checks=7750,two_opt_
+H  H3c_tour_heuristic     nearest-neighbour    pool@1-40  size=250     OK   t=0.0167343  ops=31125      length=17602; counts distance_checks=31125
+H  H3c_tour_heuristic     nn+2opt              pool@1-40  size=250     OK   t=0.113556   ops=123750     length=15912, 0.9040 of plain NN; counts distance_checks=31125,two_opt
+H  H3c_tour_heuristic     nearest-neighbour    pool@1-40  size=500     OK   t=0.0616074  ops=124750     length=34256; counts distance_checks=124750
+H  H3c_tour_heuristic     nn+2opt              pool@1-40  size=500     OK   t=0.672837   ops=870250     length=30560, 0.8921 of plain NN; counts distance_checks=124750,two_op
+H  H3c_tour_heuristic     nearest-neighbour    pool@1-40  size=1000    OK   t=0.193916   ops=499500     length=72086; counts distance_checks=499500
+H  H3c_tour_heuristic     nn+2opt              pool@1-40  size=1000    OK   t=3.30164    ops=3490500    length=61652, 0.8553 of plain NN; counts distance_checks=499500,two_op
+H  H3c_tour_heuristic     nearest-neighbour    pool@1-40  size=2000    OK   t=0.653754   ops=1999000    length=134156; counts distance_checks=1999000
+H  H3c_tour_heuristic     nn+2opt              pool@1-40  size=2000    OK   t=21.1159    ops=17975000   length=117198, 0.8736 of plain NN; counts distance_checks=1999000,two_
+H  H4_cover_random        bounded-search       random deg 3 size=10      OK   t=0.0001657  ops=3          cover=5; counts search_nodes=3
+H  H4_cover_random        brute-cover          random deg 3 size=10      OK   t=0.0007625  ops=484        cover=5; counts subsets=484
+H  H4_cover_random        2-approx             random deg 3 size=10      OK   t=4.7e-05    ops=15         cover=8, 1.600x optimum; counts edge_checks=15
+H  H4_cover_random        bounded-search       random deg 3 size=14      OK   t=0.0002146  ops=4          cover=7; counts search_nodes=4
+H  H4_cover_random        brute-cover          random deg 3 size=14      OK   t=0.0081503  ops=6814       cover=7; counts subsets=6814
+H  H4_cover_random        2-approx             random deg 3 size=14      OK   t=3.71e-05   ops=21         cover=10, 1.429x optimum; counts edge_checks=21
+H  H4_cover_random        bounded-search       random deg 3 size=20      OK   t=0.0002469  ops=4          cover=10; counts search_nodes=4
+H  H4_cover_random        brute-cover          random deg 3 size=20      OK   t=0.782393   ops=579576     cover=10; counts subsets=579576
+H  H4_cover_random        2-approx             random deg 3 size=20      OK   t=6.31e-05   ops=30         cover=16, 1.600x optimum; counts edge_checks=30
+H  H4_cover_random        bounded-search       random deg 3 size=28      OK   t=0.0003236  ops=10         cover=13; counts search_nodes=10
+H  H4_cover_random        brute-cover          random deg 3 size=28      DNF  t=           ops=           not started: predicted 344 s > 300 s from the two previous sizes
+H  H4_cover_random        2-approx             random deg 3 size=28      OK   t=5.66e-05   ops=42         cover=24, 1.846x optimum; counts edge_checks=42
+H  H4_cover_random        bounded-search       random deg 3 size=40      OK   t=0.0012245  ops=27         cover=20; counts search_nodes=27
+H  H4_cover_random        brute-cover          random deg 3 size=40      DNF  t=           ops=           not started: predicted 3169058 s > 300 s from the two previous sizes
+H  H4_cover_random        2-approx             random deg 3 size=40      OK   t=6.28e-05   ops=60         cover=30, 1.500x optimum; counts edge_checks=60
+H  H4_cover_random        bounded-search       random deg 3 size=56      OK   t=0.0010963  ops=5          cover=24; counts search_nodes=5
+H  H4_cover_random        brute-cover          random deg 3 size=56      DNF  t=           ops=           not started: predicted 612257770686 s > 300 s from the two previous si
+H  H4_cover_random        2-approx             random deg 3 size=56      OK   t=9.19e-05   ops=84         cover=40, 1.667x optimum; counts edge_checks=84
+H  H4b_cover_real         bounded-search       1-34       size=39      OK   t=0.0001275  ops=1          k=5, cover=5; counts search_nodes=1
+H  H4b_cover_real         bounded-search       2-41       size=125     OK   t=0.0009304  ops=1          k=37, cover=37; counts search_nodes=1
+H  H4b_cover_real         bounded-search       7-45       size=330     OK   t=0.0035059  ops=1          k=106, cover=106; counts search_nodes=1
+H  H4b_cover_real         bounded-search       4-48       size=318     OK   t=0.0021658  ops=1          k=79, cover=79; counts search_nodes=1
+I  I1_closest_scaling     closest-dc           pool@1-00  size=125     OK   t=0.0021142  ops=1366       d2=1241; counts comparisons=1243,distance_checks=123,moves=1750
+I  I1_closest_scaling     closest-brute        pool@1-00  size=125     OK   t=0.003159   ops=7750       d2=1241; counts distance_checks=7750
+I  I1_closest_scaling     closest-dc           pool@1-00  size=250     OK   t=0.0050179  ops=3143       d2=65; counts comparisons=2899,distance_checks=244,moves=4000
+I  I1_closest_scaling     closest-brute        pool@1-00  size=250     OK   t=0.0082866  ops=31125      d2=65; counts distance_checks=31125
+I  I1_closest_scaling     closest-dc           pool@1-00  size=500     OK   t=0.0103492  ops=7201       d2=37; counts comparisons=6711,distance_checks=490,moves=9000
+I  I1_closest_scaling     closest-brute        pool@1-00  size=500     OK   t=0.0832548  ops=124750     d2=37; counts distance_checks=124750
+I  I1_closest_scaling     closest-dc           pool@1-00  size=1000    OK   t=0.0384593  ops=17072      d2=1; counts comparisons=16019,distance_checks=1053,moves=20000
+I  I1_closest_scaling     closest-brute        pool@1-00  size=1000    OK   t=0.356723   ops=499500     d2=1; counts distance_checks=499500
+I  I1_closest_scaling     closest-dc           pool@1-00  size=2000    OK   t=0.0733144  ops=38119      d2=1; counts comparisons=35953,distance_checks=2166,moves=44000
+I  I1_closest_scaling     closest-brute        pool@1-00  size=2000    OK   t=0.681878   ops=1999000    d2=1; counts distance_checks=1999000
+I  I1_closest_scaling     closest-dc           pool@1-00  size=3900    OK   t=0.184947   ops=80100      d2=1; counts comparisons=75804,distance_checks=4296,moves=93600
+I  I1_closest_scaling     closest-brute        pool@1-00  size=3900    OK   t=2.54156    ops=7603050    d2=1; counts distance_checks=7603050
+I  I2_multiply_scaling    karatsuba            serials    size=128     OK   t=0.0024945  ops=8678       digits=256; counts digit_adds=2539,digit_mults=8678
+I  I2_multiply_scaling    schoolbook           serials    size=128     OK   t=0.0033385  ops=16384      digits=256; counts digit_mults=16384
+I  I2_multiply_scaling    karatsuba            serials    size=256     OK   t=0.0088691  ops=25622      digits=512; counts digit_adds=9580,digit_mults=25622
+I  I2_multiply_scaling    schoolbook           serials    size=256     OK   t=0.0124761  ops=65536      digits=512; counts digit_mults=65536
+I  I2_multiply_scaling    karatsuba            serials    size=512     OK   t=0.0283562  ops=78800      digits=1024; counts digit_adds=29974,digit_mults=78800
+I  I2_multiply_scaling    schoolbook           serials    size=512     OK   t=0.0457415  ops=262144     digits=1024; counts digit_mults=262144
+I  I2_multiply_scaling    karatsuba            serials    size=1024    OK   t=0.0656043  ops=236684     digits=2048; counts digit_adds=95667,digit_mults=236684
+I  I2_multiply_scaling    schoolbook           serials    size=1024    OK   t=0.168156   ops=1048576    digits=2048; counts digit_mults=1048576
+I  I2_multiply_scaling    karatsuba            serials    size=2048    OK   t=0.195187   ops=707994     digits=4096; counts digit_adds=301637,digit_mults=707994
+I  I2_multiply_scaling    schoolbook           serials    size=2048    OK   t=0.662881   ops=4194304    digits=4096; counts digit_mults=4194304
+I  I2_multiply_scaling    karatsuba            serials    size=4096    OK   t=0.686103   ops=2131582    digits=8192; counts digit_adds=921205,digit_mults=2131582
+I  I2_multiply_scaling    schoolbook           serials    size=4096    OK   t=5.41639    ops=16777216   digits=8192; counts digit_mults=16777216
+I  I2_multiply_scaling    karatsuba            serials    size=8192    OK   t=2.08375    ops=6399136    digits=16384; counts digit_adds=2810385,digit_mults=6399136
+I  I2_multiply_scaling    schoolbook           serials    size=8192    OK   t=9.64201    ops=67108864   digits=16384; counts digit_mults=67108864
+B  B3_route_corridor      dijkstra-heap        corridor   size=250     OK   t=0.0003834  ops=756        counts edges_examined=508,heap_comparisons=31,heap_moves=535,max_queue
+B  B3_route_corridor      bellman-ford         corridor   size=250     OK   t=0.0056956  ops=31031      agrees with Dijkstra: True; counts edges_examined=60452,relaxations=31
+B  B3_route_corridor      dijkstra-heap        corridor   size=500     OK   t=0.0012206  ops=1513       counts edges_examined=1018,heap_comparisons=57,heap_moves=1067,max_que
+B  B3_route_corridor      bellman-ford         corridor   size=500     OK   t=0.0370763  ops=116778     agrees with Dijkstra: True; counts edges_examined=232104,relaxations=1
+B  B3_route_corridor      dijkstra-heap        corridor   size=1000    OK   t=0.0013412  ops=3035       counts edges_examined=2038,heap_comparisons=122,heap_moves=2149,max_qu
+B  B3_route_corridor      bellman-ford         corridor   size=1000    OK   t=0.103084   ops=495416     agrees with Dijkstra: True; counts edges_examined=966012,relaxations=4
+B  B3_route_corridor      dijkstra-heap        corridor   size=2000    OK   t=0.0026395  ops=6063       counts edges_examined=4078,heap_comparisons=262,heap_moves=4286,max_qu
+B  B3_route_corridor      bellman-ford         corridor   size=2000    OK   t=0.396195   ops=1903768    agrees with Dijkstra: True; counts edges_examined=3800696,relaxations=
+B  B3_route_corridor      dijkstra-heap        corridor   size=4000    OK   t=0.010319   ops=12121      counts edges_examined=8158,heap_comparisons=442,heap_moves=8491,max_qu
+B  B3_route_corridor      bellman-ford         corridor   size=4000    OK   t=2.03673    ops=7556287    agrees with Dijkstra: True; counts edges_examined=15263618,relaxations
+B  B3_route_corridor      dijkstra-heap        corridor   size=8000    OK   t=0.0512099  ops=24239      counts edges_examined=16318,heap_comparisons=1030,heap_moves=17155,max
+B  B3_route_corridor      bellman-ford         corridor   size=8000    OK   t=38.8017    ops=30785802   agrees with Dijkstra: True; counts edges_examined=61600450,relaxations
+H  H4c_cover_dense        bounded-search       random deg 6 size=16      OK   t=0.0008126  ops=11         cover=10; counts search_nodes=11
+H  H4c_cover_dense        brute-cover          random deg 6 size=16      OK   t=0.200701   ops=53026      cover=10; counts subsets=53026
+H  H4c_cover_dense        2-approx             random deg 6 size=16      OK   t=0.0001513  ops=48         cover=16, 1.600x optimum; counts edge_checks=48
+H  H4c_cover_dense        bounded-search       random deg 6 size=20      OK   t=0.0018043  ops=42         cover=12; counts search_nodes=42
+H  H4c_cover_dense        brute-cover          random deg 6 size=20      OK   t=2.10635    ops=795216     cover=12; counts subsets=795216
+H  H4c_cover_dense        2-approx             random deg 6 size=20      OK   t=0.0001259  ops=60         cover=16, 1.333x optimum; counts edge_checks=60
+H  H4c_cover_dense        bounded-search       random deg 6 size=24      OK   t=0.0024211  ops=37         cover=14; counts search_nodes=37
+H  H4c_cover_dense        brute-cover          random deg 6 size=24      OK   t=46.1734    ops=13908210   cover=14; counts subsets=13908210
+H  H4c_cover_dense        2-approx             random deg 6 size=24      OK   t=0.0001523  ops=72         cover=20, 1.429x optimum; counts edge_checks=72
+H  H4c_cover_dense        bounded-search       random deg 6 size=30      OK   t=0.0104391  ops=206        cover=19; counts search_nodes=206
+H  H4c_cover_dense        brute-cover          random deg 6 size=30      DNF  t=           ops=           not started: predicted 4739 s > 300 s from the two previous sizes
+H  H4c_cover_dense        2-approx             random deg 6 size=30      OK   t=0.0001903  ops=90         cover=24, 1.263x optimum; counts edge_checks=90
+H  H4c_cover_dense        bounded-search       random deg 6 size=36      OK   t=0.0086283  ops=163        cover=23; counts search_nodes=163
+H  H4c_cover_dense        brute-cover          random deg 6 size=36      DNF  t=           ops=           not started: predicted 486383 s > 300 s from the two previous sizes
+H  H4c_cover_dense        2-approx             random deg 6 size=36      OK   t=0.0001659  ops=108        cover=34, 1.478x optimum; counts edge_checks=108
+H  H4c_cover_dense        bounded-search       random deg 6 size=44      OK   t=0.0154216  ops=361        cover=27; counts search_nodes=361
+H  H4c_cover_dense        brute-cover          random deg 6 size=44      DNF  t=           ops=           not started: predicted 233723657 s > 300 s from the two previous sizes
+H  H4c_cover_dense        2-approx             random deg 6 size=44      OK   t=0.0002018  ops=132        cover=40, 1.481x optimum; counts edge_checks=132
+H  H4c_cover_dense        bounded-search       random deg 6 size=54      OK   t=0.0126324  ops=257        cover=31; counts search_nodes=257
+H  H4c_cover_dense        brute-cover          random deg 6 size=54      DNF  t=           ops=           not started: predicted 525845445114 s > 300 s from the two previous si
+H  H4c_cover_dense        2-approx             random deg 6 size=54      OK   t=0.0002445  ops=162        cover=46, 1.484x optimum; counts edge_checks=162
+G  G2b_drum_noisy         drum-dp              noisy proportional size=64      OK   t=0.000559   ops=2080       price=812; counts cells=2080
+G  G2b_drum_noisy         drum-greedy          noisy proportional size=64      OK   t=0.0003536  ops=64         price=810, 0.9975 of optimum; counts items_examined=64
+G  G2b_drum_noisy         drum-dp              noisy proportional size=128     OK   t=0.0014859  ops=8256       price=1650; counts cells=8256
+G  G2b_drum_noisy         drum-greedy          noisy proportional size=128     OK   t=0.0010613  ops=17         price=1648, 0.9988 of optimum; counts items_examined=17
+G  G2b_drum_noisy         drum-dp              noisy proportional size=256     OK   t=0.0067433  ops=32896      price=3311; counts cells=32896
+G  G2b_drum_noisy         drum-greedy          noisy proportional size=256     OK   t=0.0017946  ops=94         price=3307, 0.9988 of optimum; counts items_examined=94
+G  G2b_drum_noisy         drum-dp              noisy proportional size=512     OK   t=0.0356401  ops=131328     price=6641; counts cells=131328
+G  G2b_drum_noisy         drum-greedy          noisy proportional size=512     OK   t=0.0057591  ops=341        price=6639, 0.9997 of optimum; counts items_examined=341
+G  G2b_drum_noisy         drum-dp              noisy proportional size=1024    OK   t=0.144711   ops=524800     price=13304; counts cells=524800
+G  G2b_drum_noisy         drum-greedy          noisy proportional size=1024    OK   t=0.0120475  ops=180        price=13304, 1.0000 of optimum; counts items_examined=180
+G  G2b_drum_noisy         drum-dp              noisy proportional size=2048    OK   t=0.303444   ops=2098176    price=26612; counts cells=2098176
+G  G2b_drum_noisy         drum-greedy          noisy proportional size=2048    OK   t=0.0259386  ops=1054       price=26604, 0.9997 of optimum; counts items_examined=1054
+G  G2b_drum_noisy         drum-dp              noisy proportional size=4096    OK   t=2.41606    ops=8390656    price=53248; counts cells=8390656
+G  G2b_drum_noisy         drum-greedy          noisy proportional size=4096    OK   t=0.0605254  ops=2066       price=53245, 0.9999 of optimum; counts items_examined=2066
+I  I2b_karatsuba_cutoff   karatsuba            serials d=4096 size=4       OK   t=2.03425    ops=1079524    digits=8192; counts digit_adds=3455867,digit_mults=1079524
+I  I2b_karatsuba_cutoff   karatsuba            serials d=4096 size=8       OK   t=1.24435    ops=1295322    digits=8192; counts digit_adds=2197560,digit_mults=1295322
+I  I2b_karatsuba_cutoff   karatsuba            serials d=4096 size=16      OK   t=0.739881   ops=1640158    digits=8192; counts digit_adds=1420338,digit_mults=1640158
+I  I2b_karatsuba_cutoff   karatsuba            serials d=4096 size=32      OK   t=0.500813   ops=2131582    digits=8192; counts digit_adds=921205,digit_mults=2131582
+I  I2b_karatsuba_cutoff   karatsuba            serials d=4096 size=64      OK   t=0.742569   ops=2797108    digits=8192; counts digit_adds=598210,digit_mults=2797108
+I  I2b_karatsuba_cutoff   karatsuba            serials d=4096 size=128     OK   t=0.929758   ops=3685404    digits=8192; counts digit_adds=385330,digit_mults=3685404
+I  I2b_karatsuba_cutoff   karatsuba            serials d=4096 size=256     OK   t=0.960005   ops=4849978    digits=8192; counts digit_adds=244697,digit_mults=4849978
+I  I2b_karatsuba_cutoff   karatsuba            serials d=4096 size=512     OK   t=1.19613    ops=6434324    digits=8192; counts digit_adds=147612,digit_mults=6434324
+experiments finished in 4346.5 s -> results\results.csv
+wrote 57 fits, 28 comparisons, 10 DNF predictions, 30 plots
+exit 0
+end 00:31:45

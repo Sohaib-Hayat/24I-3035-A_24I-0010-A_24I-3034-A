@@ -1,0 +1,39 @@
+250 / 3622 cases, 26 s
+500 / 3622 cases, 65 s
+750 / 3622 cases, 102 s
+1000 / 3622 cases, 140 s
+1250 / 3622 cases, 174 s
+1500 / 3622 cases, 197 s
+1750 / 3622 cases, 217 s
+2000 / 3622 cases, 243 s
+2250 / 3622 cases, 269 s
+2500 / 3622 cases, 300 s
+2750 / 3622 cases, 339 s
+3000 / 3622 cases, 364 s
+3250 / 3622 cases, 397 s
+3500 / 3622 cases, 427 s
+MASTER-DATASET VERIFICATION SWEEP
+data: data\master_v1, version master_release_v1, sha256 44ea4c6504689f5490bcccefc06919c1951472f93b4c0bf649917437a46dc359
+cases checked: 3622 of 3622, 446 s, solver time limit 20 s per call
+
+check                     ok   FAIL    DNF   skip
+claim_cargo             1429      0      0      0
+claim_window_count      1429      0      0      0
+claim_window_value      1429      0      0      0
+claim_drum              1429      0      0      0
+claim_tour              1429      0      0      0
+claim_cover             1429      0      0      0
+pattern_counts          3622      0      0      0
+edit_bound              3622      0      0      0
+planted_safety          3622      0      0      0
+planted_rations         3622      0      0      0
+planted_cover           3622      0      0      0
+planted_tour            3622      0      0      0
+solve_safety            3622      0      0      0
+solve_rations           3622      0      0      0
+solve_cover             3622      0      0      0
+targets_reachable       3622      0      0      0
+
+FAIL by authoring group (candidate defects to report to the TAs with the case_id):
+
+Every non-ok row (case_id, check, detail) is in results/master_sweep.csv.

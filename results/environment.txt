@@ -1,0 +1,10 @@
+date: 2026-11-29 23:18:58 +0500
+cpu: AMD Ryzen 5 5500U with Radeon Graphics (12 logical cores; experiments run single-threaded)
+memory: 7.3 GB
+os: Windows-11-10.0.26200-SP0
+python: 3.13.7 (CPython)
+numpy (fits only): 2.5.5
+data: master_v1, version master_release_v1, sha256 (20 tables) 44ea4c6504689f5490bcccefc06919c1951472f93b4c0bf649917437a46dc359, 3622 cases
+timer: time.perf_counter; warm-up 1 run discarded; median of 5 runs; IQR = Q3-Q1
+memory: tracemalloc peak during one extra run (allocations beyond the prebuilt input)
+group seed s = 35; DNF limit 300 s

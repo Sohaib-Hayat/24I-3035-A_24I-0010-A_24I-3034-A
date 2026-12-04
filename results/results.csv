@@ -1,0 +1,436 @@
+module,experiment,algorithm,instance,size,size2,time_s,time_iqr_s,ops,mem_bytes,status,note
+A,A1_knapsack_scaling,knapsack-dp,pool@1-40,32,126,0.000801,4.13e-05,3749,11712,OK,"value=1183; counts cells=3749,items_examined=32,table_bytes=5080"
+A,A1_knapsack_scaling,greedy-ratio,pool@1-40,32,126,0.0002847,0.000459,155,1656,OK,"value=1173, 0.9915 of optimum; counts comparisons=123,items_examined=32,moves=160"
+A,A1_knapsack_scaling,knapsack-dp,pool@1-40,64,284,0.0043552,0.000624,17528,34544,OK,"value=2458; counts cells=17528,items_examined=64,table_bytes=20520"
+A,A1_knapsack_scaling,greedy-ratio,pool@1-40,64,284,0.0003849,7.12e-05,368,2488,OK,"value=2452, 0.9976 of optimum; counts comparisons=304,items_examined=64,moves=384"
+A,A1_knapsack_scaling,knapsack-dp,pool@1-40,128,558,0.0125163,0.00163,70155,103328,OK,"value=4807; counts cells=70155,items_examined=128,table_bytes=76024"
+A,A1_knapsack_scaling,greedy-ratio,pool@1-40,128,558,0.0007365,0.000207,864,4024,OK,"value=4799, 0.9983 of optimum; counts comparisons=736,items_examined=128,moves=896"
+A,A1_knapsack_scaling,knapsack-dp,pool@1-40,256,1134,0.0497267,0.000921,287725,354368,OK,"value=9489; counts cells=287725,items_examined=256,table_bytes=299640"
+A,A1_knapsack_scaling,greedy-ratio,pool@1-40,256,1134,0.000988,0.000151,1988,7096,OK,"value=9478, 0.9988 of optimum; counts comparisons=1732,items_examined=256,moves=2048"
+A,A1_knapsack_scaling,knapsack-dp,pool@1-40,512,2137,0.128672,0.00348,1089313,1216532,OK,"value=19763; counts cells=1089313,items_examined=512,table_bytes=1111760"
+A,A1_knapsack_scaling,greedy-ratio,pool@1-40,512,2137,0.0026717,0.00028,4485,21620,OK,"value=19758, 0.9997 of optimum; counts comparisons=3973,items_examined=512,moves=4608"
+A,A1_knapsack_scaling,knapsack-dp,pool@1-40,1024,4343,0.563996,0.0374,4437398,4694468,OK,"value=38779; counts cells=4437398,items_examined=1024,table_bytes=4483008"
+A,A1_knapsack_scaling,greedy-ratio,pool@1-40,1024,4343,0.0051291,0.000709,9986,50340,OK,"value=38770, 0.9998 of optimum; counts comparisons=8962,items_examined=1024,moves=10240"
+A,A1_knapsack_scaling,knapsack-dp,pool@1-40,2048,8677,2.25155,0.137,17750851,18265076,OK,"value=78602; counts cells=17750851,items_examined=2048,table_bytes=17841968"
+A,A1_knapsack_scaling,greedy-ratio,pool@1-40,2048,8677,0.0153148,0.00171,22004,107684,OK,"value=78602, 1.0000 of optimum; counts comparisons=19956,items_examined=2048,moves=22528"
+A,A2_knapsack_exact,exhaustive,pool@1-00,8,25,0.000161,5.2e-06,256,864,OK,value=339; counts subsets=256
+A,A2_knapsack_exact,knapsack-dp,pool@1-00,8,25,6.07e-05,1.28e-05,145,1936,OK,"value=339; counts cells=145,items_examined=8,table_bytes=416"
+A,A2_knapsack_exact,exhaustive,pool@1-00,10,38,0.0003641,1.64e-05,1024,992,OK,value=421; counts subsets=1024
+A,A2_knapsack_exact,knapsack-dp,pool@1-00,10,38,7.22e-05,6e-07,294,2848,OK,"value=421; counts cells=294,items_examined=10,table_bytes=702"
+A,A2_knapsack_exact,exhaustive,pool@1-00,12,45,0.0012843,2.88e-05,4096,992,OK,value=462; counts subsets=4096
+A,A2_knapsack_exact,knapsack-dp,pool@1-00,12,45,8.9e-05,2.22e-05,438,3404,OK,"value=462; counts cells=438,items_examined=12,table_bytes=920"
+A,A2_knapsack_exact,exhaustive,pool@1-00,15,63,0.0116204,0.000771,32768,992,OK,value=558; counts subsets=32768
+A,A2_knapsack_exact,knapsack-dp,pool@1-00,15,63,0.0001221,1.1e-06,801,4703,OK,"value=558; counts cells=801,items_examined=15,table_bytes=1472"
+A,A2_knapsack_exact,exhaustive,pool@1-00,19,94,0.171204,0.00141,524288,1056,OK,value=694; counts subsets=524288
+A,A2_knapsack_exact,knapsack-dp,pool@1-00,19,94,0.0003333,6.33e-05,1569,7144,OK,"value=694; counts cells=1569,items_examined=19,table_bytes=2565"
+A,A2_knapsack_exact,exhaustive,pool@1-00,24,120,7.40617,0.6,16777216,1056,OK,value=892; counts subsets=16777216
+A,A2_knapsack_exact,knapsack-dp,pool@1-00,24,120,0.0003022,7.2e-06,2604,9600,OK,"value=892; counts cells=2604,items_examined=24,table_bytes=3872"
+A,A3_sort_dock_order,merge-sort,1-46 dock-order,125,,0.0002457,4.2e-06,1367,2320,OK,"counts comparisons=492,moves=875"
+A,A3_sort_dock_order,quicksort-first-pivot,1-46 dock-order,125,,0.0010044,7.15e-05,3447,3472,OK,"counts comparisons=2905,max_stack_depth=64,moves=542"
+A,A3_sort_dock_order,merge-sort,1-46 shuffled,125,,0.0003014,1.06e-05,1583,2320,OK,"counts comparisons=708,moves=875"
+A,A3_sort_dock_order,quicksort-first-pivot,1-46 shuffled,125,,0.0002934,2.8e-06,1529,1936,OK,"counts comparisons=793,max_stack_depth=14,moves=736"
+A,A3_sort_dock_order,merge-sort,1-46 dock-order,250,,0.0004979,8.1e-06,3241,4312,OK,"counts comparisons=1241,moves=2000"
+A,A3_sort_dock_order,quicksort-first-pivot,1-46 dock-order,250,,0.001095,1.28e-05,5228,3664,OK,"counts comparisons=3822,max_stack_depth=50,moves=1406"
+A,A3_sort_dock_order,merge-sort,1-46 shuffled,250,,0.0006492,7.47e-05,3675,4312,OK,"counts comparisons=1675,moves=2000"
+A,A3_sort_dock_order,quicksort-first-pivot,1-46 shuffled,250,,0.0006918,6.5e-06,4175,3024,OK,"counts comparisons=2203,max_stack_depth=15,moves=1972"
+A,A3_sort_dock_order,merge-sort,1-46 dock-order,500,,0.0014604,0.00111,7447,8532,OK,"counts comparisons=2947,moves=4500"
+A,A3_sort_dock_order,quicksort-first-pivot,1-46 dock-order,500,,0.0054255,0.00177,15190,10048,OK,"counts comparisons=12344,max_stack_depth=71,moves=2846"
+A,A3_sort_dock_order,merge-sort,1-46 shuffled,500,,0.0020077,0.000386,8352,8532,OK,"counts comparisons=3852,moves=4500"
+A,A3_sort_dock_order,quicksort-first-pivot,1-46 shuffled,500,,0.0021695,6.57e-05,10071,5696,OK,"counts comparisons=4935,max_stack_depth=21,moves=5136"
+A,A3_sort_dock_order,merge-sort,1-46 dock-order,1000,,0.0033923,0.000232,16783,16564,OK,"counts comparisons=6783,moves=10000"
+A,A3_sort_dock_order,quicksort-first-pivot,1-46 dock-order,1000,,0.0100487,0.000376,35594,10816,OK,"counts comparisons=29638,max_stack_depth=83,moves=5956"
+A,A3_sort_dock_order,merge-sort,1-46 shuffled,1000,,0.0032871,0.000206,18711,16564,OK,"counts comparisons=8711,moves=10000"
+A,A3_sort_dock_order,quicksort-first-pivot,1-46 shuffled,1000,,0.0034034,1.29e-05,21861,10048,OK,"counts comparisons=11519,max_stack_depth=25,moves=10342"
+A,A3_sort_dock_order,merge-sort,1-46 dock-order,2000,,0.0056071,0.000155,37386,32580,OK,"counts comparisons=15386,moves=22000"
+A,A3_sort_dock_order,quicksort-first-pivot,1-46 dock-order,2000,,0.0203781,0.00106,86661,22944,OK,"counts comparisons=75179,max_stack_depth=104,moves=11482"
+A,A3_sort_dock_order,merge-sort,1-46 shuffled,2000,,0.0070065,0.000131,41414,32580,OK,"counts comparisons=19414,moves=22000"
+A,A3_sort_dock_order,quicksort-first-pivot,1-46 shuffled,2000,,0.0087996,0.000664,52729,18576,OK,"counts comparisons=26495,max_stack_depth=25,moves=26234"
+B,B1_route_scaling,dijkstra-heap,synthetic,250,499,0.0010594,8.09e-05,1123,15560,OK,"counts edges_examined=998,heap_comparisons=3763,heap_moves=2714,max_queue=140,nodes_visited=250,queue_ops=624,relaxations=499"
+B,B1_route_scaling,bellman-ford,synthetic,250,499,0.0007883,1.9e-05,4314,77040,OK,"agrees with Dijkstra: True; counts edges_examined=4990,relaxations=4314,rounds=5"
+B,B1_route_scaling,bfs,synthetic,250,499,0.000196,8.1e-06,998,6424,OK,"counts edges_examined=998,nodes_visited=250,queue_ops=500"
+B,B1_route_scaling,dijkstra-heap,synthetic,500,999,0.0023599,0.000196,2275,30308,OK,"counts edges_examined=1998,heap_comparisons=8780,heap_moves=6071,max_queue=271,nodes_visited=500,queue_ops=1276,relaxations=999"
+B,B1_route_scaling,bellman-ford,synthetic,500,999,0.0019934,4.12e-05,10381,160556,OK,"agrees with Dijkstra: True; counts edges_examined=11988,relaxations=10381,rounds=6"
+B,B1_route_scaling,bfs,synthetic,500,999,0.0004116,6.3e-06,1998,12500,OK,"counts edges_examined=1998,nodes_visited=500,queue_ops=1000"
+B,B1_route_scaling,dijkstra-heap,synthetic,1000,1999,0.0048751,0.000152,4513,58980,OK,"counts edges_examined=3998,heap_comparisons=19785,heap_moves=13170,max_queue=527,nodes_visited=1000,queue_ops=2514,relaxations=1999"
+B,B1_route_scaling,bellman-ford,synthetic,1000,1999,0.0041925,1.21e-05,22439,329708,OK,"agrees with Dijkstra: True; counts edges_examined=27986,relaxations=22439,rounds=7"
+B,B1_route_scaling,bfs,synthetic,1000,1999,0.0007375,4.26e-05,3998,25140,OK,"counts edges_examined=3998,nodes_visited=1000,queue_ops=2000"
+B,B1_route_scaling,dijkstra-heap,synthetic,2000,3999,0.0111095,0.000299,9111,117508,OK,"counts edges_examined=7998,heap_comparisons=45717,heap_moves=29570,max_queue=1071,nodes_visited=2000,queue_ops=5112,relaxations=3999"
+B,B1_route_scaling,bellman-ford,synthetic,2000,3999,0.0109918,0.000415,55383,670796,OK,"agrees with Dijkstra: True; counts edges_examined=63984,relaxations=55383,rounds=8"
+B,B1_route_scaling,bfs,synthetic,2000,3999,0.0014899,0.000101,7998,48468,OK,"counts edges_examined=7998,nodes_visited=2000,queue_ops=4000"
+B,B1_route_scaling,dijkstra-heap,synthetic,4000,7999,0.0251689,0.000901,18121,234020,OK,"counts edges_examined=15998,heap_comparisons=100091,heap_moves=63198,max_queue=2127,nodes_visited=4000,queue_ops=10122,relaxations=7999"
+B,B1_route_scaling,bellman-ford,synthetic,4000,7999,0.0237448,0.00417,120048,1353356,OK,"agrees with Dijkstra: True; counts edges_examined=143982,relaxations=120048,rounds=9"
+B,B1_route_scaling,bfs,synthetic,4000,7999,0.003292,0.000259,15998,97332,OK,"counts edges_examined=15998,nodes_visited=4000,queue_ops=8000"
+B,B1_route_scaling,dijkstra-heap,synthetic,8000,15999,0.0566268,0.00234,36317,468276,OK,"counts edges_examined=31998,heap_comparisons=220905,heap_moves=136955,max_queue=4257,nodes_visited=8000,queue_ops=20318,relaxations=15999"
+B,B1_route_scaling,bellman-ford,synthetic,8000,15999,0.0697698,0.00182,279780,2732268,OK,"agrees with Dijkstra: True; counts edges_examined=319980,relaxations=279780,rounds=10"
+B,B1_route_scaling,bfs,synthetic,8000,15999,0.0079763,0.000771,31998,195508,OK,"counts edges_examined=31998,nodes_visited=8000,queue_ops=16000"
+B,B1_route_scaling,dijkstra-heap,synthetic,16000,31999,0.121013,0.00157,72685,939652,OK,"counts edges_examined=63998,heap_comparisons=483721,heap_moves=294973,max_queue=8559,nodes_visited=16000,queue_ops=40686,relaxations=31999"
+B,B1_route_scaling,bellman-ford,synthetic,16000,31999,0.16247,0.0139,578727,5494956,OK,"agrees with Dijkstra: True; counts edges_examined=703978,relaxations=578727,rounds=11"
+B,B1_route_scaling,bfs,synthetic,16000,31999,0.0200917,0.000254,63998,392916,OK,"counts edges_examined=63998,nodes_visited=16000,queue_ops=32000"
+B,B2_trap48_quality,dijkstra-heap,4-48 target 258,2055,2363,0.0110766,0.000248,2363,726984,OK,"cheapest=59, fewest-roads cost=187 (3.17x), roads 38 vs 3; counts edges_examined=4726,heap_comparisons=3015,heap_moves=7026,max_queue=10,nodes_visited=2055,queue_ops=4208,relaxations=2363"
+B,B2_trap48_quality,dijkstra-heap,4-48 target 80,2055,2363,0.0114008,0.000283,2363,741768,OK,"cheapest=11428, fewest-roads cost=12862 (1.13x), roads 942 vs 884; counts edges_examined=4726,heap_comparisons=3015,heap_moves=7026,max_queue=10,nodes_visited=2055,queue_ops=4208,relaxations=2363"
+B,B2_trap48_quality,dijkstra-heap,4-48 target 1298,2055,2363,0.0113615,0.000368,2363,740504,OK,"cheapest=10846, fewest-roads cost=12235 (1.13x), roads 894 vs 838; counts edges_examined=4726,heap_comparisons=3015,heap_moves=7026,max_queue=10,nodes_visited=2055,queue_ops=4208,relaxations=2363"
+C,C1_windows_scaling,earliest-finish,pool@1-20,125,,0.0004864,1.6e-05,840,10800,OK,"count=35; counts comparisons=715,items_examined=125,moves=875"
+C,C1_windows_scaling,weighted-dp,pool@1-20,125,,0.0006016,2.06e-05,1531,10800,OK,"value=2032; counts cells=125,comparisons=715,items_examined=125,moves=875,probes=691"
+C,C1_windows_scaling,greedy-value,pool@1-20,125,,0.0005882,3.4e-06,839,10800,OK,"value=1860, 0.9154 of optimum; counts comparisons=714,items_examined=125,moves=875"
+C,C1_windows_scaling,earliest-finish,pool@1-20,250,,0.0009594,8.7e-06,1827,10800,OK,"count=52; counts comparisons=1577,items_examined=250,moves=2000"
+C,C1_windows_scaling,weighted-dp,pool@1-20,250,,0.0012138,8.18e-05,3448,12860,OK,"value=3068; counts cells=250,comparisons=1577,items_examined=250,moves=2000,probes=1621"
+C,C1_windows_scaling,greedy-value,pool@1-20,250,,0.0012004,2.28e-05,1916,10800,OK,"value=2799, 0.9123 of optimum; counts comparisons=1666,items_examined=250,moves=2000"
+C,C1_windows_scaling,earliest-finish,pool@1-20,500,,0.0021201,0.000545,4020,41520,OK,"count=76; counts comparisons=3520,items_examined=500,moves=4500"
+C,C1_windows_scaling,weighted-dp,pool@1-20,500,,0.0026156,3.05e-05,7781,41520,OK,"value=4357; counts cells=500,comparisons=3520,items_examined=500,moves=4500,probes=3761"
+C,C1_windows_scaling,greedy-value,pool@1-20,500,,0.0025868,2.24e-05,4337,41520,OK,"value=3548, 0.8143 of optimum; counts comparisons=3837,items_examined=500,moves=4500"
+C,C1_windows_scaling,earliest-finish,pool@1-20,1000,,0.0040941,7.89e-05,8544,41520,OK,"count=142; counts comparisons=7544,items_examined=1000,moves=10000"
+C,C1_windows_scaling,weighted-dp,pool@1-20,1000,,0.0055076,8.41e-05,17076,66966,OK,"value=8403; counts cells=1000,comparisons=7544,items_examined=1000,moves=10000,probes=8532"
+C,C1_windows_scaling,greedy-value,pool@1-20,1000,,0.0056902,8.31e-05,9686,41520,OK,"value=6681, 0.7951 of optimum; counts comparisons=8686,items_examined=1000,moves=10000"
+C,C1_windows_scaling,earliest-finish,pool@1-20,2000,,0.0088842,0.000182,18156,164400,OK,"count=277; counts comparisons=16156,items_examined=2000,moves=22000"
+C,C1_windows_scaling,weighted-dp,pool@1-20,2000,,0.012416,0.00143,37235,164400,OK,"value=16854; counts cells=2000,comparisons=16156,items_examined=2000,moves=22000,probes=19079"
+C,C1_windows_scaling,greedy-value,pool@1-20,2000,,0.0124467,0.000439,21414,164400,OK,"value=12663, 0.7513 of optimum; counts comparisons=19414,items_examined=2000,moves=22000"
+C,C1_windows_scaling,earliest-finish,pool@1-20,4000,,0.0189913,0.00109,39384,164400,OK,"count=437; counts comparisons=35384,items_examined=4000,moves=48000"
+C,C1_windows_scaling,weighted-dp,pool@1-20,4000,,0.0254879,0.000627,81565,282666,OK,"value=27223; counts cells=4000,comparisons=35384,items_examined=4000,moves=48000,probes=42181"
+C,C1_windows_scaling,greedy-value,pool@1-20,4000,,0.0273154,0.000473,46821,164400,OK,"value=20482, 0.7524 of optimum; counts comparisons=42821,items_examined=4000,moves=48000"
+C,C1_windows_scaling,earliest-finish,pool@1-20,8000,,0.0445316,0.00259,90793,655920,OK,"count=519; counts comparisons=82793,items_examined=8000,moves=104000"
+C,C1_windows_scaling,weighted-dp,pool@1-20,8000,,0.0598979,0.00384,183293,655920,OK,"value=32572; counts cells=8000,comparisons=82793,items_examined=8000,moves=104000,probes=92500"
+C,C1_windows_scaling,greedy-value,pool@1-20,8000,,0.0594689,0.00267,101590,655920,OK,"value=23074, 0.7084 of optimum; counts comparisons=93590,items_examined=8000,moves=104000"
+C,C1_windows_scaling,earliest-finish,pool@1-20,16000,,0.103457,0.00344,194301,655920,OK,"count=775; counts comparisons=178301,items_examined=16000,moves=224000"
+C,C1_windows_scaling,weighted-dp,pool@1-20,16000,,0.139813,0.00346,395490,1094570,OK,"value=49016; counts cells=16000,comparisons=178301,items_examined=16000,moves=224000,probes=201189"
+C,C1_windows_scaling,greedy-value,pool@1-20,16000,,0.154095,0.0537,219087,655920,OK,"value=29870, 0.6094 of optimum; counts comparisons=203087,items_examined=16000,moves=224000"
+C,C2_windows_exact,exhaustive,pool@1-00,8,,9.43e-05,5.8e-06,81,2104,OK,value=153; counts subsets=81
+C,C2_windows_exact,weighted-dp,pool@1-00,8,,6.29e-05,4.1e-06,39,1218,OK,"value=153; counts cells=8,comparisons=16,items_examined=8,moves=24,probes=15"
+C,C2_windows_exact,exhaustive,pool@1-00,10,,0.0001516,1.53e-05,204,2176,OK,value=192; counts subsets=204
+C,C2_windows_exact,weighted-dp,pool@1-00,10,,7.14e-05,2.1e-06,58,1292,OK,"value=192; counts cells=10,comparisons=26,items_examined=10,moves=40,probes=22"
+C,C2_windows_exact,exhaustive,pool@1-00,12,,0.0002577,0.000143,458,2372,OK,value=345; counts subsets=458
+C,C2_windows_exact,weighted-dp,pool@1-00,12,,7.85e-05,7e-06,72,1502,OK,"value=345; counts cells=12,comparisons=32,items_examined=12,moves=48,probes=28"
+C,C2_windows_exact,exhaustive,pool@1-00,15,,0.0007943,2.09e-05,1379,2548,OK,value=439; counts subsets=1379
+C,C2_windows_exact,weighted-dp,pool@1-00,15,,8.54e-05,2.1e-06,96,1617,OK,"value=439; counts cells=15,comparisons=42,items_examined=15,moves=60,probes=39"
+C,C2_windows_exact,exhaustive,pool@1-00,19,,0.0046766,7.19e-05,9317,3480,OK,value=495; counts subsets=9317
+C,C2_windows_exact,weighted-dp,pool@1-00,19,,0.0001104,6e-07,138,3120,OK,"value=495; counts cells=19,comparisons=64,items_examined=19,moves=95,probes=55"
+C,C2_windows_exact,exhaustive,pool@1-00,24,,0.0302233,0.000208,60473,3480,OK,value=561; counts subsets=60473
+C,C2_windows_exact,weighted-dp,pool@1-00,24,,0.0002045,4.81e-05,182,3120,OK,"value=561; counts cells=24,comparisons=81,items_examined=24,moves=120,probes=77"
+C,C2_windows_exact,exhaustive,pool@1-00,30,,0.305847,0.0446,512939,3480,OK,value=607; counts subsets=512939
+C,C2_windows_exact,weighted-dp,pool@1-00,30,,0.0001697,5.9e-06,235,3120,OK,"value=607; counts cells=30,comparisons=101,items_examined=30,moves=150,probes=104"
+D,D1_queue_scaling,binary-heap,pool@1-20,500,,0.0022796,0.000123,12795,53940,OK,"max_backlog=211; counts comparisons=7193,moves=5602,queue_ops=1000"
+D,D1_queue_scaling,linear-scan,pool@1-20,500,,0.0054813,0.000433,53743,53868,OK,"max_backlog=211; counts comparisons=52831,moves=912,queue_ops=1000"
+D,D1_queue_scaling,binary-heap,pool@1-20,1000,,0.0053329,0.00027,29544,115728,OK,"max_backlog=416; counts comparisons=16863,moves=12681,queue_ops=2000"
+D,D1_queue_scaling,linear-scan,pool@1-20,1000,,0.0251662,0.00593,212567,115656,OK,"max_backlog=416; counts comparisons=210734,moves=1833,queue_ops=2000"
+D,D1_queue_scaling,binary-heap,pool@1-20,2000,,0.0107311,0.000396,66944,231280,OK,"max_backlog=732; counts comparisons=38553,moves=28391,queue_ops=4000"
+D,D1_queue_scaling,linear-scan,pool@1-20,2000,,0.0667641,0.000814,783841,231208,OK,"max_backlog=732; counts comparisons=780204,moves=3637,queue_ops=4000"
+D,D1_queue_scaling,binary-heap,pool@1-20,4000,,0.0310684,0.00463,148897,466448,OK,"max_backlog=1393; counts comparisons=86430,moves=62467,queue_ops=8000"
+D,D1_queue_scaling,linear-scan,pool@1-20,4000,,0.244019,0.00529,2913464,466376,OK,"max_backlog=1393; counts comparisons=2906209,moves=7255,queue_ops=8000"
+D,D1_queue_scaling,binary-heap,pool@1-20,8000,,0.0509007,0.00104,329167,891472,OK,"max_backlog=2518; counts comparisons=192017,moves=137150,queue_ops=16000"
+D,D1_queue_scaling,linear-scan,pool@1-20,8000,,0.932217,0.0699,10837704,891400,OK,"max_backlog=2518; counts comparisons=10823338,moves=14366,queue_ops=16000"
+D,D1_queue_scaling,binary-heap,pool@1-20,16000,,0.207129,0.0345,718114,1664880,OK,"max_backlog=5334; counts comparisons=421576,moves=296538,queue_ops=32000"
+D,D1_queue_scaling,linear-scan,pool@1-20,16000,,8.75561,3.3,41841756,1664808,OK,"max_backlog=5334; counts comparisons=41812834,moves=28922,queue_ops=32000"
+E,E1_search_scaling,kmp,pool@1-40,12500,12,0.0035585,0.00024,12677,2824,OK,"occurrences=0; counts char_comparisons=12665,pre_comparisons=12,table_entries=12"
+E,E1_search_scaling,naive,pool@1-40,12500,12,0.0035033,0.000651,12658,2824,OK,occurrences=0; counts char_comparisons=12658
+E,E1_search_scaling,kmp,pool@1-40,25000,12,0.0073607,0.000274,25348,2824,OK,"occurrences=1; counts char_comparisons=25336,pre_comparisons=12,table_entries=12"
+E,E1_search_scaling,naive,pool@1-40,25000,12,0.0081549,0.000531,25345,2824,OK,occurrences=1; counts char_comparisons=25345
+E,E1_search_scaling,kmp,pool@1-40,50000,12,0.0118747,0.00148,50659,2824,OK,"occurrences=1; counts char_comparisons=50647,pre_comparisons=12,table_entries=12"
+E,E1_search_scaling,naive,pool@1-40,50000,12,0.0118565,0.00143,50662,2824,OK,occurrences=1; counts char_comparisons=50662
+E,E1_search_scaling,kmp,pool@1-40,100000,12,0.019974,0.00111,101118,2824,OK,"occurrences=1; counts char_comparisons=101106,pre_comparisons=12,table_entries=12"
+E,E1_search_scaling,naive,pool@1-40,100000,12,0.0275063,0.000541,101133,2824,OK,occurrences=1; counts char_comparisons=101133
+E,E1_search_scaling,kmp,pool@1-40,200000,12,0.0580177,0.00237,202311,2824,OK,"occurrences=1; counts char_comparisons=202299,pre_comparisons=12,table_entries=12"
+E,E1_search_scaling,naive,pool@1-40,200000,12,0.0578959,0.00532,202352,2824,OK,occurrences=1; counts char_comparisons=202352
+E,E1_search_scaling,kmp,pool@1-40,400000,12,0.106163,0.00351,404738,2824,OK,"occurrences=1; counts char_comparisons=404726,pre_comparisons=12,table_entries=12"
+E,E1_search_scaling,naive,pool@1-40,400000,12,0.115805,0.00785,404839,2824,OK,occurrences=1; counts char_comparisons=404839
+E,E2_search_trap49,kmp,2-49,3539,40,0.001612,0.000441,5347,700,OK,"occurrences=0; counts char_comparisons=5289,pre_comparisons=58,table_entries=40"
+E,E2_search_trap49,naive,2-49,3539,40,0.0124486,0.000918,71750,432,OK,occurrences=0; counts char_comparisons=71750
+E,E2_search_trap49,kmp,2-49,7078,40,0.001996,0.000289,10656,700,OK,"occurrences=0; counts char_comparisons=10598,pre_comparisons=58,table_entries=40"
+E,E2_search_trap49,naive,2-49,7078,40,0.0257077,0.000958,144319,432,OK,occurrences=0; counts char_comparisons=144319
+E,E2_search_trap49,kmp,2-49,14156,40,0.0047694,0.00048,21273,700,OK,"occurrences=0; counts char_comparisons=21215,pre_comparisons=58,table_entries=40"
+E,E2_search_trap49,naive,2-49,14156,40,0.0466268,0.00794,289418,432,OK,occurrences=0; counts char_comparisons=289418
+E,E2_search_trap49,kmp,2-49,28312,40,0.0082708,0.00268,42507,700,OK,"occurrences=0; counts char_comparisons=42449,pre_comparisons=58,table_entries=40"
+E,E2_search_trap49,naive,2-49,28312,40,0.0826166,0.0022,579616,432,OK,occurrences=0; counts char_comparisons=579616
+E,E2_search_trap49,kmp,2-49,56624,40,0.0194877,0.00106,84975,700,OK,"occurrences=0; counts char_comparisons=84917,pre_comparisons=58,table_entries=40"
+E,E2_search_trap49,naive,2-49,56624,40,0.21621,0.0116,1160012,432,OK,occurrences=0; counts char_comparisons=1160012
+E,E3_edit_scaling,edit-dp,pooled reports,64,64,0.0013739,9.24e-05,4096,42984,OK,"distance=3; counts cells=4096,char_comparisons=4096"
+E,E3_edit_scaling,edit-dp,pooled reports,128,128,0.0045741,0.00048,16384,151208,OK,"distance=6; counts cells=16384,char_comparisons=16384"
+E,E3_edit_scaling,edit-dp,pooled reports,256,256,0.0183123,0.000101,65536,564008,OK,"distance=17; counts cells=65536,char_comparisons=65536"
+E,E3_edit_scaling,edit-dp,pooled reports,512,512,0.0827682,0.00912,262144,4398720,OK,"distance=60; counts cells=262144,char_comparisons=262144"
+E,E3_edit_scaling,edit-dp,pooled reports,1024,1024,0.413671,0.0429,1048576,29739072,OK,"distance=116; counts cells=1048576,char_comparisons=1048576"
+E,E3_edit_scaling,edit-dp,pooled reports,2048,2048,1.46512,0.27,4194304,149002784,OK,"distance=235; counts cells=4194304,char_comparisons=4194304"
+E,E4_huffman_scaling,huffman,pool@1-40,12500,,0.0025414,0.000227,13056,13058,OK,"bits=61673, 0.8223 of 6-bit; counts comparisons=556,distinct=38,moves=483,queue_ops=150,symbols_counted=12500"
+E,E4_huffman_scaling,fixed-6bit,pool@1-40,12500,,0.0004815,9.72e-05,12500,3327,OK,bits=75000; counts 
+E,E4_huffman_scaling,huffman,pool@1-40,25000,,0.0048362,0.000879,25555,13670,OK,"bits=123074, 0.8205 of 6-bit; counts comparisons=555,distinct=38,moves=483,queue_ops=150,symbols_counted=25000"
+E,E4_huffman_scaling,fixed-6bit,pool@1-40,25000,,0.0008277,0.000271,25000,3327,OK,bits=150000; counts 
+E,E4_huffman_scaling,huffman,pool@1-40,50000,,0.0113807,0.00124,50551,13669,OK,"bits=246885, 0.8229 of 6-bit; counts comparisons=551,distinct=38,moves=478,queue_ops=150,symbols_counted=50000"
+E,E4_huffman_scaling,fixed-6bit,pool@1-40,50000,,0.001565,0.000622,50000,3327,OK,bits=300000; counts 
+E,E4_huffman_scaling,huffman,pool@1-40,100000,,0.0179385,6.68e-05,100551,13677,OK,"bits=465661, 0.7761 of 6-bit; counts comparisons=551,distinct=38,moves=475,queue_ops=150,symbols_counted=100000"
+E,E4_huffman_scaling,fixed-6bit,pool@1-40,100000,,0.0025915,0.000485,100000,3327,OK,bits=600000; counts 
+E,E4_huffman_scaling,huffman,pool@1-40,200000,,0.032853,0.00555,200562,13669,OK,"bits=949271, 0.7911 of 6-bit; counts comparisons=562,distinct=38,moves=486,queue_ops=150,symbols_counted=200000"
+E,E4_huffman_scaling,fixed-6bit,pool@1-40,200000,,0.0059421,0.00245,200000,3327,OK,bits=1200000; counts 
+E,E4_huffman_scaling,huffman,pool@1-40,400000,,0.0814952,0.00337,400560,13669,OK,"bits=1933813, 0.8058 of 6-bit; counts comparisons=560,distinct=38,moves=493,queue_ops=150,symbols_counted=400000"
+E,E4_huffman_scaling,fixed-6bit,pool@1-40,400000,,0.0086511,0.000627,400000,3327,OK,bits=2400000; counts 
+E,E5_huffman_quality,huffman,4-17,452,32,0.0003081,6.1e-05,452,10835,OK,"scenario 6: 0.6073 of 6-bit (1647 vs 2712 bits); counts comparisons=430,distinct=32,moves=386,queue_ops=126,symbols_counted=452"
+E,E5_huffman_quality,huffman,2-35,2076,38,0.0006837,0.000312,2076,12429,OK,"scenario 6: 0.7187 of 6-bit (8952 vs 12456 bits); counts comparisons=544,distinct=38,moves=475,queue_ops=150,symbols_counted=2076"
+E,E5_huffman_quality,huffman,7-47,80156,30,0.0118848,0.00137,80156,11196,OK,"scenario 6: 0.6661 of 6-bit (320359 vs 480936 bits); counts comparisons=383,distinct=30,moves=348,queue_ops=118,symbols_counted=80156"
+E,E5_huffman_quality,huffman,1-14,352,37,0.0004281,0.00011,352,12133,OK,"scenario 3: 0.7628 of 6-bit (1611 vs 2112 bits); counts comparisons=535,distinct=37,moves=471,queue_ops=146,symbols_counted=352"
+E,E5_huffman_quality,huffman,2-49,56624,2,0.0110617,0.000715,56624,1712,OK,"scenario 2: 0.1667 of 6-bit (56624 vs 339744 bits); counts comparisons=1,distinct=2,moves=7,queue_ops=6,symbols_counted=56624"
+F,F1_mst_scaling,kruskal-uf,synthetic,250,499,0.0052167,0.000731,5173,41584,OK,"cost=6733; counts comparisons=3823,edges_examined=463,find_steps=638,moves=4491,unions=249"
+F,F1_mst_scaling,prim-heap,synthetic,250,499,0.0041405,0.00119,9538,110832,OK,"cost=6733, equal to Kruskal: True; counts edges_examined=998,heap_comparisons=7542,queue_ops=998"
+F,F1_mst_scaling,kruskal-uf,synthetic,500,999,0.010756,0.000684,11576,72040,OK,"cost=14111; counts comparisons=8697,edges_examined=988,find_steps=1392,moves=9990,unions=499"
+F,F1_mst_scaling,prim-heap,synthetic,500,999,0.0124492,0.000772,21583,222588,OK,"cost=14111, equal to Kruskal: True; counts edges_examined=1998,heap_comparisons=17587,queue_ops=1998"
+F,F1_mst_scaling,kruskal-uf,synthetic,1000,1999,0.0160483,0.00796,25234,164492,OK,"cost=28912; counts comparisons=19424,edges_examined=1969,find_steps=2842,moves=21989,unions=999"
+F,F1_mst_scaling,prim-heap,synthetic,1000,1999,0.0258783,0.00513,47562,441372,OK,"cost=28912, equal to Kruskal: True; counts edges_examined=3998,heap_comparisons=39566,queue_ops=3998"
+F,F1_mst_scaling,kruskal-uf,synthetic,2000,3999,0.0510516,0.014,54377,283400,OK,"cost=58372; counts comparisons=42780,edges_examined=3934,find_steps=5664,moves=47988,unions=1999"
+F,F1_mst_scaling,prim-heap,synthetic,2000,3999,0.0566301,0.00504,104921,883164,OK,"cost=58372, equal to Kruskal: True; counts edges_examined=7998,heap_comparisons=88925,queue_ops=7998"
+F,F1_mst_scaling,kruskal-uf,synthetic,4000,7999,0.152566,0.116,116997,656012,OK,"cost=116183; counts comparisons=93581,edges_examined=7956,find_steps=11461,moves=103987,unions=3999"
+F,F1_mst_scaling,prim-heap,synthetic,4000,7999,0.157799,0.0424,227835,1771036,OK,"cost=116183, equal to Kruskal: True; counts edges_examined=15998,heap_comparisons=195839,queue_ops=15998"
+F,F1_mst_scaling,kruskal-uf,synthetic,8000,15999,0.400557,0.0561,249886,1141832,OK,"cost=228494; counts comparisons=202980,edges_examined=15897,find_steps=23010,moves=223986,unions=7999"
+F,F1_mst_scaling,prim-heap,synthetic,8000,15999,0.28569,0.0412,493220,3521084,OK,"cost=228494, equal to Kruskal: True; counts edges_examined=31998,heap_comparisons=429224,queue_ops=31998"
+F,F1_mst_scaling,kruskal-uf,synthetic,16000,31999,0.441971,0.0661,531968,2622092,OK,"cost=465488; counts comparisons=438126,edges_examined=31829,find_steps=46014,moves=479985,unions=15999"
+F,F1_mst_scaling,prim-heap,synthetic,16000,31999,0.611793,0.0404,1059462,7053756,OK,"cost=465488, equal to Kruskal: True; counts edges_examined=63998,heap_comparisons=931466,queue_ops=63998"
+F,F2_mst_dense,kruskal-uf,synthetic dense,50,674,0.0036628,0.000128,6097,41584,OK,"cost=265; counts comparisons=5681,edges_examined=143,find_steps=224,moves=6740,unions=49"
+F,F2_mst_dense,prim-heap,synthetic dense,50,674,0.0036229,0.000298,13540,142444,OK,"cost=265; counts edges_examined=1348,heap_comparisons=10844,queue_ops=1348"
+F,F2_mst_dense,kruskal-uf,synthetic dense,100,2599,0.0239726,0.00165,27877,164464,OK,"cost=271; counts comparisons=27164,edges_examined=243,find_steps=371,moves=31188,unions=99"
+F,F2_mst_dense,prim-heap,synthetic dense,100,2599,0.0234521,0.00236,62853,547324,OK,"cost=271; counts edges_examined=5198,heap_comparisons=52457,queue_ops=5198"
+F,F2_mst_dense,kruskal-uf,synthetic dense,200,10199,0.0962142,0.00622,127026,655984,OK,"cost=322; counts comparisons=125737,edges_examined=442,find_steps=648,moves=142786,unions=199"
+F,F2_mst_dense,prim-heap,synthetic dense,200,10199,0.111479,0.00292,286203,2140188,OK,"cost=322; counts edges_examined=20398,heap_comparisons=245407,queue_ops=20398"
+F,F2_mst_dense,kruskal-uf,synthetic dense,400,40399,0.59262,0.0809,582259,2622092,OK,"cost=468; counts comparisons=578421,edges_examined=1298,find_steps=2141,moves=646384,unions=399"
+F,F2_mst_dense,prim-heap,synthetic dense,400,40399,1.21901,0.0491,1292660,8503740,OK,"cost=468; counts edges_examined=80798,heap_comparisons=1131064,queue_ops=80798"
+F,F2_mst_dense,kruskal-uf,synthetic dense,800,160799,5.63672,0.203,2632158,12583564,OK,"cost=819; counts comparisons=2623775,edges_examined=2827,find_steps=4757,moves=2894382,unions=799"
+F,F2_mst_dense,prim-heap,synthetic dense,800,160799,2.11928,0.349,5782013,33737100,OK,"cost=819; counts edges_examined=321598,heap_comparisons=5138817,queue_ops=321598"
+G,G1_chain_scaling,chain-dp,pool@1-40,16,,0.0002941,4.55e-05,680,11241,OK,"cost=151881; counts cells=120,splits_tried=680"
+G,G1_chain_scaling,left-to-right,pool@1-40,16,,6.58e-05,5e-07,15,537,OK,"cost=202536, 1.334x optimum; counts cells=15"
+G,G1_chain_scaling,chain-dp,pool@1-40,32,,0.0013684,0.000113,5456,37609,OK,"cost=302664; counts cells=496,splits_tried=5456"
+G,G1_chain_scaling,left-to-right,pool@1-40,32,,5.3e-05,4e-07,31,818,OK,"cost=403644, 1.334x optimum; counts cells=31"
+G,G1_chain_scaling,chain-dp,pool@1-40,64,,0.0101781,0.00233,43680,139689,OK,"cost=589163; counts cells=2016,splits_tried=43680"
+G,G1_chain_scaling,left-to-right,pool@1-40,64,,0.000102,5.67e-05,63,1394,OK,"cost=785504, 1.333x optimum; counts cells=63"
+G,G1_chain_scaling,chain-dp,pool@1-40,128,,0.133883,0.0231,349504,540899,OK,"cost=1190600; counts cells=8128,splits_tried=349504"
+G,G1_chain_scaling,left-to-right,pool@1-40,128,,0.0002833,4.63e-05,127,2632,OK,"cost=1588588, 1.334x optimum; counts cells=127"
+G,G1_chain_scaling,chain-dp,pool@1-40,256,,1.14974,0.33,2796160,2134205,OK,"cost=2161700; counts cells=32640,splits_tried=2796160"
+G,G1_chain_scaling,left-to-right,pool@1-40,256,,0.0005632,0.000274,255,5320,OK,"cost=2883376, 1.334x optimum; counts cells=255"
+G,G1_chain_scaling,chain-dp,pool@1-40,512,,21.9288,0.717,22369536,,OK,"cost=2801000; counts cells=130816,splits_tried=22369536"
+G,G1_chain_scaling,left-to-right,pool@1-40,512,,0.001465,0.000772,511,10760,OK,"cost=5603064, 2.000x optimum; counts cells=511"
+G,G2_drum_scaling,drum-dp,pool@7-47,64,,0.0003491,2.8e-05,2080,2416,OK,price=64; counts cells=2080
+G,G2_drum_scaling,drum-greedy,pool@7-47,64,,0.000263,6.64e-05,1,2704,OK,"price=64, 1.0000 of optimum; counts items_examined=1"
+G,G2_drum_scaling,drum-dp,pool@7-47,128,,0.0011224,0.000217,8256,4464,OK,price=128; counts cells=8256
+G,G2_drum_scaling,drum-greedy,pool@7-47,128,,0.0005731,0.000203,1,4752,OK,"price=128, 1.0000 of optimum; counts items_examined=1"
+G,G2_drum_scaling,drum-dp,pool@7-47,256,,0.0044983,0.000139,32896,8656,OK,price=256; counts cells=32896
+G,G2_drum_scaling,drum-greedy,pool@7-47,256,,0.0015176,0.000437,1,8848,OK,"price=256, 1.0000 of optimum; counts items_examined=1"
+G,G2_drum_scaling,drum-dp,pool@7-47,512,,0.0162955,0.00201,131328,25040,OK,price=512; counts cells=131328
+G,G2_drum_scaling,drum-greedy,pool@7-47,512,,0.0028042,0.000121,1,25296,OK,"price=512, 1.0000 of optimum; counts items_examined=1"
+G,G2_drum_scaling,drum-dp,pool@7-47,1024,,0.0569214,0.00324,524800,58352,OK,price=1024; counts cells=524800
+G,G2_drum_scaling,drum-greedy,pool@7-47,1024,,0.0060245,0.000364,1,58064,OK,"price=1024, 1.0000 of optimum; counts items_examined=1"
+G,G2_drum_scaling,drum-dp,pool@7-47,2048,,0.293299,0.0484,2098176,125072,OK,price=2048; counts cells=2098176
+G,G2_drum_scaling,drum-greedy,pool@7-47,2048,,0.0145003,0.00361,1,123600,OK,"price=2048, 1.0000 of optimum; counts items_examined=1"
+G,G2_drum_scaling,drum-dp,pool@7-47,4096,,1.20328,0.14,8390656,254576,OK,price=4096; counts cells=8390656
+G,G2_drum_scaling,drum-greedy,pool@7-47,4096,,0.0304736,0.00411,1,254672,OK,"price=4096, 1.0000 of optimum; counts items_examined=1"
+H,H1_sat,dpll,1-07,7,20,0.0004426,4.41e-05,5,3696,OK,"satisfiable=True, ratio=2.86; counts clause_checks=107,search_nodes=5,unit_props=1"
+H,H1_sat,brute-sat,1-07,7,20,0.000371,0.00136,4,6000,OK,"satisfiable=True; counts assignments=4,clause_checks=45"
+H,H1_sat,dpll,2-15,10,30,0.0008338,0.00015,6,3800,OK,"satisfiable=True, ratio=3.00; counts clause_checks=242,search_nodes=6,unit_props=4"
+H,H1_sat,brute-sat,2-15,10,30,0.0003724,1.36e-05,25,8656,OK,"satisfiable=True; counts assignments=25,clause_checks=303"
+H,H1_sat,dpll,3-02,14,32,0.0009222,4.48e-05,7,4544,OK,"satisfiable=True, ratio=2.29; counts clause_checks=299,search_nodes=7,unit_props=4"
+H,H1_sat,brute-sat,3-02,14,32,0.0005151,0.000125,59,9576,OK,"satisfiable=True; counts assignments=59,clause_checks=417"
+H,H1_sat,dpll,3-22,20,56,0.0021634,5.57e-05,13,5464,OK,"satisfiable=True, ratio=2.80; counts clause_checks=815,search_nodes=13,unit_props=3"
+H,H1_sat,brute-sat,3-22,20,56,0.0134796,0.000663,2828,16040,OK,"satisfiable=True; counts assignments=2828,clause_checks=15934"
+H,H1_sat,dpll,2-28,29,115,0.005086,7.01e-05,11,7472,OK,"satisfiable=True, ratio=3.97; counts clause_checks=3788,search_nodes=11,unit_props=51"
+H,H1_sat,brute-sat,2-28,29,115,,,,,DNF,warm-up run exceeded 300 s
+H,H1_sat,dpll,4-43,41,112,0.0103496,0.00394,10,7736,OK,"satisfiable=True, ratio=2.73; counts clause_checks=2759,search_nodes=10,unit_props=26"
+H,H1_sat,brute-sat,4-43,41,112,,,,,DNF,not started: predicted 1236 s > 300 s from the two previous sizes
+H,H1b_sat_all_cases,dpll,1-00,9,40,0.0007456,0.000201,5,3840,OK,"ratio=4.444; counts clause_checks=261,search_nodes=5,unit_props=4"
+H,H1b_sat_all_cases,dpll,1-07,7,20,0.0003993,7.63e-05,5,3696,OK,"ratio=2.857; counts clause_checks=107,search_nodes=5,unit_props=1"
+H,H1b_sat_all_cases,dpll,1-14,6,16,0.0004265,0.000177,5,3448,OK,"ratio=2.667; counts clause_checks=86,search_nodes=5,unit_props=1"
+H,H1b_sat_all_cases,dpll,2-01,9,27,0.0005477,0.000144,5,3808,OK,"ratio=3.000; counts clause_checks=185,search_nodes=5,unit_props=4"
+H,H1b_sat_all_cases,dpll,2-08,7,21,0.000389,0.000128,5,3696,OK,"ratio=3.000; counts clause_checks=122,search_nodes=5,unit_props=2"
+H,H1b_sat_all_cases,dpll,2-15,10,30,0.0005679,3.66e-05,6,3800,OK,"ratio=3.000; counts clause_checks=242,search_nodes=6,unit_props=4"
+H,H1b_sat_all_cases,dpll,3-02,14,32,0.0008148,0.000109,7,4544,OK,"ratio=2.286; counts clause_checks=299,search_nodes=7,unit_props=4"
+H,H1b_sat_all_cases,dpll,3-09,9,38,0.0011376,0.000216,10,4032,OK,"ratio=4.222; counts clause_checks=686,search_nodes=10,unit_props=25"
+H,H1b_sat_all_cases,dpll,3-16,8,28,0.0003369,2.15e-05,3,3768,OK,"ratio=3.500; counts clause_checks=139,search_nodes=3,unit_props=4"
+H,H1b_sat_all_cases,dpll,4-03,12,68,0.0033803,0.00092,11,4912,OK,"ratio=5.667; counts clause_checks=1519,search_nodes=11,unit_props=34"
+H,H1b_sat_all_cases,dpll,4-10,6,25,0.0003978,0.000116,4,3576,OK,"ratio=4.167; counts clause_checks=142,search_nodes=4,unit_props=3"
+H,H1b_sat_all_cases,dpll,4-17,7,33,0.0005693,0.000121,4,3824,OK,"ratio=4.714; counts clause_checks=204,search_nodes=4,unit_props=3"
+H,H1b_sat_all_cases,dpll,6-04,14,42,0.000919,6.26e-05,6,4080,OK,"ratio=3.000; counts clause_checks=252,search_nodes=6,unit_props=0"
+H,H1b_sat_all_cases,dpll,6-11,15,45,0.000912,0.0003,8,4256,OK,"ratio=3.000; counts clause_checks=360,search_nodes=8,unit_props=0"
+H,H1b_sat_all_cases,dpll,6-18,12,36,0.0010515,0.000144,6,3920,OK,"ratio=3.000; counts clause_checks=216,search_nodes=6,unit_props=0"
+H,H1b_sat_all_cases,dpll,7-05,9,26,0.0006677,8.3e-05,5,3776,OK,"ratio=2.889; counts clause_checks=187,search_nodes=5,unit_props=3"
+H,H1b_sat_all_cases,dpll,7-12,14,77,0.0021564,0.000825,4,5160,OK,"ratio=5.500; counts clause_checks=704,search_nodes=4,unit_props=11"
+H,H1b_sat_all_cases,dpll,7-19,10,46,0.001277,4.11e-05,5,4080,OK,"ratio=4.600; counts clause_checks=500,search_nodes=5,unit_props=14"
+H,H1b_sat_all_cases,dpll,8-06,13,71,0.0016452,5.04e-05,5,4920,OK,"ratio=5.462; counts clause_checks=878,search_nodes=5,unit_props=19"
+H,H1b_sat_all_cases,dpll,8-13,13,70,0.0018035,0.000318,5,5024,OK,"ratio=5.385; counts clause_checks=668,search_nodes=5,unit_props=9"
+H,H1b_sat_all_cases,dpll,1-20,26,74,0.0047743,0.000943,11,6760,OK,"ratio=2.846; counts clause_checks=1278,search_nodes=11,unit_props=12"
+H,H1b_sat_all_cases,dpll,1-27,49,207,0.0246979,0.00386,18,12224,OK,"ratio=4.224; counts clause_checks=6515,search_nodes=18,unit_props=26"
+H,H1b_sat_all_cases,dpll,1-34,45,264,0.0356257,0.00553,24,12224,OK,"ratio=5.867; counts clause_checks=27258,search_nodes=24,unit_props=238"
+H,H1b_sat_all_cases,dpll,2-21,28,77,0.003663,0.000113,16,7248,OK,"ratio=2.750; counts clause_checks=1534,search_nodes=16,unit_props=7"
+H,H1b_sat_all_cases,dpll,2-28,29,115,0.0050221,0.000545,11,7472,OK,"ratio=3.966; counts clause_checks=3788,search_nodes=11,unit_props=51"
+H,H1b_sat_all_cases,dpll,2-35,32,132,0.0040233,0.0003,14,7584,OK,"ratio=4.125; counts clause_checks=2673,search_nodes=14,unit_props=13"
+H,H1b_sat_all_cases,dpll,3-22,20,56,0.0019683,0.000195,13,5464,OK,"ratio=2.800; counts clause_checks=815,search_nodes=13,unit_props=3"
+H,H1b_sat_all_cases,dpll,3-29,24,67,0.0017075,0.000111,7,6608,OK,"ratio=2.792; counts clause_checks=1049,search_nodes=7,unit_props=17"
+H,H1b_sat_all_cases,dpll,3-36,38,188,0.0081982,0.00046,14,8424,OK,"ratio=4.947; counts clause_checks=4649,search_nodes=14,unit_props=19"
+H,H1b_sat_all_cases,dpll,4-23,44,237,0.0362379,0.00407,28,11888,OK,"ratio=5.386; counts clause_checks=32293,search_nodes=28,unit_props=297"
+H,H1b_sat_all_cases,dpll,4-30,22,92,0.0030183,0.00012,10,6360,OK,"ratio=4.182; counts clause_checks=2481,search_nodes=10,unit_props=40"
+H,H1b_sat_all_cases,dpll,4-37,38,107,0.0043557,0.000837,17,7888,OK,"ratio=2.816; counts clause_checks=2662,search_nodes=17,unit_props=15"
+H,H1b_sat_all_cases,dpll,6-24,37,93,0.0055777,0.00219,17,6488,OK,"ratio=2.514; counts clause_checks=1581,search_nodes=17,unit_props=0"
+H,H1b_sat_all_cases,dpll,6-31,34,140,0.0092943,0.00669,20,6888,OK,"ratio=4.118; counts clause_checks=2800,search_nodes=20,unit_props=0"
+H,H1b_sat_all_cases,dpll,6-38,21,120,0.0026188,6.94e-05,12,5464,OK,"ratio=5.714; counts clause_checks=1440,search_nodes=12,unit_props=0"
+H,H1b_sat_all_cases,dpll,7-25,47,250,0.0511891,0.00727,58,12712,OK,"ratio=5.319; counts clause_checks=61345,search_nodes=58,unit_props=555"
+H,H1b_sat_all_cases,dpll,7-32,25,64,0.0031749,0.00119,15,6688,OK,"ratio=2.560; counts clause_checks=1192,search_nodes=15,unit_props=6"
+H,H1b_sat_all_cases,dpll,7-39,30,129,0.0061626,0.000429,18,7816,OK,"ratio=4.300; counts clause_checks=5884,search_nodes=18,unit_props=71"
+H,H1b_sat_all_cases,dpll,8-26,44,201,0.0116936,0.00223,13,11568,OK,"ratio=4.568; counts clause_checks=5296,search_nodes=13,unit_props=28"
+H,H1b_sat_all_cases,dpll,8-33,35,152,0.0072192,0.000758,14,8072,OK,"ratio=4.343; counts clause_checks=3487,search_nodes=14,unit_props=18"
+H,H1b_sat_all_cases,dpll,1-40,36,186,0.0249665,0.00128,27,8376,OK,"ratio=5.167; counts clause_checks=22465,search_nodes=27,unit_props=228"
+H,H1b_sat_all_cases,dpll,2-41,46,238,0.0121479,0.00176,16,12008,OK,"ratio=5.174; counts clause_checks=10734,search_nodes=16,unit_props=77"
+H,H1b_sat_all_cases,dpll,3-42,24,138,0.0024912,0.000216,5,7352,OK,"ratio=5.750; counts clause_checks=2598,search_nodes=5,unit_props=37"
+H,H1b_sat_all_cases,dpll,4-43,41,112,0.0035371,0.000825,10,7736,OK,"ratio=2.732; counts clause_checks=2759,search_nodes=10,unit_props=26"
+H,H1b_sat_all_cases,dpll,6-44,42,240,0.0091959,0.000157,24,8736,OK,"ratio=5.714; counts clause_checks=5760,search_nodes=24,unit_props=0"
+H,H1b_sat_all_cases,dpll,7-45,45,179,0.0082009,0.000436,25,11352,OK,"ratio=3.978; counts clause_checks=5714,search_nodes=25,unit_props=12"
+H,H1b_sat_all_cases,dpll,1-46,22,123,0.0032476,0.000726,9,6648,OK,"ratio=5.591; counts clause_checks=2446,search_nodes=9,unit_props=34"
+H,H1b_sat_all_cases,dpll,2-49,31,93,0.0030987,0.000839,14,7600,OK,"ratio=3.000; counts clause_checks=2063,search_nodes=14,unit_props=14"
+H,H1b_sat_all_cases,dpll,4-48,42,163,0.0141626,0.000529,23,8360,OK,"ratio=3.881; counts clause_checks=17780,search_nodes=23,unit_props=225"
+H,H1b_sat_all_cases,dpll,7-47,49,233,0.022043,0.00146,31,12744,OK,"ratio=4.755; counts clause_checks=22958,search_nodes=31,unit_props=178"
+H,H1b_sat_all_cases,dpll,9-46,34,143,0.0044517,0.000259,14,8208,OK,"ratio=4.206; counts clause_checks=3120,search_nodes=14,unit_props=17"
+H,H1b_sat_all_cases,dpll,10-49,22,123,0.0025885,0.00128,6,6648,OK,"ratio=5.591; counts clause_checks=1730,search_nodes=6,unit_props=16"
+H,H1b_sat_all_cases,dpll,12-48,45,187,0.0120895,0.00105,21,11352,OK,"ratio=4.156; counts clause_checks=5742,search_nodes=21,unit_props=17"
+H,H1b_sat_all_cases,dpll,14-47,31,102,0.0030864,0.000146,6,7224,OK,"ratio=3.290; counts clause_checks=1691,search_nodes=6,unit_props=23"
+H,H2_subset_exact,brute-subset,pool@1-00,8,1673,0.0002426,9.1e-05,256,356,OK,found=False; counts subsets=256
+H,H2_subset_exact,subset-dp,pool@1-00,8,1673,0.0018496,0.000477,10047,13888,OK,found=False; counts cells=10047
+H,H2_subset_exact,brute-subset,pool@1-00,10,1919,0.0011167,0.000112,1024,356,OK,found=False; counts subsets=1024
+H,H2_subset_exact,subset-dp,pool@1-00,10,1919,0.0036809,0.000312,15364,15856,OK,found=False; counts cells=15364
+H,H2_subset_exact,brute-subset,pool@1-00,12,2537,0.0006998,6.51e-05,717,356,OK,found=True; counts subsets=717
+H,H2_subset_exact,subset-dp,pool@1-00,12,2537,0.004439,0.000111,21544,20800,OK,found=True; counts cells=21544
+H,H2_subset_exact,brute-subset,pool@1-00,15,3215,0.0036325,0.000236,2803,356,OK,found=True; counts subsets=2803
+H,H2_subset_exact,subset-dp,pool@1-00,15,3215,0.0072028,0.000981,33520,26224,OK,found=True; counts cells=33520
+H,H2_subset_exact,brute-subset,pool@1-00,19,4389,0.0050044,0.00126,4760,400,OK,found=True; counts subsets=4760
+H,H2_subset_exact,subset-dp,pool@1-00,19,4389,0.0112285,6.54e-05,51218,35656,OK,found=True; counts cells=51218
+H,H2_subset_exact,brute-subset,pool@1-00,24,5650,0.0704207,0.00248,71258,400,OK,found=True; counts subsets=71258
+H,H2_subset_exact,subset-dp,pool@1-00,24,5650,0.0165811,0.00163,88033,45744,OK,found=True; counts cells=88033
+H,H2_subset_scaling,subset-dp,pool@1-00,25,5766,0.0195998,0.00033,85180,46688,OK,found=True; counts cells=85180
+H,H2_subset_scaling,subset-dp,pool@1-00,50,11391,0.0493132,0.000907,295538,91848,OK,found=True; counts cells=295538
+H,H2_subset_scaling,subset-dp,pool@1-00,100,22994,0.157201,0.0818,1149042,185072,OK,found=True; counts cells=1149042
+H,H2_subset_scaling,subset-dp,pool@1-00,200,46890,0.621216,0.114,4782066,377104,OK,found=True; counts cells=4782066
+H,H2_subset_scaling,subset-dp,pool@1-00,400,94287,2.67049,0.11,18857221,757784,OK,found=True; counts cells=18857221
+H,H2_subset_scaling,subset-dp,pool@1-00,800,196365,13.6935,0.931,81099037,1582580,OK,found=True; counts cells=81099037
+H,H3_tour_exact,held-karp,pool@1-00,6,,0.0003636,5.17e-05,160,11120,OK,length=4714; counts states=160
+H,H3_tour_exact,nn+2opt,pool@1-00,6,,0.0001985,1.49e-05,33,1124,OK,"length=4714, 1.0000 of optimum; counts distance_checks=15,two_opt_evals=18,two_opt_passes=2"
+H,H3_tour_exact,brute-tour,pool@1-00,6,,0.0008208,0.000237,120,1760,OK,length=4714; counts tours=120
+H,H3_tour_exact,held-karp,pool@1-00,8,,0.0018809,0.000622,1344,48016,OK,length=4932; counts states=1344
+H,H3_tour_exact,nn+2opt,pool@1-00,8,,0.0002383,9.66e-05,68,1140,OK,"length=4932, 1.0000 of optimum; counts distance_checks=28,two_opt_evals=40,two_opt_passes=2"
+H,H3_tour_exact,brute-tour,pool@1-00,8,,0.0376956,0.00138,5040,2088,OK,length=4932; counts tours=5040
+H,H3_tour_exact,held-karp,pool@1-00,10,,0.0068481,0.00593,9216,218144,OK,length=5050; counts states=9216
+H,H3_tour_exact,nn+2opt,pool@1-00,10,,0.0003487,1.45e-05,115,1220,OK,"length=5050, 1.0000 of optimum; counts distance_checks=45,two_opt_evals=70,two_opt_passes=2"
+H,H3_tour_exact,brute-tour,pool@1-00,10,,3.42715,0.133,362880,2776,OK,length=5050; counts tours=362880
+H,H3_tour_exact,held-karp,pool@1-00,12,,0.0276416,0.00136,56320,993392,OK,length=5384; counts states=56320
+H,H3_tour_exact,nn+2opt,pool@1-00,12,,0.0001249,1.68e-05,120,1180,OK,"length=5384, 1.0000 of optimum; counts distance_checks=66,two_opt_evals=54,two_opt_passes=1"
+H,H3_tour_exact,held-karp,pool@1-00,14,,0.158097,0.013,319488,4468384,OK,length=7576; counts states=319488
+H,H3_tour_exact,nn+2opt,pool@1-00,14,,0.0002537,7.12e-05,322,1252,OK,"length=7576, 1.0000 of optimum; counts distance_checks=91,two_opt_evals=231,two_opt_passes=3"
+H,H3_tour_exact,held-karp,pool@1-00,16,,0.947477,0.121,1720320,19963984,OK,length=7906; counts states=1720320
+H,H3_tour_exact,nn+2opt,pool@1-00,16,,0.0002962,7.89e-05,328,1268,OK,"length=7996, 1.0114 of optimum; counts distance_checks=120,two_opt_evals=208,two_opt_passes=2"
+H,H3b_tour_brute,brute-tour,pool@1-00,6,,0.0003841,9.94e-05,120,1760,OK,length=4714; counts tours=120
+H,H3b_tour_brute,brute-tour,pool@1-00,7,,0.0021995,0.000219,720,1920,OK,length=4932; counts tours=720
+H,H3b_tour_brute,brute-tour,pool@1-00,8,,0.0183693,0.00341,5040,2088,OK,length=4932; counts tours=5040
+H,H3b_tour_brute,brute-tour,pool@1-00,9,,0.141946,0.00446,40320,2440,OK,length=4960; counts tours=40320
+H,H3b_tour_brute,brute-tour,pool@1-00,10,,1.71535,0.527,362880,2776,OK,length=5050; counts tours=362880
+H,H3b_tour_brute,brute-tour,pool@1-00,11,,20.3273,2.71,3628800,,OK,length=5384; counts tours=3628800
+H,H3c_tour_heuristic,nearest-neighbour,pool@1-40,62,,0.0012887,0.000335,1891,1816,OK,length=9648; counts distance_checks=1891
+H,H3c_tour_heuristic,nn+2opt,pool@1-40,62,,0.0058107,0.000745,7378,2212,OK,"length=8868, 0.9192 of plain NN; counts distance_checks=1891,two_opt_evals=5487,two_opt_passes=3"
+H,H3c_tour_heuristic,nearest-neighbour,pool@1-40,125,,0.0042317,0.000119,7750,2896,OK,length=13922; counts distance_checks=7750
+H,H3c_tour_heuristic,nn+2opt,pool@1-40,125,,0.0473406,0.00424,45875,4436,OK,"length=11938, 0.8575 of plain NN; counts distance_checks=7750,two_opt_evals=38125,two_opt_passes=5"
+H,H3c_tour_heuristic,nearest-neighbour,pool@1-40,250,,0.0167343,0.000326,31125,4984,OK,length=17602; counts distance_checks=31125
+H,H3c_tour_heuristic,nn+2opt,pool@1-40,250,,0.113556,0.01,123750,8548,OK,"length=15912, 0.9040 of plain NN; counts distance_checks=31125,two_opt_evals=92625,two_opt_passes=3"
+H,H3c_tour_heuristic,nearest-neighbour,pool@1-40,500,,0.0616074,0.00346,124750,16932,OK,length=34256; counts distance_checks=124750
+H,H3c_tour_heuristic,nn+2opt,pool@1-40,500,,0.672837,0.0416,870250,24400,OK,"length=30560, 0.8921 of plain NN; counts distance_checks=124750,two_opt_evals=745500,two_opt_passes=6"
+H,H3c_tour_heuristic,nearest-neighbour,pool@1-40,1000,,0.193916,0.0023,499500,41540,OK,length=72086; counts distance_checks=499500
+H,H3c_tour_heuristic,nn+2opt,pool@1-40,1000,,3.30164,0.0476,3490500,57040,OK,"length=61652, 0.8553 of plain NN; counts distance_checks=499500,two_opt_evals=2991000,two_opt_passes=6"
+H,H3c_tour_heuristic,nearest-neighbour,pool@1-40,2000,,0.653754,0.111,1999000,88900,OK,length=134156; counts distance_checks=1999000
+H,H3c_tour_heuristic,nn+2opt,pool@1-40,2000,,21.1159,2.05,17975000,,OK,"length=117198, 0.8736 of plain NN; counts distance_checks=1999000,two_opt_evals=15976000,two_opt_passes=8"
+H,H4_cover_random,bounded-search,random deg 3,10,15,0.0001657,1.33e-05,3,10480,OK,cover=5; counts search_nodes=3
+H,H4_cover_random,brute-cover,random deg 3,10,15,0.0007625,0.000168,484,2128,OK,cover=5; counts subsets=484
+H,H4_cover_random,2-approx,random deg 3,10,15,4.7e-05,1.6e-06,15,448,OK,"cover=8, 1.600x optimum; counts edge_checks=15"
+H,H4_cover_random,bounded-search,random deg 3,14,21,0.0002146,8e-07,4,24552,OK,cover=7; counts search_nodes=4
+H,H4_cover_random,brute-cover,random deg 3,14,21,0.0081503,0.000466,6814,2544,OK,cover=7; counts subsets=6814
+H,H4_cover_random,2-approx,random deg 3,14,21,3.71e-05,4.4e-06,21,560,OK,"cover=10, 1.429x optimum; counts edge_checks=21"
+H,H4_cover_random,bounded-search,random deg 3,20,30,0.0002469,7.22e-05,4,29408,OK,cover=10; counts search_nodes=4
+H,H4_cover_random,brute-cover,random deg 3,20,30,0.782393,0.0188,579576,3288,OK,cover=10; counts subsets=579576
+H,H4_cover_random,2-approx,random deg 3,20,30,6.31e-05,2.66e-05,30,656,OK,"cover=16, 1.600x optimum; counts edge_checks=30"
+H,H4_cover_random,bounded-search,random deg 3,28,42,0.0003236,4.65e-05,10,28192,OK,cover=13; counts search_nodes=10
+H,H4_cover_random,brute-cover,random deg 3,28,42,,,,,DNF,not started: predicted 344 s > 300 s from the two previous sizes
+H,H4_cover_random,2-approx,random deg 3,28,42,5.66e-05,1.05e-05,42,848,OK,"cover=24, 1.846x optimum; counts edge_checks=42"
+H,H4_cover_random,bounded-search,random deg 3,40,60,0.0012245,0.000209,27,96928,OK,cover=20; counts search_nodes=27
+H,H4_cover_random,brute-cover,random deg 3,40,60,,,,,DNF,not started: predicted 3169058 s > 300 s from the two previous sizes
+H,H4_cover_random,2-approx,random deg 3,40,60,6.28e-05,2.9e-06,60,1056,OK,"cover=30, 1.500x optimum; counts edge_checks=60"
+H,H4_cover_random,bounded-search,random deg 3,56,84,0.0010963,0.000278,5,114760,OK,cover=24; counts search_nodes=5
+H,H4_cover_random,brute-cover,random deg 3,56,84,,,,,DNF,not started: predicted 612257770686 s > 300 s from the two previous sizes
+H,H4_cover_random,2-approx,random deg 3,56,84,9.19e-05,1.16e-05,84,1360,OK,"cover=40, 1.667x optimum; counts edge_checks=84"
+H,H4b_cover_real,bounded-search,1-34,39,38,0.0001275,2.86e-05,1,16632,OK,"k=5, cover=5; counts search_nodes=1"
+H,H4b_cover_real,bounded-search,2-41,125,358,0.0009304,0.000312,1,120608,OK,"k=37, cover=37; counts search_nodes=1"
+H,H4b_cover_real,bounded-search,7-45,330,746,0.0035059,0.000931,1,210208,OK,"k=106, cover=106; counts search_nodes=1"
+H,H4b_cover_real,bounded-search,4-48,318,509,0.0021658,0.000484,1,165672,OK,"k=79, cover=79; counts search_nodes=1"
+I,I1_closest_scaling,closest-dc,pool@1-00,125,,0.0021142,0.00103,1366,15672,OK,"d2=1241; counts comparisons=1243,distance_checks=123,moves=1750"
+I,I1_closest_scaling,closest-brute,pool@1-00,125,,0.003159,0.00132,7750,504,OK,d2=1241; counts distance_checks=7750
+I,I1_closest_scaling,closest-dc,pool@1-00,250,,0.0050179,0.000838,3143,30256,OK,"d2=65; counts comparisons=2899,distance_checks=244,moves=4000"
+I,I1_closest_scaling,closest-brute,pool@1-00,250,,0.0082866,0.00283,31125,504,OK,d2=65; counts distance_checks=31125
+I,I1_closest_scaling,closest-dc,pool@1-00,500,,0.0103492,0.00237,7201,59080,OK,"d2=37; counts comparisons=6711,distance_checks=490,moves=9000"
+I,I1_closest_scaling,closest-brute,pool@1-00,500,,0.0832548,0.00739,124750,628,OK,d2=37; counts distance_checks=124750
+I,I1_closest_scaling,closest-dc,pool@1-00,1000,,0.0384593,0.0102,17072,132612,OK,"d2=1; counts comparisons=16019,distance_checks=1053,moves=20000"
+I,I1_closest_scaling,closest-brute,pool@1-00,1000,,0.356723,0.0112,499500,644,OK,d2=1; counts distance_checks=499500
+I,I1_closest_scaling,closest-dc,pool@1-00,2000,,0.0733144,0.0116,38119,247424,OK,"d2=1; counts comparisons=35953,distance_checks=2166,moves=44000"
+I,I1_closest_scaling,closest-brute,pool@1-00,2000,,0.681878,0.0299,1999000,644,OK,d2=1; counts distance_checks=1999000
+I,I1_closest_scaling,closest-dc,pool@1-00,3900,,0.184947,0.0318,80100,532932,OK,"d2=1; counts comparisons=75804,distance_checks=4296,moves=93600"
+I,I1_closest_scaling,closest-brute,pool@1-00,3900,,2.54156,0.414,7603050,648,OK,d2=1; counts distance_checks=7603050
+I,I2_multiply_scaling,karatsuba,serials,128,128,0.0024945,0.000495,8678,13864,OK,"digits=256; counts digit_adds=2539,digit_mults=8678"
+I,I2_multiply_scaling,schoolbook,serials,128,128,0.0033385,0.000596,16384,7048,OK,digits=256; counts digit_mults=16384
+I,I2_multiply_scaling,karatsuba,serials,256,256,0.0088691,0.000554,25622,27160,OK,"digits=512; counts digit_adds=9580,digit_mults=25622"
+I,I2_multiply_scaling,schoolbook,serials,256,256,0.0124761,0.000997,65536,13192,OK,digits=512; counts digit_mults=65536
+I,I2_multiply_scaling,karatsuba,serials,512,512,0.0283562,0.00408,78800,52416,OK,"digits=1024; counts digit_adds=29974,digit_mults=78800"
+I,I2_multiply_scaling,schoolbook,serials,512,512,0.0457415,0.00457,262144,26024,OK,digits=1024; counts digit_mults=262144
+I,I2_multiply_scaling,karatsuba,serials,1024,1024,0.0656043,0.00585,236684,103340,OK,"digits=2048; counts digit_adds=95667,digit_mults=236684"
+I,I2_multiply_scaling,schoolbook,serials,1024,1024,0.168156,0.00315,1048576,51784,OK,digits=2048; counts digit_mults=1048576
+I,I2_multiply_scaling,karatsuba,serials,2048,2048,0.195187,0.0693,707994,205784,OK,"digits=4096; counts digit_adds=301637,digit_mults=707994"
+I,I2_multiply_scaling,schoolbook,serials,2048,2048,0.662881,0.045,4194304,99368,OK,digits=4096; counts digit_mults=4194304
+I,I2_multiply_scaling,karatsuba,serials,4096,4096,0.686103,0.0185,2131582,403396,OK,"digits=8192; counts digit_adds=921205,digit_mults=2131582"
+I,I2_multiply_scaling,schoolbook,serials,4096,4096,5.41639,0.509,16777216,199080,OK,digits=8192; counts digit_mults=16777216
+I,I2_multiply_scaling,karatsuba,serials,8192,8192,2.08375,0.258,6399136,800432,OK,"digits=16384; counts digit_adds=2810385,digit_mults=6399136"
+I,I2_multiply_scaling,schoolbook,serials,8192,8192,9.64201,1.37,67108864,399560,OK,digits=16384; counts digit_mults=67108864
+B,B3_route_corridor,dijkstra-heap,corridor,250,254,0.0003834,3.98e-05,756,14408,OK,"counts edges_examined=508,heap_comparisons=31,heap_moves=535,max_queue=4,nodes_visited=250,queue_ops=502,relaxations=254"
+B,B3_route_corridor,bellman-ford,corridor,250,254,0.0056956,0.000123,31031,48752,OK,"agrees with Dijkstra: True; counts edges_examined=60452,relaxations=31031,rounds=119"
+B,B3_route_corridor,dijkstra-heap,corridor,500,509,0.0012206,2.71e-05,1513,28500,OK,"counts edges_examined=1018,heap_comparisons=57,heap_moves=1067,max_queue=4,nodes_visited=500,queue_ops=1004,relaxations=509"
+B,B3_route_corridor,bellman-ford,corridor,500,509,0.0370763,0.000484,116778,105772,OK,"agrees with Dijkstra: True; counts edges_examined=232104,relaxations=116778,rounds=228"
+B,B3_route_corridor,dijkstra-heap,corridor,1000,1019,0.0013412,0.000331,3035,56628,OK,"counts edges_examined=2038,heap_comparisons=122,heap_moves=2149,max_queue=4,nodes_visited=1000,queue_ops=2016,relaxations=1019"
+B,B3_route_corridor,bellman-ford,corridor,1000,1019,0.103084,0.0101,495416,220620,OK,"agrees with Dijkstra: True; counts edges_examined=966012,relaxations=495416,rounds=474"
+B,B3_route_corridor,dijkstra-heap,corridor,2000,2039,0.0026395,0.0003,6063,112508,OK,"counts edges_examined=4078,heap_comparisons=262,heap_moves=4286,max_queue=3,nodes_visited=2000,queue_ops=4024,relaxations=2039"
+B,B3_route_corridor,bellman-ford,corridor,2000,2039,0.396195,0.0201,1903768,445900,OK,"agrees with Dijkstra: True; counts edges_examined=3800696,relaxations=1903768,rounds=932"
+B,B3_route_corridor,dijkstra-heap,corridor,4000,4079,0.010319,0.00206,12121,224676,OK,"counts edges_examined=8158,heap_comparisons=442,heap_moves=8491,max_queue=6,nodes_visited=4000,queue_ops=8042,relaxations=4079"
+B,B3_route_corridor,bellman-ford,corridor,4000,4079,2.03673,1.83,7556287,901196,OK,"agrees with Dijkstra: True; counts edges_examined=15263618,relaxations=7556287,rounds=1871"
+B,B3_route_corridor,dijkstra-heap,corridor,8000,8159,0.0512099,0.00329,24239,448684,OK,"counts edges_examined=16318,heap_comparisons=1030,heap_moves=17155,max_queue=5,nodes_visited=8000,queue_ops=16080,relaxations=8159"
+B,B3_route_corridor,bellman-ford,corridor,8000,8159,38.8017,5.75,30785802,,OK,"agrees with Dijkstra: True; counts edges_examined=61600450,relaxations=30785802,rounds=3775"
+H,H4c_cover_dense,bounded-search,random deg 6,16,48,0.0008126,0.000122,11,41384,OK,cover=10; counts search_nodes=11
+H,H4c_cover_dense,brute-cover,random deg 6,16,48,0.200701,0.0104,53026,3256,OK,cover=10; counts subsets=53026
+H,H4c_cover_dense,2-approx,random deg 6,16,48,0.0001513,6.59e-05,48,624,OK,"cover=16, 1.600x optimum; counts edge_checks=48"
+H,H4c_cover_dense,bounded-search,random deg 6,20,60,0.0018043,0.000106,42,85824,OK,cover=12; counts search_nodes=42
+H,H4c_cover_dense,brute-cover,random deg 6,20,60,2.10635,1.45,795216,3832,OK,cover=12; counts subsets=795216
+H,H4c_cover_dense,2-approx,random deg 6,20,60,0.0001259,3.65e-05,60,656,OK,"cover=16, 1.333x optimum; counts edge_checks=60"
+H,H4c_cover_dense,bounded-search,random deg 6,24,72,0.0024211,0.000381,37,88288,OK,cover=14; counts search_nodes=37
+H,H4c_cover_dense,brute-cover,random deg 6,24,72,46.1734,1.69,13908210,,OK,cover=14; counts subsets=13908210
+H,H4c_cover_dense,2-approx,random deg 6,24,72,0.0001523,4.3e-05,72,784,OK,"cover=20, 1.429x optimum; counts edge_checks=72"
+H,H4c_cover_dense,bounded-search,random deg 6,30,90,0.0104391,0.00135,206,194976,OK,cover=19; counts search_nodes=206
+H,H4c_cover_dense,brute-cover,random deg 6,30,90,,,,,DNF,not started: predicted 4739 s > 300 s from the two previous sizes
+H,H4c_cover_dense,2-approx,random deg 6,30,90,0.0001903,7.81e-05,90,864,OK,"cover=24, 1.263x optimum; counts edge_checks=90"
+H,H4c_cover_dense,bounded-search,random deg 6,36,108,0.0086283,0.00205,163,184752,OK,cover=23; counts search_nodes=163
+H,H4c_cover_dense,brute-cover,random deg 6,36,108,,,,,DNF,not started: predicted 486383 s > 300 s from the two previous sizes
+H,H4c_cover_dense,2-approx,random deg 6,36,108,0.0001659,0.000236,108,1152,OK,"cover=34, 1.478x optimum; counts edge_checks=108"
+H,H4c_cover_dense,bounded-search,random deg 6,44,132,0.0154216,0.00139,361,263888,OK,cover=27; counts search_nodes=361
+H,H4c_cover_dense,brute-cover,random deg 6,44,132,,,,,DNF,not started: predicted 233723657 s > 300 s from the two previous sizes
+H,H4c_cover_dense,2-approx,random deg 6,44,132,0.0002018,1.79e-05,132,1264,OK,"cover=40, 1.481x optimum; counts edge_checks=132"
+H,H4c_cover_dense,bounded-search,random deg 6,54,162,0.0126324,0.00424,257,338352,OK,cover=31; counts search_nodes=257
+H,H4c_cover_dense,brute-cover,random deg 6,54,162,,,,,DNF,not started: predicted 525845445114 s > 300 s from the two previous sizes
+H,H4c_cover_dense,2-approx,random deg 6,54,162,0.0002445,7.04e-05,162,1488,OK,"cover=46, 1.484x optimum; counts edge_checks=162"
+G,G2b_drum_noisy,drum-dp,noisy proportional,64,,0.000559,9.88e-05,2080,2944,OK,price=812; counts cells=2080
+G,G2b_drum_noisy,drum-greedy,noisy proportional,64,,0.0003536,0.000149,64,2224,OK,"price=810, 0.9975 of optimum; counts items_examined=64"
+G,G2b_drum_noisy,drum-dp,noisy proportional,128,,0.0014859,0.000573,8256,6048,OK,price=1650; counts cells=8256
+G,G2b_drum_noisy,drum-greedy,noisy proportional,128,,0.0010613,0.000358,17,3760,OK,"price=1648, 0.9988 of optimum; counts items_examined=17"
+G,G2b_drum_noisy,drum-dp,noisy proportional,256,,0.0067433,0.00117,32896,12160,OK,price=3311; counts cells=32896
+G,G2b_drum_noisy,drum-greedy,noisy proportional,256,,0.0017946,0.000333,94,6832,OK,"price=3307, 0.9988 of optimum; counts items_examined=94"
+G,G2b_drum_noisy,drum-dp,noisy proportional,512,,0.0356401,0.00587,131328,24528,OK,price=6641; counts cells=131328
+G,G2b_drum_noisy,drum-greedy,noisy proportional,512,,0.0057591,0.000928,341,21388,OK,"price=6639, 0.9997 of optimum; counts items_examined=341"
+G,G2b_drum_noisy,drum-dp,noisy proportional,1024,,0.144711,0.0124,524800,49296,OK,price=13304; counts cells=524800
+G,G2b_drum_noisy,drum-greedy,noisy proportional,1024,,0.0120475,0.00204,180,50108,OK,"price=13304, 1.0000 of optimum; counts items_examined=180"
+G,G2b_drum_noisy,drum-dp,noisy proportional,2048,,0.303444,0.0173,2098176,98704,OK,price=26612; counts cells=2098176
+G,G2b_drum_noisy,drum-greedy,noisy proportional,2048,,0.0259386,0.00206,1054,107452,OK,"price=26604, 0.9997 of optimum; counts items_examined=1054"
+G,G2b_drum_noisy,drum-dp,noisy proportional,4096,,2.41606,0.138,8390656,230992,OK,price=53248; counts cells=8390656
+G,G2b_drum_noisy,drum-greedy,noisy proportional,4096,,0.0605254,0.0121,2066,222140,OK,"price=53245, 0.9999 of optimum; counts items_examined=2066"
+I,I2b_karatsuba_cutoff,karatsuba,serials d=4096,4,4096,2.03425,0.425,1079524,405884,OK,"digits=8192; counts digit_adds=3455867,digit_mults=1079524"
+I,I2b_karatsuba_cutoff,karatsuba,serials d=4096,8,4096,1.24435,0.178,1295322,405228,OK,"digits=8192; counts digit_adds=2197560,digit_mults=1295322"
+I,I2b_karatsuba_cutoff,karatsuba,serials d=4096,16,4096,0.739881,0.0093,1640158,404412,OK,"digits=8192; counts digit_adds=1420338,digit_mults=1640158"
+I,I2b_karatsuba_cutoff,karatsuba,serials d=4096,32,4096,0.500813,0.0906,2131582,403396,OK,"digits=8192; counts digit_adds=921205,digit_mults=2131582"
+I,I2b_karatsuba_cutoff,karatsuba,serials d=4096,64,4096,0.742569,0.241,2797108,402068,OK,"digits=8192; counts digit_adds=598210,digit_mults=2797108"
+I,I2b_karatsuba_cutoff,karatsuba,serials d=4096,128,4096,0.929758,0.0977,3685404,399972,OK,"digits=8192; counts digit_adds=385330,digit_mults=3685404"
+I,I2b_karatsuba_cutoff,karatsuba,serials d=4096,256,4096,0.960005,0.125,4849978,396020,OK,"digits=8192; counts digit_adds=244697,digit_mults=4849978"
+I,I2b_karatsuba_cutoff,karatsuba,serials d=4096,512,4096,1.19613,0.121,6434324,389128,OK,"digits=8192; counts digit_adds=147612,digit_mults=6434324"
