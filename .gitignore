@@ -1,0 +1,9 @@
+# local only: index cache and the 342 MB master dataset (see data/MASTER_DATASET.md)
+.cache/
+data/master_v1/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.aux
+*.log
+*.out
