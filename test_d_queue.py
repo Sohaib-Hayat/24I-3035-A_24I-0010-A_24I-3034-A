@@ -50,8 +50,8 @@ def test_random_against_reference():
         assert D.run_scan(al).releases == exp
 
 
-def test_real_cases_heap_equals_scan(ds):
-    for cid in ("35-02", "35-23", "35-41", "35-49"):
+def test_real_cases_heap_equals_scan(ds, P):
+    for cid in P["queue_cases"]:
         al = ds.case(cid).alarms
         a = D.run_heap(al)
         assert a.releases == D.run_scan(al).releases
@@ -59,7 +59,7 @@ def test_real_cases_heap_equals_scan(ds):
 
 
 def test_extra_alarm_added_at_tick_zero(ds):
-    al = ds.case("35-03").alarms
+    al = ds.case(ds.case_ids("S")[0]).alarms
     al2 = D.with_extra_alarms(al, [10])
     new = [a for a in al2 if a.id == max(x.id for x in al) + 1][0]
     assert new.tick == 0 and new.priority == 10 and len(al2) == len(al) + 1

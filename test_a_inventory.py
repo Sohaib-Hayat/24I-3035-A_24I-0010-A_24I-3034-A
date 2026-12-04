@@ -70,8 +70,9 @@ def test_tier_s_claims(ds):
         assert r.weight <= c.capacity
 
 
-def test_trap_47_greedy_at_most_60_percent(ds):
-    c = ds.case("35-47")
+@pytest.mark.parametrize("k", [0, 1])
+def test_trap_47_greedy_at_most_60_percent(ds, traps, k):
+    c = ds.case(traps[47][k])
     dp = A.load_truck(c.crates, c.capacity, algorithm="dp")
     g = A.load_truck(c.crates, c.capacity, algorithm="greedy")
     assert g.value <= 0.6 * dp.value
@@ -91,8 +92,9 @@ def test_values_of_the_day_floor():
     assert A.day_values(cs, {0: (3, 2)}) == [15, 22]  # floor(15 * 1.5)
 
 
-def test_trap_46_sorted_input_is_quicksort_worst_case(ds):
-    c = ds.case("35-46")
+@pytest.mark.parametrize("k", [0, 1])
+def test_trap_46_sorted_input_is_quicksort_worst_case(ds, traps, k):
+    c = ds.case(traps[46][k])
     keys = [x.serial for x in c.crates]
     s1, s2 = {}, {}
     a = merge_sort(keys, lambda x, y: x < y, s1)

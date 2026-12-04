@@ -71,8 +71,8 @@ def test_tier_s_claims(ds):
         assert C.weighted_dp(c.windows).value == c.claims["window_value_opt"], c.case_id
 
 
-def test_large_cases_invariants(ds):
-    for cid in ("35-40", "35-45", "35-48"):
+def test_large_cases_invariants(ds, P):
+    for cid in P["large_cases"]:
         ws = ds.case(cid).windows
         for r in (C.earliest_finish(ws), C.weighted_dp(ws), C.greedy_value(ws)):
             assert _compatible(r.chosen, ws)
