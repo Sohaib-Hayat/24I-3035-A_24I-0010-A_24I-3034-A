@@ -47,7 +47,27 @@ python tests/master_sweep.py                         # contract checks on all 3,
 python experiments/run_experiments.py                # experiments only -> results/results.csv
 python experiments/make_plots.py                     # fits, plots and tables from results.csv
 python experiments/screenshots.py                    # terminal captures used in the report
+python ui/server.py                                  # web interface (Section 11 bonus) at http://localhost:8035
 ```
+
+### Web interface (Section 11 bonus)
+
+`python ui/server.py` (or double-click `start_ui.cmd`) loads the master dataset and opens
+http://localhost:8035 in the browser. It needs no packages beyond the ones above: the server uses only
+the Python standard library and the page is plain HTML and JavaScript, with no internet access needed.
+
+* **Load a case:** type any of the 3,622 case ids (with suggestions) or click a trap, campaign or sample case.
+  An unknown id gives a clear message instead of an error page.
+* **Run the modules:** one tab per module A to I, computed live by the same functions the CLI and the tests
+  use, each shown as figures, tables and charts with the primary in blue and the baseline in amber: chosen
+  crates (A), cheapest vs fewest-roads routes (B), a timeline of chosen windows (C), the alarm backlog over
+  time (D), phrase counts, edit script and Huffman code (E), cable totals (F), bracketing and drum cuts (G),
+  a map of the tour over the sites (H) and the closest pair on the site map (I).
+* **Seven-day campaign:** a day strip (trip made or cut off), DP vs greedy charts for loading and windows,
+  the day-by-day table and every constraint check.
+* **Feedback:** a spinner with a running timer while the engine computes; infeasible situations ("no
+  route", "cut off", "no exact selection") are shown as such, and every exact solver of module H stops after
+  20 s and shows DNF.
 
 ### Dataset used (Section 4.3)
 
@@ -74,6 +94,7 @@ group seed 35 and the instance size; tests use seed 35.
 
 ```
 run.py                       entry point (CLI)
+ui/server.py, ui/index.html  web interface (Section 11 bonus); start_ui.cmd starts it on Windows
 src/lifeline/loader.py       data loader: master CSV folder (lazy, byte-indexed) or cases.xlsx; SHA-256; cache
 src/lifeline/selection.py    seed-35 samples and every named case (traps, campaign, test set)
 src/lifeline/validation.py   validation layer: every module checks its input (InvalidInput)

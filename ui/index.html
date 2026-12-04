@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIFELINE - Relief-Command Engine</title>
+<style>
+  :root {
+    --bg: #f4f6fa; --panel: #ffffff; --ink: #1c2433; --muted: #64708a; --line: #e2e7ef;
+    --primary: #2563eb; --primary-soft: #e8efff; --base: #f59e0b; --base-soft: #fff4df;
+    --ok: #15803d; --ok-soft: #e7f6ec; --bad: #c2410c; --bad-soft: #fdecdf; --err: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); font-size: 14px; }
+  header { background: #12203a; color: #fff; padding: 12px 22px; display: flex; align-items: center; gap: 16px; }
+  header h1 { font-size: 18px; margin: 0; font-weight: 600; letter-spacing: .3px; }
+  header .tag { font-size: 12px; color: #b8c4dc; }
+  header .ds { margin-left: auto; font-size: 12px; color: #cdd6ea; text-align: right; }
+  header .ds b { color: #fff; }
+  .wrap { display: grid; grid-template-columns: 290px 1fr; gap: 18px; padding: 18px 22px; align-items: start; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .side .card + .card { margin-top: 14px; }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  h3 { font-size: 14px; margin: 16px 0 8px; }
+  label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+  .row { display: flex; gap: 8px; }
+  input[type=text] { flex: 1; padding: 8px 10px; border: 1px solid #c9d2e0; border-radius: 7px; font-size: 14px; }
+  input[type=text]:focus { outline: 2px solid var(--primary-soft); border-color: var(--primary); }
+  button { font: inherit; cursor: pointer; border-radius: 7px; border: 1px solid transparent; }
+  .btn { background: var(--primary); color: #fff; padding: 8px 14px; font-weight: 600; }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+  .chip { background: #eef2f8; border: 1px solid #dbe2ee; padding: 3px 9px; font-size: 12.5px; border-radius: 999px; color: var(--ink); }
+  .chip:hover { background: var(--primary-soft); border-color: #b9cbf5; }
+  .chip.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 13px; }
+  .kv span:nth-child(odd) { color: var(--muted); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; }
+  .tab { background: #fff; border: 1px solid var(--line); padding: 7px 12px; font-size: 13px; color: var(--ink); }
+  .tab small { color: var(--muted); }
+  .tab.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .tab.on small { color: #dbe6ff; }
+  .tab:disabled { opacity: .45; cursor: not-allowed; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .stat { border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; background: #fbfcfe; }
+  .stat .l { font-size: 12px; color: var(--muted); }
+  .stat .v { font-size: 20px; font-weight: 650; margin-top: 2px; }
+  .stat .s { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .stat.p { border-color: #c9d8fb; background: var(--primary-soft); }
+  .stat.b { border-color: #f6d9a3; background: var(--base-soft); }
+  .stat.ok { border-color: #bfe3cb; background: var(--ok-soft); }
+  .stat.bad { border-color: #f5c9a9; background: var(--bad-soft); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { background: #f3f6fb; font-weight: 600; color: #3a4660; position: sticky; top: 0; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .scroll { max-height: 340px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); }
+  .badge.bad { background: var(--bad-soft); color: var(--bad); }
+  .badge.mute { background: #eef1f6; color: var(--muted); }
+  .note { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } .wrap { grid-template-columns: 1fr; } }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin: 4px 0; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .route { font-family: Consolas, monospace; font-size: 12px; line-height: 1.7; word-break: break-word; }
+  .route .hop { display: inline-block; padding: 0 5px; border-radius: 4px; background: #eef2f8; margin: 1px 1px; }
+  .route .hq { background: #12203a; color: #fff; }
+  .route .tg { background: var(--ok); color: #fff; }
+  .mono { font-family: Consolas, monospace; font-size: 12px; word-break: break-all; }
+  .err { background: #fdecec; border: 1px solid #f3c1c1; color: var(--err); padding: 10px 14px; border-radius: 9px; margin-bottom: 12px; display: none; }
+  .empty { text-align: center; color: var(--muted); padding: 50px 20px; }
+  .empty h2 { color: var(--ink); font-size: 18px; }
+  .loading { display: none; align-items: center; gap: 12px; padding: 18px; color: var(--muted); }
+  .spin { width: 22px; height: 22px; border: 3px solid #d7deeb; border-top-color: var(--primary); border-radius: 50%; animation: s 0.8s linear infinite; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  svg text { font-family: "Segoe UI", system-ui, sans-serif; }
+  .daygrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 12px; }
+  .day { border: 1px solid var(--line); border-radius: 9px; padding: 8px; font-size: 12px; background: #fbfcfe; }
+  .day b { display: block; font-size: 13px; }
+  .day.skip { background: var(--bad-soft); border-color: #f5c9a9; }
+  .day.go { background: var(--ok-soft); border-color: #bfe3cb; }
+  ul.notes { margin: 6px 0 0; padding-left: 18px; }
+  ul.notes li { margin: 3px 0; }
+  footer { color: var(--muted); font-size: 12px; padding: 0 22px 18px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>LIFELINE &middot; Relief-Command Engine</h1>
+    <div class="tag">Group 35 &middot; DAA Iteration 2 &middot; nine decision modules and the seven-day campaign</div>
+  </div>
+  <div class="ds" id="ds">Connecting to the engine&hellip;</div>
+</header>
+
+<div class="wrap">
+  <aside class="side">
+    <div class="card">
+      <h2>1. Choose a case</h2>
+      <label for="cid">Case id (3,622 master cases, e.g. 1-40, 4-48)</label>
+      <div class="row">
+        <input type="text" id="cid" list="ids" placeholder="Type a case id" autocomplete="off">
+        <button class="btn" id="go">Load</button>
+      </div>
+      <datalist id="ids"></datalist>
+      <div id="groups" style="margin-top:12px"></div>
+    </div>
+    <div class="card" id="casecard" style="display:none">
+      <h2>Case <span id="ctitle"></span></h2>
+      <div class="kv" id="ckv"></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="err" id="err"></div>
+    <div class="card">
+      <div class="tabs" id="tabs"></div>
+      <div class="loading" id="loading"><div class="spin"></div><div id="loadtxt">Working&hellip;</div></div>
+      <div id="view">
+        <div class="empty">
+          <h2>Choose a case to start</h2>
+          <p>Pick one of the suggested cases on the left or type any case id, then open a module tab<br>
+          or the seven-day campaign. Every result is computed live by the engine's own algorithms.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<footer>Primary algorithm in <span style="color:var(--primary);font-weight:600">blue</span>, baseline in
+<span style="color:#b7791f;font-weight:600">amber</span>. Exact solvers of module H stop after 20 s and report DNF instead of a wrong answer.</footer>
+
+<script>
+const MODS = [
+  ["overview", "Overview", ""],
+  ["A", "A", "Inventory"], ["B", "B", "Routes"], ["C", "C", "Windows"], ["D", "D", "Alarms"],
+  ["E", "E", "Radio"], ["F", "F", "Cable"], ["G", "G", "Chains"], ["H", "H", "Hard"], ["I", "I", "Nearest"],
+  ["campaign", "Campaign", "7 days"],
+];
+const NAMES = {A: "Relief inventory", B: "Route planning", C: "Rescue windows", D: "Emergency queue",
+  E: "Radio logs", F: "Cable network", G: "Chains and drums", H: "Hard questions", I: "Nearest sites and checksums"};
+const ALGO = {A: "knapsack DP vs value-per-kg greedy", B: "Dijkstra (own heap) and BFS", C: "earliest finish and weighted DP vs value greedy",
+  D: "binary heap vs linear scan", E: "KMP, edit-distance DP and Huffman", F: "Kruskal + union-find vs Prim",
+  G: "interval DP and drum DP vs greedy", H: "DPLL, subset-sum DP, Held-Karp / NN + 2-opt, bounded search",
+  I: "divide-and-conquer closest pair and Karatsuba"};
+let INFO = null, CASE = null, TAB = "overview";
+const cache = {};
+const $ = id => document.getElementById(id);
+const fmt = n => n === null || n === undefined ? "-" : (typeof n === "number" ? n.toLocaleString("en-US") : n);
+const pct = (a, b) => b ? (100 * a / b).toFixed(1) + "%" : "-";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+
+function showErr(msg) { const e = $("err"); e.textContent = msg; e.style.display = msg ? "block" : "none"; }
+
+async function api(path) {
+  let r;
+  try { r = await fetch(path); }
+  catch (e) { throw new Error("The engine is not running. Start it with: py ui/server.py"); }
+  const j = await r.json().catch(() => ({error: "Bad answer from the engine"}));
+  if (!r.ok) throw new Error(j.error || ("Error " + r.status));
+  return j;
+}
+
+let timer = null;
+function busy(on, text) {
+  $("loading").style.display = on ? "flex" : "none";
+  $("view").style.opacity = on ? 0.35 : 1;
+  $("go").disabled = on;
+  document.querySelectorAll(".tab").forEach(b => b.disabled = on || (!CASE && b.dataset.k !== "overview"));
+  clearInterval(timer);
+  if (on) {
+    const t0 = performance.now();
+    $("loadtxt").textContent = text;
+    timer = setInterval(() => $("loadtxt").textContent = text + "  " + ((performance.now() - t0) / 1000).toFixed(1) + " s", 100);
+  }
+}
+
+// ------------------------------------------------------------------ startup
+async function init() {
+  drawTabs();
+  try {
+    INFO = await api("/api/info");
+  } catch (e) { showErr(e.message); $("ds").textContent = "Engine not reachable"; return; }
+  $("ds").innerHTML = `Dataset <b>${esc(INFO.version || "group workbook")}</b> &middot; ${fmt(INFO.cases)} cases<br>` +
+    (INFO.checksums_total ? `checksums <b>${INFO.checksums_ok} of ${INFO.checksums_total}</b> match &middot; ` : "") +
+    `SHA-256 ${INFO.checksum.slice(0, 12)}&hellip;`;
+  $("ids").innerHTML = INFO.case_ids.map(i => `<option value="${esc(i)}">`).join("");
+  let g = "";
+  for (const [name, ids] of Object.entries(INFO.groups)) {
+    g += `<label>${esc(name)}</label><div class="chips">` +
+      ids.map(i => `<button class="chip" data-id="${esc(i)}" title="${esc(INFO.trap_names[i] || "")}">${esc(i)}</button>`).join("") + "</div>";
+  }
+  $("groups").innerHTML = g;
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { $("cid").value = b.dataset.id; loadCase(); });
+}
+
+function drawTabs() {
+  $("tabs").innerHTML = MODS.map(([k, a, b]) =>
+    `<button class="tab ${k === TAB ? "on" : ""}" data-k="${k}" ${!CASE && k !== "overview" ? "disabled" : ""}>${a}${b ? " <small>" + b + "</small>" : ""}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => openTab(b.dataset.k));
+}
+
+$("go").onclick = loadCase;
+$("cid").addEventListener("keydown", e => { if (e.key === "Enter") loadCase(); });
+
+async function loadCase() {
+  showErr("");
+  const id = $("cid").value.trim();
+  if (!id) { showErr("Type a case id first, for example 1-40."); return; }
+  busy(true, "Loading case " + id + "...");
+  try {
+    CASE = await api("/api/case?id=" + encodeURIComponent(id));
+  } catch (e) { busy(false); showErr(e.message); return; }
+  busy(false);
+  document.querySelectorAll(".chip").forEach(b => b.classList.toggle("on", b.dataset.id === CASE.id));
+  $("casecard").style.display = "block";
+  $("ctitle").textContent = CASE.id + (INFO.trap_names[CASE.id] ? " (" + INFO.trap_names[CASE.id] + ")" : "");
+  $("ckv").innerHTML = [
+    ["Tier", CASE.tier + " (" + {S: "small", M: "medium", L: "large", X: "trap"}[CASE.tier] + ")"], ["Scenario", CASE.scenario],
+    ["Made by group", CASE.group], ["Locations / roads", fmt(CASE.V) + " / " + fmt(CASE.E)],
+    ["Crates / capacity", fmt(CASE.crates) + " / " + fmt(CASE.capacity)], ["Windows", fmt(CASE.windows)],
+    ["Alarms", fmt(CASE.alarms)], ["Radio log", fmt(CASE.log) + " symbols"], ["Sites", fmt(CASE.sites)],
+  ].map(([k, v]) => `<span>${k}</span><span>${esc(v)}</span>`).join("");
+  drawTabs();
+  openTab(TAB === "overview" ? "overview" : TAB);
+}
+
+async function openTab(k) {
+  TAB = k; drawTabs(); showErr("");
+  if (k === "overview") return renderOverview();
+  const key = CASE.id + "/" + k;
+  if (!cache[key]) {
+    busy(true, k === "campaign" ? `Playing the seven-day campaign on ${CASE.id}...` : `Running module ${k} (${ALGO[k]}) on ${CASE.id}...`);
+    try {
+      cache[key] = await api(k === "campaign" ? "/api/campaign?id=" + encodeURIComponent(CASE.id)
+                                              : `/api/module?m=${k}&id=${encodeURIComponent(CASE.id)}`);
+    } catch (e) { busy(false); showErr(e.message); $("view").innerHTML = ""; return; }
+    busy(false);
+  }
+  const d = cache[key];
+  $("view").innerHTML = k === "campaign" ? renderCampaign(d) : header(k, d) + R[k](d);
+  if (k === "campaign") { drawTabs(); }
+}
+
+function header(k, d) {
+  return `<h2>Module ${k}: ${NAMES[k]} <span class="badge mute">${esc(ALGO[k])}</span></h2>
+    <p class="note" style="margin:-4px 0 12px">Case ${esc(d.case)} &middot; computed in ${d.total_seconds < 0.01 ? "under 0.01" : d.total_seconds} s</p>`;
+}
+
+function renderOverview() {
+  if (!CASE) {
+    $("view").innerHTML = `<div class="empty"><h2>Choose a case to start</h2><p>Pick one of the suggested cases on the left or type any case id.</p></div>`;
+    return;
+  }
+  const c = CASE;
+  $("view").innerHTML = `<h2>Case ${esc(c.id)} at a glance</h2>
+    <div class="stats">
+      ${stat("Tier", c.tier, "scenario " + c.scenario)}${stat("Road network", fmt(c.V) + " locations", fmt(c.E) + " roads, " + c.waves + " flood waves")}
+      ${stat("Truck", fmt(c.crates) + " crates", "capacity " + fmt(c.capacity))}${stat("Rescue windows", fmt(c.windows))}
+      ${stat("Alarms", fmt(c.alarms))}${stat("Radio log", fmt(c.log) + " symbols", c.patterns + " phrases")}
+      ${stat("Hard questions", c.switches + " switches", c.rules + " rules, " + c.rations + " rations, " + c.sensor_nodes + " sensors")}
+      ${stat("Sites", fmt(c.sites), c.dims + " matrices, drum length " + c.drum)}
+    </div>
+    <p class="note">Targets: ${c.targets.join(", ")} &middot; HQ is location 0.
+    ${c.has_claims ? "This tier S case stores exhaustive-search answers; modules A, C and G compare against them." : ""}</p>
+    <h3>What to do next</h3>
+    <p>Open a module tab (A to I) to run one decision module, or <b>Campaign</b> to play all seven days with every constraint checked.</p>`;
+}
+
+function stat(l, v, s, cls) { return `<div class="stat ${cls || ""}"><div class="l">${l}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`; }
+function claim(c, text) {
+  if (!c) return "";
+  return `<p><span class="badge ${c.match ? "ok" : "bad"}">${c.match ? "MATCH" : "MISMATCH"}</span> ${text}</p>`;
+}
+
+// ------------------------------------------------------------------ small SVG charts
+function bars(items, opt = {}) {
+  const w = opt.w || 520, rowH = 30, h = items.length * rowH + 8, lw = opt.lw || 150;
+  const max = Math.max(...items.map(i => i.v), 1);
+  let s = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px">`;
+  items.forEach((it, k) => {
+    const y = 4 + k * rowH, bw = Math.max(2, (w - lw - 150) * it.v / max);
+    s += `<text x="${lw - 8}" y="${y + 18}" text-anchor="end" font-size="12" fill="#3a4660">${esc(it.l)}</text>
+      <rect x="${lw}" y="${y + 4}" width="${bw}" height="20" rx="3" fill="${it.c}"/>
+      <text x="${lw + bw + 6}" y="${y + 18}" font-size="12" fill="#1c2433">${esc(it.t || fmt(it.v))}</text>`;
+  });
+  return s + "</svg>";
+}
+
+function lineChart(pts, opt = {}) {
+  const w = 640, h = 200, p = 38;
+  if (!pts.length) return "";
+  const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs) || 1, y1 = Math.max(...ys, 1);
+  const X = x => p + (w - p - 10) * (x - x0) / Math.max(1, x1 - x0), Y = y => h - 24 - (h - 40) * y / y1;
+  const d = pts.map((q, i) => (i ? "L" : "M") + X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1)).join("");
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px">
+    <line x1="${p}" y1="${h - 24}" x2="${w - 10}" y2="${h - 24}" stroke="#c9d2e0"/><line x1="${p}" y1="12" x2="${p}" y2="${h - 24}" stroke="#c9d2e0"/>
+    <text x="${p - 6}" y="${Y(y1) + 4}" text-anchor="end" font-size="11" fill="#64708a">${y1}</text>
+    <text x="${p - 6}" y="${h - 20}" text-anchor="end" font-size="11" fill="#64708a">0</text>
+    <text x="${w - 10}" y="${h - 6}" text-anchor="end" font-size="11" fill="#64708a">${opt.xl || ""} ${x1}</text>
+    <path d="${d}" fill="none" stroke="#2563eb" stroke-width="2"/></svg>`;
+}
+
+function map(points, opt = {}) {
+  const w = 640, h = 380, p = 14;
+  if (!points.length) return "";
+  const xs = points.map(q => q[1]), ys = points.map(q => q[2]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const sc = Math.min((w - 2 * p) / Math.max(1, x1 - x0), (h - 2 * p) / Math.max(1, y1 - y0));
+  const ox = (w - 2 * p - (x1 - x0) * sc) / 2, oy = (h - 2 * p - (y1 - y0) * sc) / 2;
+  const X = x => p + ox + (x - x0) * sc, Y = y => h - p - oy - (y - y0) * sc;
+  const byId = {}; points.forEach(q => byId[q[0]] = q);
+  let s = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px;background:#fbfcfe;border:1px solid #e2e7ef;border-radius:8px">`;
+  if (opt.tour && opt.tour.length) {
+    const t = opt.tour.filter(i => byId[i]).map(i => byId[i]);
+    s += `<path d="${t.map((q, i) => (i ? "L" : "M") + X(q[1]).toFixed(1) + "," + Y(q[2]).toFixed(1)).join("")}Z" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-opacity=".8"/>`;
+  }
+  points.forEach(q => s += `<circle cx="${X(q[1]).toFixed(1)}" cy="${Y(q[2]).toFixed(1)}" r="${points.length > 150 ? 2 : 3.2}" fill="#64708a"/>`);
+  (opt.mark || []).forEach(i => { const q = byId[i]; if (q) s += `<circle cx="${X(q[1])}" cy="${Y(q[2])}" r="7" fill="none" stroke="#c2410c" stroke-width="2.5"/><text x="${X(q[1]) + 9}" y="${Y(q[2]) - 8}" font-size="12" fill="#c2410c" font-weight="600">${i}</text>`; });
+  return s + "</svg>";
+}
+
+function gantt(lanes, span) {
+  const w = 680, lh = 34, p = 120, h = lanes.length * lh + 26;
+  const X = x => p + (w - p - 10) * (x - span[0]) / Math.max(1, span[1] - span[0]);
+  let s = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px">`;
+  lanes.forEach((ln, k) => {
+    const y = 6 + k * lh;
+    s += `<text x="${p - 8}" y="${y + 17}" text-anchor="end" font-size="12" fill="#3a4660">${esc(ln.label)}</text>
+      <line x1="${p}" y1="${y + 12}" x2="${w - 10}" y2="${y + 12}" stroke="#eef1f6"/>`;
+    ln.items.forEach(it => s += `<rect x="${X(it.start).toFixed(1)}" y="${y + 3}" width="${Math.max(1.5, X(it.finish) - X(it.start)).toFixed(1)}" height="18" rx="2" fill="${ln.c}" fill-opacity=".85"><title>window ${it.id}: [${it.start}, ${it.finish}) value ${it.value}</title></rect>`);
+  });
+  s += `<text x="${p}" y="${h - 4}" font-size="11" fill="#64708a">time ${span[0]}</text><text x="${w - 10}" y="${h - 4}" text-anchor="end" font-size="11" fill="#64708a">${span[1]}</text>`;
+  return s + "</svg>";
+}
+
+function routeHtml(path, cls) {
+  if (!path) return "<span class='badge bad'>no route</span>";
+  let p = path, cut = false;
+  if (path.length > 36) { p = path.slice(0, 18).concat(["..."], path.slice(-14)); cut = true; }
+  return `<div class="route">` + p.map((n, i) => n === "..." ? `<span class="hop">&hellip; ${path.length - 32} more &hellip;</span>` :
+    `<span class="hop ${i === 0 ? "hq" : (i === p.length - 1 ? "tg" : "")}">${n}</span>`).join("&rarr;") + `</div>`;
+}
+
+// ------------------------------------------------------------------ module views
+const R = {
+  A(d) {
+    return `<div class="stats">${stat("Knapsack DP (exact)", fmt(d.dp.value), `weight ${d.dp.weight} of ${d.capacity}, ${d.dp.count} crates`, "p")}
+      ${stat("Greedy value / kg", fmt(d.greedy.value), `weight ${d.greedy.weight}, ${d.greedy.count} crates`, "b")}
+      ${stat("Greedy reaches", pct(d.greedy.value, d.dp.value), "of the optimal value", d.ratio < 0.8 ? "bad" : "ok")}
+      ${stat("Crates available", fmt(d.crates), "truck capacity " + fmt(d.capacity))}</div>
+      ${claim(d.claim, d.claim ? `Stored exhaustive optimum ${fmt(d.claim.stored)}; our DP ${fmt(d.dp.value)}.` : "")}
+      ${bars([{l: "Knapsack DP", v: d.dp.value, c: "#2563eb"}, {l: "Greedy (value/kg)", v: d.greedy.value, c: "#f59e0b"}])}
+      ${d.ratio < 0.8 ? `<p class="note"><b>Trap:</b> greedy fills the truck with light crates that look best per kg and leaves no room for the crate that matters.</p>` : ""}
+      <div class="grid2"><div><h3>Crates chosen by the DP</h3>${crateTable(d.dp.chosen)}</div><div><h3>Crates chosen by greedy</h3>${crateTable(d.greedy.chosen)}</div></div>`;
+  },
+  B(d) {
+    let s = `<div class="stats">${stat("Locations", fmt(d.V), fmt(d.E) + " roads")}${stat("Reachable from HQ", fmt(d.reachable_open), "all roads open", "ok")}
+      ${stat("All flood waves closed", fmt(d.flood.reachable) + " reachable", d.flood.closed + " roads closed", d.flood.reachable < d.V ? "bad" : "ok")}
+      ${stat("Target " + d.flood.target + " when flooded", d.flood.ok ? "cost " + fmt(d.flood.cost) : "no route", d.flood.ok ? "" : "trip would be skipped", d.flood.ok ? "ok" : "bad")}</div>`;
+    d.targets.forEach(t => {
+      s += `<h3>Target ${t.target}${t.type ? " (" + t.type + ")" : ""}</h3>`;
+      if (!t.ok) { s += `<p><span class="badge bad">no route</span> The target cannot be reached; the engine says so instead of inventing a route.</p>`; return; }
+      const f = t.bfs_cost / t.cost;
+      s += bars([{l: "Cheapest (Dijkstra)", v: t.cost, c: "#2563eb", t: `${fmt(t.cost)}  (${t.path.length - 1} roads)`},
+                 {l: "Fewest roads (BFS)", v: t.bfs_cost, c: "#f59e0b", t: `${fmt(t.bfs_cost)}  (${t.bfs_path.length - 1} roads)`}]) +
+        (f >= 1.5 ? `<p class="note"><b>Trap:</b> the route with the fewest roads costs ${f.toFixed(2)}x the cheapest one.</p>` : "") +
+        `<div class="grid2"><div><label>Cheapest route (HQ &rarr; target)</label>${routeHtml(t.path)}</div><div><label>Fewest-roads route</label>${routeHtml(t.bfs_path)}</div></div>`;
+    });
+    return s;
+  },
+  C(d) {
+    return `<div class="stats">${stat("Windows", fmt(d.windows))}${stat("Most windows (earliest finish)", fmt(d.count.count), "value " + fmt(d.count.value), "p")}
+      ${stat("Most value (weighted DP)", fmt(d.dp.value), d.dp.count + " windows", "p")}
+      ${stat("Value greedy", fmt(d.greedy.value), pct(d.greedy.value, d.dp.value) + " of the optimum", d.greedy.value < 0.8 * d.dp.value ? "bad" : "b")}</div>
+      ${claim(d.claim, d.claim ? `Stored exhaustive optimum: ${d.claim.count} windows, value ${fmt(d.claim.value)}.` : "")}
+      <h3>Chosen windows on the timeline</h3><div class="legend"><span><i style="background:#2563eb"></i>primary</span><span><i style="background:#f59e0b"></i>baseline</span></div>
+      ${gantt([{label: "Earliest finish", items: d.count.lane, c: "#2563eb"}, {label: "Weighted DP", items: d.dp.lane, c: "#1e40af"},
+               {label: "Value greedy", items: d.greedy.lane, c: "#f59e0b"}], d.span)}
+      <p class="note">Windows are [start, finish): a window that starts exactly when another finishes is compatible. Hover a bar for details.</p>`;
+  },
+  D(d) {
+    const s = d.summary;
+    return `<div class="stats">${stat("Alarms", fmt(d.alarms), "released one per tick")}${stat("Mean wait", s.mean_wait.toFixed(2) + " ticks", "priority 9+: " + s.mean_wait_p9plus.toFixed(2))}
+      ${stat("Max wait", fmt(s.max_wait) + " ticks", "", s.max_wait > 500 ? "bad" : "")}${stat("Max backlog", fmt(s.max_backlog), "last tick " + fmt(s.last_tick))}
+      ${stat("Heap vs scan", d.same_order ? "same order" : "DIFFERENT", `heap ${d.seconds_heap} s, scan ${d.seconds_scan} s`, d.same_order ? "ok" : "bad")}</div>
+      <h3>Alarms waiting over time (backlog)</h3>${lineChart(d.backlog, {xl: "tick"})}
+      <h3>First releases (most urgent first: priority desc, tick asc, id asc)</h3>
+      <div class="scroll"><table><tr><th class="n">Tick</th><th class="n">Alarm</th><th class="n">Priority</th><th class="n">Arrived</th><th class="n">Waited</th></tr>
+      ${d.first.map(r => `<tr><td class="n">${r.tick}</td><td class="n">${r.alarm}</td><td class="n">${r.priority}</td><td class="n">${r.arrived}</td><td class="n">${r.wait}</td></tr>`).join("")}</table></div>`;
+  },
+  E(d) {
+    let s = `<div class="stats">${stat("Radio log", fmt(d.log_length) + " symbols")}${stat("Phrases matched", d.patterns.filter(p => p.match).length + " of " + d.patterns.length, "against stored counts", d.patterns.every(p => p.match) ? "ok" : "bad")}`;
+    if (d.edit) s += stat("Edit distance", d.edit.distance, "bound " + d.edit.bound, d.edit.ok ? "ok" : "bad");
+    if (d.huffman) s += stat("Huffman size", pct(d.huffman.bits, d.huffman.fixed), "of a fixed 6-bit code", "p");
+    s += `</div><h3>Phrase search (KMP, every start, overlaps included)</h3>
+      <div class="scroll"><table><tr><th>#</th><th>Phrase</th><th class="n">Length</th><th class="n">Found</th><th class="n">Stored</th><th>Check</th><th>First positions</th></tr>
+      ${d.patterns.map(p => `<tr><td>${p.no}</td><td class="mono">${esc(p.pattern)}</td><td class="n">${p.length}</td><td class="n">${fmt(p.found)}</td><td class="n">${fmt(p.stored)}</td>
+      <td><span class="badge ${p.match ? "ok" : "bad"}">${p.match ? "match" : "differs"}</span></td><td class="mono">${p.positions.join(", ")}${p.found > p.positions.length ? ", ..." : ""}</td></tr>`).join("")}</table></div>`;
+    if (d.edit) s += `<h3>Field reports: edit distance ${d.edit.distance} (${d.edit.ops.R} replace, ${d.edit.ops.D} delete, ${d.edit.ops.I} insert)</h3>
+      <div class="grid2"><div><label>Report A (${d.edit.len_a} symbols)</label><div class="mono">${esc(d.edit.a)}</div></div><div><label>Report B (${d.edit.len_b} symbols)</label><div class="mono">${esc(d.edit.b)}</div></div></div>
+      <label style="margin-top:8px">Edit script (R = replace, D = delete, I = insert, then the position)</label><div class="mono">${esc(d.edit.script)}</div>`;
+    if (d.huffman) s += `<h3>Huffman code (${d.huffman.symbols} symbols)</h3>
+      ${bars([{l: "Huffman", v: d.huffman.bits, c: "#2563eb", t: fmt(d.huffman.bits) + " bits"}, {l: "Fixed 6-bit code", v: d.huffman.fixed, c: "#f59e0b", t: fmt(d.huffman.fixed) + " bits"}])}
+      <div class="scroll" style="max-height:220px"><table><tr><th>Symbol</th><th class="n">Count</th><th>Code</th></tr>
+      ${d.huffman.table.map(r => `<tr><td class="mono">${esc(r.symbol === " " ? "space" : r.symbol)}</td><td class="n">${fmt(r.count)}</td><td class="mono">${r.code}</td></tr>`).join("")}</table></div>`;
+    return s;
+  },
+  F(d) {
+    return `<div class="stats">${stat("Kruskal (union-find)", fmt(d.kruskal.cost), d.kruskal.roads + " roads link " + fmt(d.kruskal.covered) + " locations", "p")}
+      ${stat("Prim (heap) check", fmt(d.prim.cost), d.prim.cost === d.kruskal.cost ? "same total" : "DIFFERENT", d.prim.cost === d.kruskal.cost ? "ok" : "bad")}
+      ${stat("All waves closed", fmt(d.flood.cost), "links " + fmt(d.flood.covered) + " of " + fmt(d.V), d.flood.covered < d.V ? "bad" : "ok")}
+      ${stat("Cable on every road", fmt(d.all_roads_cable), "what laying all roads would cost")}</div>
+      ${bars([{l: "Minimum tree", v: d.kruskal.cost, c: "#2563eb"}, {l: "Every road", v: d.all_roads_cable, c: "#cbd5e1"}, {l: "Tree when flooded", v: d.flood.cost, c: "#64708a"}])}
+      <p class="note">A tree over V locations always has V - 1 roads (${fmt(d.kruskal.covered)} locations &rarr; ${d.kruskal.roads} roads). When roads close, only locations still reachable from HQ can be linked.</p>`;
+  },
+  G(d) {
+    let s = "";
+    if (d.chain) s += `<h3>Pipeline: ${d.chain.matrices} matrices</h3><div class="stats">
+      ${stat("Best bracketing (interval DP)", fmt(d.chain.optimum), "scalar multiplications", "p")}${stat("Left to right", fmt(d.chain.left_to_right), d.chain.factor + "x the optimum", d.chain.factor > 1.5 ? "bad" : "b")}</div>
+      ${bars([{l: "Interval DP", v: d.chain.optimum, c: "#2563eb"}, {l: "Left to right", v: d.chain.left_to_right, c: "#f59e0b"}])}
+      <label>Bracketing</label><div class="mono">${esc(d.chain.bracketing)}</div><label style="margin-top:8px">Dimensions</label><div class="mono">${d.chain.dims.join(", ")}${d.chain.matrices + 1 > d.chain.dims.length ? ", ..." : ""}</div>`;
+    if (d.drum) s += `<h3>Drum cutting: length ${d.drum.length}</h3><div class="stats">
+      ${stat("Best price (DP)", fmt(d.drum.best), "pieces " + d.drum.pieces.join(" + "), "p")}${stat("Best-ratio greedy", fmt(d.drum.greedy), pct(d.drum.greedy, d.drum.best) + " of the best", d.drum.greedy < d.drum.best ? "b" : "ok")}</div>
+      ${claim(d.drum.claim, d.drum.claim ? "Stored optimum " + fmt(d.drum.claim.stored) + "." : "")}`;
+    return s;
+  },
+  H(d) {
+    const st = (x, ok, txt) => x.status === "dnf" ? `<span class="badge bad">DNF (over ${d.limit_s} s)</span>` : `<span class="badge ${ok ? "ok" : "bad"}">${txt}</span>`;
+    let s = `<div class="stats">
+      ${stat("Safety rules (DPLL)", d.sat.status === "sat" ? "satisfiable" : d.sat.status === "unsat" ? "impossible" : "DNF", d.sat.switches + " switches, " + d.sat.rules + " rules", d.sat.status === "sat" ? "ok" : "bad")}
+      ${stat("Rations (subset-sum DP)", d.rations.status === "found" ? "exact hit" : d.rations.status === "none" ? "no selection" : "DNF", "target " + fmt(d.rations.target), d.rations.status === "found" ? "ok" : "bad")}
+      ${stat("Tour", d.tour.length ? fmt(d.tour.length) : "DNF", d.tour.method || "", "p")}
+      ${stat("Sensor cover", d.cover.size !== undefined ? d.cover.size + " nodes" : (d.cover.status === "none" ? "none" : "DNF"), "k = " + d.cover.k + ", 2-approx " + d.cover.approx, d.cover.status === "found" ? "ok" : "bad")}</div>
+      <div class="grid2"><div>
+      <h3>Safety switches ${st(d.sat, d.sat.status === "sat", d.sat.status === "sat" ? "every rule satisfied" : "no assignment")}</h3>
+      ${d.sat.on ? `<p class="note">Switches ON (${d.sat.on.total}): <span class="mono">${d.sat.on.items.join(", ")}${d.sat.on.total > d.sat.on.items.length ? ", ..." : ""}</span>. Verified independently: ${d.sat.verified ? "yes" : "NO"}.</p>` : ""}
+      <h3>Rations ${st(d.rations, d.rations.status === "found", d.rations.status === "found" ? "sum " + fmt(d.rations.sum) + " = target" : "no exact selection")}</h3>
+      ${d.rations.chosen ? `<p class="note">${d.rations.chosen.total} of ${d.rations.items} items: <span class="mono">${d.rations.chosen.items.map(r => r.value).join(" + ")}${d.rations.chosen.total > d.rations.chosen.items.length ? " + ..." : ""}</span></p>` : ""}
+      <h3>Sensor cover ${st(d.cover, d.cover.status === "found", d.cover.status === "found" ? "covers all " + d.cover.edges + " edges" : "no cover of size k")}</h3>
+      ${d.cover.chosen ? `<p class="note">Bounded search: ${d.cover.size} nodes (k = ${d.cover.k}); the 2-approximation needs ${d.cover.approx}. <span class="mono">${d.cover.chosen.items.join(", ")}${d.cover.chosen.total > d.cover.chosen.items.length ? ", ..." : ""}</span></p>` : ""}
+      </div><div><h3>Tour over ${d.tour.sites} sites</h3>
+      ${d.tour.points ? map(d.tour.points, {tour: d.tour.order}) : ""}
+      <p class="note">${d.tour.length ? `Our tour: <b>${fmt(d.tour.length)}</b> by ${esc(d.tour.method)}; the case's planted tour: ${fmt(d.tour.planted)} (Manhattan distance).` : "DNF"}</p></div></div>`;
+    return s;
+  },
+  I(d) {
+    let s = "";
+    if (d.closest) s += `<div class="grid2"><div><h3>Closest pair of sites (divide and conquer)</h3><div class="stats">
+      ${stat("Closest sites", d.closest.i + " and " + d.closest.j, "(" + d.closest.pi.join(", ") + ") and (" + d.closest.pj.join(", ") + ")", "p")}
+      ${stat("Squared distance", fmt(d.closest.d2), "among " + fmt(d.closest.sites) + " sites")}</div></div>
+      <div>${map(d.closest.points, {mark: [d.closest.i, d.closest.j]})}</div></div>`;
+    if (d.product) s += `<h3>Crate-serial checksum (Karatsuba)</h3><div class="stats">
+      ${stat("X (odd crate ids)", fmt(d.product.x_digits) + " digits", d.product.x_head + "...")}${stat("Y (even crate ids)", fmt(d.product.y_digits) + " digits", d.product.y_head + "...")}
+      ${stat("Product", fmt(d.product.digits) + " digits", "in " + d.product.seconds + " s", "p")}
+      ${d.product.check !== null ? stat("Independent check", d.product.check ? "correct" : "WRONG", "against Python big integers", d.product.check ? "ok" : "bad") : ""}</div>
+      <div class="mono">${d.product.head}&hellip;${d.product.tail}</div>`;
+    return s;
+  },
+};
+
+function crateTable(rows) {
+  if (!rows.length) return "<p class='note'>none</p>";
+  return `<div class="scroll" style="max-height:240px"><table><tr><th class="n">Crate</th><th>Category</th><th class="n">Weight</th><th class="n">Value</th></tr>
+    ${rows.map(r => `<tr><td class="n">${r.id}</td><td>${r.cat}</td><td class="n">${r.weight}</td><td class="n">${r.value}</td></tr>`).join("")}</table></div>`;
+}
+
+function renderCampaign(d) {
+  const all = d.checks_passed === d.checks_total;
+  const days = d.days;
+  let s = `<h2>Seven-day campaign on ${esc(d.case)} <span class="badge ${all ? "ok" : "bad"}">${d.checks_passed} of ${d.checks_total} checks passed</span></h2>
+    <p class="note" style="margin:-4px 0 12px">All modules run each day on the day's map; computed in ${d.seconds} s.</p>
+    <div class="daygrid">${days.map(x => `<div class="day ${x.trip ? "go" : "skip"}"><b>Day ${x.day}</b>${esc(x.event)}<br>
+      ${x.trip ? "trip to " + x.dest + "<br>cost " + fmt(x.route_cost) : "destination " + x.dest + "<br><b style='display:inline;color:#c2410c'>cut off</b>"}</div>`).join("")}</div>
+    <div class="grid2"><div><h3>Truck load per day: DP vs greedy</h3>
+    <div class="legend"><span><i style="background:#2563eb"></i>knapsack DP</span><span><i style="background:#f59e0b"></i>greedy</span></div>${dayBars(days, "load_dp", "load_greedy")}</div>
+    <div><h3>Rescue-window value per day: DP vs greedy</h3>
+    <div class="legend"><span><i style="background:#2563eb"></i>weighted DP</span><span><i style="background:#f59e0b"></i>value greedy</span></div>${dayBars(days, "win_dp", "win_greedy")}</div></div>
+    <h3>Day by day</h3><div class="scroll" style="max-height:none"><table>
+    <tr><th>Day</th><th>Event</th><th class="n">Closed roads</th><th class="n">Reachable</th><th>Trip</th><th class="n">Route cost<br>Dijkstra / BFS</th>
+    <th class="n">Cable<br>Kruskal / Prim</th><th class="n">Load<br>DP / greedy</th><th class="n">Windows value<br>DP / greedy</th><th class="n">Alarms<br>mean wait</th><th>Checks</th></tr>
+    ${days.map(x => { const ok = x.checks.filter(c => c.ok).length; return `<tr><td>${x.day}</td><td>${esc(x.event)}</td><td class="n">${fmt(x.closed)}</td><td class="n">${fmt(x.reachable)}</td>
+      <td>${x.trip ? '<span class="badge ok">yes</span>' : '<span class="badge bad">skipped</span>'}</td>
+      <td class="n">${x.trip ? fmt(x.route_cost) + " / " + fmt(x.bfs_cost) : "-"}</td><td class="n">${fmt(x.cable_cost)} / ${fmt(x.cable_prim)}</td>
+      <td class="n">${x.load_dp !== null ? fmt(x.load_dp) + " / " + fmt(x.load_greedy) : `<span title="${esc(x.load_skipped || "")}">-</span>`}</td>
+      <td class="n">${fmt(x.win_dp)} / ${fmt(x.win_greedy)}</td><td class="n">${fmt(x.alarms)}<br>${x.mean_wait}</td>
+      <td><span class="badge ${ok === x.checks.length ? "ok" : "bad"}" title="${esc(x.checks.map(c => (c.ok ? "OK  " : "FAIL ") + c.name).join("\n"))}">${ok}/${x.checks.length}</span></td></tr>`; }).join("")}
+    </table></div>`;
+  if (d.notes.length) s += `<h3>Difficult situations detected</h3><ul class="notes">${d.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>`;
+  return s;
+}
+
+function dayBars(days, a, b) {
+  const w = 460, h = 190, p = 28, bw = (w - p - 10) / 7;
+  const max = Math.max(1, ...days.map(x => Math.max(x[a] || 0, x[b] || 0)));
+  let s = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="max-width:${w}px"><line x1="${p}" y1="${h - 22}" x2="${w - 6}" y2="${h - 22}" stroke="#c9d2e0"/>`;
+  days.forEach((x, i) => {
+    const x0 = p + i * bw + 6, H = v => (h - 40) * (v || 0) / max;
+    if (x[a] === null || x[a] === undefined) s += `<text x="${x0 + bw / 2 - 6}" y="${h - 30}" text-anchor="middle" font-size="11" fill="#c2410c">none</text>`;
+    else s += `<rect x="${x0}" y="${h - 22 - H(x[a])}" width="${bw / 2 - 6}" height="${H(x[a])}" fill="#2563eb"><title>${fmt(x[a])}</title></rect>
+      <rect x="${x0 + bw / 2 - 5}" y="${h - 22 - H(x[b])}" width="${bw / 2 - 6}" height="${H(x[b])}" fill="#f59e0b"><title>${fmt(x[b])}</title></rect>`;
+    s += `<text x="${x0 + bw / 2 - 6}" y="${h - 6}" text-anchor="middle" font-size="11" fill="#64708a">Day ${x.day}</text>`;
+  });
+  return s + "</svg>";
+}
+
+init();
+</script>
+</body>
+</html>
