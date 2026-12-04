@@ -1,0 +1,49 @@
+FAULT-INJECTION REPORT
+============================================================
+clean run: exit 0, 144 passed in 10.28s
+
+fault touching_incompatible    DETECTED
+  what: Wrong boundary: a window starting exactly when the last one finishes is rejected.
+  suite: 4 failed, 140 passed in 10.82s
+    failed: tests/test_c_windows.py::test_touching_windows_are_compatible
+    failed: tests/test_c_windows.py::test_count_and_value_objectives_differ
+    failed: tests/test_c_windows.py::test_random_against_reference
+    failed: tests/test_c_windows.py::test_tier_s_claims
+
+fault wrong_tie_rule           DETECTED
+  what: Wrong tie rule: among equal priorities the LATER alarm is released first.
+  suite: 5 failed, 139 passed in 10.81s
+    failed: tests/test_campaign_integration.py::test_every_constraint_check_passes
+    failed: tests/test_d_queue.py::test_urgency_order_and_ties
+    failed: tests/test_d_queue.py::test_alarm_not_released_before_arrival
+    failed: tests/test_d_queue.py::test_random_against_reference
+    failed: tests/test_d_queue.py::test_real_cases_heap_equals_scan
+
+fault missing_validation       DETECTED
+  what: Missing validation check: crates are not validated (negative weights accepted).
+  suite: 7 failed, 137 passed in 11.77s
+    failed: tests/test_a_inventory.py::test_invalid_input[bad0]
+    failed: tests/test_a_inventory.py::test_invalid_input[bad1]
+    failed: tests/test_a_inventory.py::test_invalid_input[bad2]
+    failed: tests/test_a_inventory.py::test_invalid_input[bad3]
+    failed: tests/test_a_inventory.py::test_invalid_input[bad4]
+    failed: tests/test_a_inventory.py::test_invalid_input[bad5]
+    failed: tests/test_a_inventory.py::test_invalid_input[bad6]
+
+fault penalty_of_source        DETECTED
+  what: Wrong cost model: the penalty is charged for the location being LEFT.
+  suite: 2 failed, 142 passed in 11.07s
+    failed: tests/test_b_routes.py::test_penalty_belongs_to_destination
+    failed: tests/test_b_routes.py::test_random_graphs_against_floyd
+
+fault knapsack_reuses_crates   DETECTED
+  what: Wrong loop direction: ascending capacity lets one crate be taken many times.
+  suite: 6 failed, 138 passed in 10.69s
+    failed: tests/test_a_inventory.py::test_textbook_example
+    failed: tests/test_a_inventory.py::test_boundaries
+    failed: tests/test_a_inventory.py::test_each_crate_used_once
+    failed: tests/test_a_inventory.py::test_random_against_reference
+    failed: tests/test_a_inventory.py::test_tier_s_claims
+    failed: tests/test_campaign_integration.py::test_every_constraint_check_passes
+
+RESULT: every fault detected

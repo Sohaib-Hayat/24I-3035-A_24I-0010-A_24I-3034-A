@@ -1,0 +1,5 @@
+Module H on case 35-40 (tier L, scenario 5)
+  safety: 29 switches, 86 rules -> satisfiable, ON = [1, 2, 3, 4, 6, 7, 11, 12, 14, 22, 24, 25, ... (13 total)]
+  rations: target 8709 -> items [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, ... (18 total)]
+  tour over 281 sites: length 17498 by nn+2opt (heuristic) (planted 17498)
+  sensors: k=20 -> cover of 20: [24, 26, 35, 58, 65, 72, 73, 78, 82, 84, 90, 98, ... (20 total)]; 2-approx gives 40 nodes

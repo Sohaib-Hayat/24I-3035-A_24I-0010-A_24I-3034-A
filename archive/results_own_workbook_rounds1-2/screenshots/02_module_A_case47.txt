@@ -1,0 +1,4 @@
+Module A on case 35-47 (tier X, scenario 6)
+  crates 13, capacity 18
+  knapsack DP : value 90, weight 18, crates [2, 3]
+  greedy ratio: value 51, weight 10 (56.7% of optimum)

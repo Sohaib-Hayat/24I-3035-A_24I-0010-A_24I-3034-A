@@ -1,0 +1,12 @@
+Measurement environment (both experiment rounds ran on this machine)
+cpu: Intel(R) Xeon(R) Processor @ 2.10GHz (2 logical cores; every experiment runs single-threaded in one process)
+memory: 7.8 GB
+os: Linux-6.18.44-fc-v726-x86_64-with-glibc2.39
+python: 3.13.18 (CPython)
+numpy (fits only): 2.5.3
+data: cases.xlsx sha256 bf29188f05b8ef2cbf64b8f9ca2fc83270eafe5c592b29d7c2d328c31be4fa70 (group workbook, seed 35; master dataset not yet released)
+timer: time.perf_counter; warm-up 1 run discarded (its operation counts recorded); median of 5 runs; IQR = Q3-Q1 (statistics.quantiles, inclusive)
+memory: tracemalloc peak during one extra run = allocations beyond the prebuilt input (skipped if the median run exceeds 20 s)
+DNF limit: 300 s per run; sizes predicted (local growth of the two previous sizes) to exceed it are not started and are recorded as DNF
+round 1: 2026-11-20 17:54:56 - 18:31:28 +0500 (modules A-I, 2192 s)
+round 2: 2026-11-20 18:37 - 18:43 +0500 (B3, H4c, G2b, I2b, 358 s)

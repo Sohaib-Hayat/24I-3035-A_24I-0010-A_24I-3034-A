@@ -1,0 +1,658 @@
+\documentclass[10.5pt,a4paper]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small LIFELINE -- Final Project Report}
+\rhead{\small Group 35, Section A}
+\cfoot{\small \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\graphicspath{{../results/plots/}{../results/screenshots/}}
+\newcommand{\fig}[1]{Figure~\ref{#1}}
+\newcommand{\tab}[1]{Table~\ref{#1}}
+
+\begin{document}
+
+% ------------------------------------------------------------------ title page
+\begin{titlepage}
+\centering
+{\large National University of Computer and Emerging Sciences, Islamabad\par}
+{\normalsize Design and Analysis of Algorithms \textbullet{} BS Data Science \& Artificial Intelligence\par}
+\vspace{2.2cm}
+{\Huge\bfseries LIFELINE\par}
+\vspace{0.3cm}
+{\Large Algorithmic Relief-Command Engine\par}
+\vspace{0.3cm}
+{\large Final Project Report (Iteration 2)\par}
+\vspace{1.5cm}
+{\large Group 35 \textbullet{} Section A\par}
+\vspace{0.5cm}
+\begin{tabular}{lll}
+\toprule
+Member & Roll number & Section\\
+\midrule
+Maaz Bilal & 24I-3035 & A\\
+Muhammad Sohaib Hayat Rana & 24I-0010 & A\\
+Muhammad Umer & 24I-3034 & A\\
+\bottomrule
+\end{tabular}
+\vspace{1.5cm}
+
+\begin{minipage}{0.86\textwidth}
+\small
+\textbf{Abstract.}
+This report describes the decision-support engine that the group built for Operation LIFELINE, a relief
+command operating in a flooded river delta. The group recognised the computational problem behind nine
+operational decisions -- loading the truck, choosing routes on a changing map, staffing rescue windows,
+ordering alarms, searching and compressing radio logs, laying cable, bracketing processing chains and
+cutting drums, four NP-hard planning questions, and nearest sites with long checksums -- and implemented
+a primary algorithm and at least one baseline for each from first principles in Python. All results use
+the course master dataset (release master\_release\_v1: 3\,622 cases from 75 groups), read lazily by a
+byte-indexed loader, with every case chosen from the samples of the group seed. A seven-day campaign makes
+routing, cable layout, loading, scheduling and the alarm queue respond to storms, shortages and road
+closures; all 372 constraint checks on 42 days pass. 156 tests and a sweep over all 3\,622 master cases
+(44\,794 checks, no failure) confirm the modules against the tier-S optima of every group, and the suite
+detects all five injected faults. Experiments on five or more geometrically spaced sizes, with written
+predictions in three rounds, confirm the theoretical growth in every operation-count fit. They also expose
+a measurement clash (unstable laptop clock rates), and show that baseline losses depend on which group
+generated the data. The report ends with a recommendation for the lead designer and the three failure
+modes of the engine that matter most.
+\end{minipage}
+\vfill
+{\small 30 November 2026 \textbullet{} Data: master dataset \texttt{master\_release\_v1}, group seed 35, SHA-256 \texttt{44ea4c65\ldots 46dc359}\par}
+\end{titlepage}
+
+% ------------------------------------------------------------------ 1
+\section{Introduction}
+A river-delta region has been hit by a flood, an earthquake or a cyclone. Roads are damaged in waves,
+supplies are scarce, rescue windows overlap and alarms arrive faster than they can be answered. The
+relief command needs an engine that decides, every day, what goes on the truck, which route to drive,
+which windows to staff and which alarm to answer first, and that also answers a set of planning
+questions about radio logs, cable, processing chains and safety rules.
+
+The project statement prescribes no algorithms. The group therefore (i) generated and validated its own
+50-case dataset in Iteration~1, which became part of the course master dataset, (ii) proposed two or more
+candidate algorithms per decision, and (iii) in Iteration~2, the subject of this report, implemented,
+tested and measured all nine decision modules A--I on the master dataset and integrated five of them in a
+seven-day campaign. Section~\ref{sec:data} describes the data,
+Section~\ref{sec:design} the algorithms, Section~\ref{sec:system} the architecture,
+Section~\ref{sec:testing} the tests, Section~\ref{sec:exp} the experiments, Section~\ref{sec:campaign}
+the campaign and Section~\ref{sec:shots} the program output. Section~\ref{sec:rec} gives the
+recommendation and Section~\ref{sec:concl} the limitations.
+
+% ------------------------------------------------------------------ 2
+\section{Data}\label{sec:data}
+\textbf{Case studies.} Every case is one disaster sector. Case $k$ of a group belongs to case study
+$(k \bmod 6)+1$: Delta Flood, Mountain Earthquake, Coastal Cyclone, Urban Flash Flood, Landslide Corridor
+and Outbreak Camp, each with signature rules (average degree, penalty share, crate mix, alarm rate,
+symbol skew). Cases 00--19 are tier S, 20--39 tier M, 40--45 tier L, and 46--49 the four hostile trap
+cases: dock order (46), best-looking crate (47), shortest looks cheapest (48) and near miss (49).
+
+\textbf{Master dataset.} All results use release \texttt{master\_release\_v1} of the course master
+dataset (Kaggle, version~1): 3\,622 cases that passed the staff's validation, generated by 75 groups
+(\tab{tab:data}). It is one CSV file per table with the columns of the Iteration~1 workbook plus
+\texttt{group\_no} and \texttt{orig\_case\_id}; case ids are \texttt{<group>-<kk>}. The SHA-256 of the 20
+tables is \texttt{44ea4c6504689f54\ldots 917437a46dc359}, and every file matches the release's
+\texttt{CHECKSUMS.txt} (checked by the program and a test). The group's own 50 cases are in the release
+as 35-00 to 35-49, identical to its workbook. The tables hold 13 million rows, more than fits comfortably
+in memory as Python objects on the 7.3\,GB test machine, so the loader reads \texttt{cases.csv} fully,
+indexes the byte range of each case in every other table once (each table stores a case contiguously and
+in master order; the loader verifies both), and parses a case only when it is first used. Loading takes
+6.5\,s the first time and 0.5\,s from the cache.
+
+\textbf{Samples and the cases used.} A sample of $N$ cases of a tier is the cases of that tier at
+positions $s \bmod 7, s \bmod 7+7, \ldots$ in master order. With $s=35$, $s \bmod 7=0$, so every sample
+starts at the first case of its tier (1-00, 1-20, 1-40, 1-46). A selection module derives every case the
+program uses from these samples by a fixed rule, never by hand: a test set of 20~S, 20~M, 6~L and
+8~X cases from groups 1--14; the traps 1-46, 7-47, 4-48 and 2-49 (the first sample case of each trap
+type); and the campaign cases 1-00, 1-34, 1-40, 2-41, 7-47 and 4-48.
+
+\textbf{Pooled and synthetic instances.} Where an experiment needs more elements than a case holds, the
+engine pools consecutive master cases exactly as Section~4.3 prescribes, starting at a sample case:
+crates appended, windows shifted by $1440i$ minutes, alarm ticks shifted past the previous case, site
+coordinates shifted by $(1000(i \bmod 100), 1000\lfloor i/100\rfloor)$, logs joined by an underscore.
+Networks are never pooled: route and cable experiments use seeded synthetic connected graphs (random
+spanning tree plus extra roads), and Round~2 adds seeded corridor graphs (one long path with short local
+detours). These synthetic instances are identical in all three experiment rounds.
+
+\textbf{Data properties that shaped the results.} (1) Groups built the same trap rules differently:
+group~1 sorted its dock-order trap (1-46) by weight, expiry and serial but not by value per kg, and group~2's
+near-miss log (2-49) uses only two symbols. (2) Drum prices in the master data make greedy cutting optimal
+on every tested case. (3) Safety rules, ration selections and sensor covers are planted and easy:
+DPLL needs at most 58 search nodes on the 54 test-set cases, and every sensor graph of every group that
+was tried is solved by the reduction rules alone.
+
+\begin{table}[H]
+\centering\small
+\caption{Master dataset \texttt{master\_release\_v1}: sizes per tier (ranges over all cases of the tier) and totals.}\label{tab:data}
+\begin{tabular}{lrrrrrr}
+\toprule
+Tier (cases) & Crates & Locations $V$ & Windows & Alarms & Log symbols & Sites\\
+\midrule
+S (1\,429) & 8--20 & 6--12 & 8--20 & 10--40 & 200--500 & 5--9\\
+M (1\,461) & 40--200 & 30--150 & 50--300 & 200--1\,000 & 2\,000--10\,000 & 10--16\\
+L (440) & 500--1\,500 & 500--2\,000 & 1\,000--2\,967 & 2\,000--4\,968 & 20\,000--100\,000 & 200--500\\
+X (292) & 12--3\,000 & 500--2\,911 & 1\,000--2\,953 & 2\,000--4\,998 & 20\,000--99\,486 & 200--500\\
+\midrule
+Total & 859\,467 & 979\,481 & 1\,535\,262 & 3\,193\,832 & 47\,280\,216 & 258\,647\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------ 3
+\section{Algorithm selection and design}\label{sec:design}
+\tab{tab:design} lists, for each module, the problem in the variables used for complexity, the primary
+algorithm, the baseline and whether the Iteration~1 choice was retained. All heaps, sorts, union-find
+structures, DP tables, string matchers, codes and search trees are the group's own code; library
+routines appear only in data loading, plotting and the independent verification code of the tests.
+Every ordering is a total order with ties broken by id, ratios are compared by cross-multiplication,
+and the step $u\to v$ costs $\mathrm{minutes}(u,v)+\mathrm{penalty}(v)$.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Decision modules: problem, algorithms and changes since the proposal.}\label{tab:design}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright}X>{\raggedright}X>{\raggedright}X>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+Module & Problem & Primary & Baseline(s) & Proposal choice\\
+\midrule
+A Inventory & $n$ crates, capacity $W$: max value, weight $\le W$ (0/1) & DP over capacity with traceback, $O(nW)$ & ratio greedy $O(n\log n)$; exhaustive $O(2^n)$ & retained\\
+B Routes & $V,E$, closures: cheapest route, reachable set, fewest roads & heap Dijkstra $O((V{+}E)\log V)$; BFS & Bellman-Ford $O(VE)$, early exit & retained\\
+C Windows & $n$ windows: most windows / most value, touching allowed & earliest finish; weighted DP + binary search, $O(n\log n)$ & value greedy; exhaustive & retained\\
+D Queue & alarms: release one per tick in urgency order & own binary heap, $O(n\log n)$ & linear scan $O(n\cdot\text{backlog})$ & retained\\
+E Radio & log $n$, phrase $m$, reports $a,b$ & KMP $O(n{+}m)$; edit DP $O(|a||b|)$; Huffman & naive $O(nm)$; fixed 6-bit & retained\\
+F Cable & tree over the HQ's reachable component & Kruskal + union-find $O(E\log E)$ & heap Prim $O(E\log V)$ & path halving instead of full compression\\
+G Chains/cuts & chain of $n$ matrices; drum of length $L$ & interval DP $O(n^3)$; unbounded knapsack $O(L^2)$ & left-to-right; best-ratio greedy & retained\\
+H Hard & 3-SAT; subset sum; TSP (Manhattan); vertex cover $\le k$ & DPLL; DP $O(nT)$; Held-Karp $O(n^22^n)$ / NN+2-opt; bounded search tree & brute force; plain NN; 2-approx & Held-Karp extended from tier S to $n\le16$ (about 1\,s measured)\\
+I Nearest & closest pair; product of serial numbers & D\&C $O(n\log n)$; Karatsuba $O(d^{1.585})$ & brute $O(n^2)$; schoolbook $O(d^2)$ & cutoff 32 digits (proposal: ${\sim}50$; best in I2b)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Key steps.} Algorithm~\ref{alg:knap} shows the inventory DP: one array over capacities is updated
+in descending order, so each crate is used at most once, and a bit table records the decisions for the
+traceback. Algorithm~\ref{alg:dij} shows Dijkstra with lazy deletion on the group's heap; BFS uses
+adjacency lists sorted by neighbour id, which gives the required fewest-roads route. Algorithm~\ref{alg:vc}
+shows the bounded search tree for the sensor cover: reduction rules first, then a branch on a vertex of
+maximum degree $v$, taking either $v$ or all of $N(v)$.
+
+\begin{minipage}[t]{0.49\textwidth}
+\begin{algorithm}[H]
+\caption{Knapsack DP with traceback}\label{alg:knap}
+\footnotesize
+\begin{algorithmic}[1]
+\State $dp[0..W]\gets 0$
+\For{$i \gets 1$ to $n$}
+  \State $keep_i[0..W]\gets 0$
+  \For{$c \gets W$ \textbf{downto} $w_i$}
+    \If{$dp[c-w_i]+v_i > dp[c]$}
+      \State $dp[c]\gets dp[c-w_i]+v_i$;\ $keep_i[c]\gets 1$
+    \EndIf
+  \EndFor
+\EndFor
+\State $c\gets W$
+\For{$i\gets n$ \textbf{downto} $1$}
+  \If{$keep_i[c]$} take crate $i$;\ $c\gets c-w_i$ \EndIf
+\EndFor
+\State \Return $dp[W]$ and the taken crates
+\end{algorithmic}
+\end{algorithm}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\begin{algorithm}[H]
+\caption{Dijkstra, lazy deletion}\label{alg:dij}
+\footnotesize
+\begin{algorithmic}[1]
+\State $d[\cdot]\gets\infty$;\ $d[s]\gets 0$;\ push $(0,s)$
+\While{heap not empty}
+  \State $(du,u)\gets$ pop
+  \If{$u$ done} \textbf{continue} \Comment{stale entry}\EndIf
+  \State mark $u$ done
+  \For{$(v,c)$ in $adj[u]$ with $v$ not done}
+    \If{$du + c < d[v]$}
+      \State $d[v]\gets du+c$;\ $parent[v]\gets u$
+      \State push $(d[v],v)$
+    \EndIf
+  \EndFor
+\EndWhile
+\State \Return $d$, $parent$ \Comment{$d[t]=\infty$: no route}
+\end{algorithmic}
+\end{algorithm}
+\end{minipage}
+
+\begin{algorithm}[H]
+\caption{Bounded search tree: \textsc{Cover}$(G,k)$ returns a cover of size $\le k$ or none}\label{alg:vc}
+\footnotesize
+\begin{algorithmic}[1]
+\Loop \Comment{reduction rules}
+  \If{$G$ has no edge} \Return $\emptyset$ \EndIf
+  \If{$k\le 0$} \Return none \EndIf
+  \If{some $v$ has $\deg v > k$} take $v$, $k\gets k-1$ \Comment{Buss rule}
+  \ElsIf{some $v$ has $\deg v=1$ with neighbour $w$} take $w$, $k\gets k-1$
+  \ElsIf{$|E| > k\cdot\Delta(G)$} \Return none \Comment{$k$ vertices cover at most $k\Delta$ edges}
+  \Else\ \textbf{break}
+  \EndIf
+\EndLoop
+\State $v\gets$ a vertex of maximum degree
+\State \textbf{if} \textsc{Cover}$(G-v,\,k-1)$ succeeds \textbf{return} it plus $v$
+\State \textbf{if} $|N(v)|\le k$ and \textsc{Cover}$(G-N(v),\,k-|N(v)|)$ succeeds \textbf{return} it plus $N(v)$
+\State \Return none
+\end{algorithmic}
+\end{algorithm}
+
+The other modules follow their textbook form~\cite{clrs,kt}: earliest-finish selection and the weighted
+interval DP with predecessor $p(j)$ found by binary search; KMP with the prefix function~\cite{kmp}; the
+edit-distance table with a traceback that prefers match/replace, then delete, then insert; Huffman with
+ties broken by creation order~\cite{huffman}; Kruskal with union by size; the matrix-chain interval DP
+with ties at the smallest split; DPLL with unit propagation and most-frequent-variable
+branching~\cite{dpll}; a subset-sum DP that stores, for every sum, the first item that reached it;
+Held-Karp~\cite{heldkarp}; nearest neighbour plus first-improvement 2-opt~\cite{lin}; a divide-and-conquer
+closest pair whose inclusive strip bound makes the $(i,j)$ tie rule hold; and Karatsuba on base-10 digit
+lists~\cite{karatsuba}. Every exact exponential method runs under a deadline and reports DNF instead of
+an answer it has not proved.
+
+% ------------------------------------------------------------------ 4
+\section{System design and implementation}\label{sec:system}
+\fig{fig:arch} shows the architecture. The \emph{data loader} reads the master CSV folder (or, for
+comparison, the Iteration~1 workbook), computes the SHA-256 checksum, builds the byte index of every table
+and assembles one \texttt{Case} object per case id on demand; a \emph{selection} module turns the group
+seed into the samples and every named case. The
+\emph{validation layer} checks every module input (integer types, ranges, endpoints, monotone ticks,
+alphabet) and raises \texttt{InvalidInput}. Infeasible but well-formed situations are explicit results:
+``no route'', an empty load, idle ticks, ``unsatisfiable'', ``no exact selection'', ``no cover''.
+The nine \emph{decision modules} share an own binary heap and merge sort. The \emph{campaign coordinator}
+applies each day's calendar changes and passes outputs between modules: Module~B's reachability decides
+whether Module~A loads the truck and which locations Module~F must link, and the calendar changes the
+inputs of A, B, C and D. The \emph{pool} module builds the Section~4.3 samples, pools and synthetic graphs
+for the experiment runner, and a command-line interface exposes everything with one documented command,
+\texttt{python run.py all}, which defaults to the master dataset in \texttt{data/master\_v1}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm and 8mm, every node/.style={font=\footnotesize},
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, fill=#1},
+  box/.default={blue!6}, arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box=gray!12] (data) {master CSV folder\\(master\_release\_v1)};
+\node[box, right=of data] (load) {Data loader\\(SHA-256, byte index,\\seed-35 selection)};
+\node[box, right=of load] (val) {Validation layer\\(InvalidInput)};
+\node[box=orange!10, right=of val, minimum width=3.4cm] (mods) {Decision modules A--I\\(own heap, merge sort,\\union-find, DP tables)};
+\node[box=gray!12, below=12mm of data] (cli) {CLI \texttt{run.py}\\one command};
+\node[box=green!10, below=12mm of load] (pool) {Pools and synthetic\\graphs (Sec.~4.3)};
+\node[box=green!10, below=12mm of val] (exp) {Experiment runner\\(timing, ops, memory)};
+\node[box=green!10, below=12mm of mods] (camp) {Campaign coordinator\\(7 days: B $\to$ F, A, C, D)};
+\node[box=red!8, below=10mm of pool] (tests) {Tests: unit, reference,\\integration, fault injection};
+\node[box=gray!12, below=10mm of camp] (res) {results/: results.csv, plots,\\tables, campaign logs};
+\draw[arr] (data) -- (load); \draw[arr] (load) -- (val); \draw[arr] (val) -- (mods);
+\draw[arr] (mods) -- (camp); \draw[arr] (load) -- (pool); \draw[arr] (pool) -- (exp);
+\draw[arr] (exp) -- (mods); \draw[arr] (cli) -- (load); \draw[arr] (cli) |- (tests);
+\draw[arr] (tests) -| (exp); \draw[arr] (camp) -- (res); \draw[arr] (exp) |- (res);
+\end{tikzpicture}
+\caption{Architecture of the engine and the data flow between loader, validation layer, decision modules,
+campaign coordinator and experiment runner.}\label{fig:arch}
+\end{figure}
+
+% ------------------------------------------------------------------ 5
+\section{Testing}\label{sec:testing}
+The test suite has 156 tests in eleven files (\tab{tab:tests}) and runs in about 45~seconds on the master
+dataset. Tests that iterate over cases use the group's test set of 54 sample cases from groups 1--14, so
+they exercise data generated by other groups. Reference code lives in \texttt{tests/reference\_impl.py},
+apart from the submitted implementation, and is written differently on purpose (itertools enumeration,
+Floyd-Warshall, \texttt{heapq}, \texttt{str.find}, Python integers). Every output is checked against its
+invariants: loads within capacity, routes over open roads with recomputed cost, pairwise-compatible
+windows, one present alarm per tick, cable trees spanning exactly the reachable set, phrase positions equal
+to \texttt{str.find}, edit scripts that replay to report $b$, and prefix-free codes that decode back.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Test suite: what each group of tests covers (all 156 pass).}\label{tab:tests}
+\begin{tabularx}{\textwidth}{@{}lrX@{}}
+\toprule
+File & Tests & Normal, boundary, malformed, reference and trap cases\\
+\midrule
+loader/pool & 21 & release counts (3\,622; 1\,429/1\,461/440/292); 20 checksums; tier and scenario rule of every case; lazy rows equal a full scan; own cases unchanged; samples, shifts, renumbering; CSV with and without the master columns; renamed header, non-integer cell, split case, unknown case, missing file\\
+A inventory & 18 & textbook case; capacity 0, nothing fits, exact fit; each crate once; 7 malformed inputs; 60 random vs brute force; 20 tier-S claims; traps 7-47 and 14-47 ($\le$60\%); traps 1-46 and 9-46 (sorting)\\
+B routes & 14 & penalty on the destination; unreachable target; BFS neighbour order; 5 malformed maps; 25 random graphs vs Floyd-Warshall; Dijkstra = Bellman-Ford on 54 cases with and without closures; traps 4-48 and 12-48; landslide cut\\
+C windows & 12 & touching windows; empty input; count vs value; greedy not optimal; malformed windows; 60 random vs brute force; 20 claims; day availability rule\\
+D queue & 12 & urgency ties; idle gaps; arrival order; 5 malformed streams; 40 random vs a sorted() simulation; heap = scan on real cases; extra alarm\\
+E radio & 17 & overlaps; long pattern; prefix function; 200 random searches; stored counts; traps 2-49 and 10-49; edit distance and script contract; Huffman optimal vs \texttt{heapq}; single symbol\\
+F cable & 6 & known tree; closures disconnect; isolated HQ; 30 random graphs vs brute-force MST; Kruskal = Prim on 54 cases\\
+G chains & 13 & textbook chain and rod; one matrix; 40 random chains and drums vs memoised recursion; 20 drum claims\\
+H hard & 18 & unsatisfiable formula; 80 random SAT; 54 cases satisfiable; subset sum none/found; tours vs brute force; tour and cover claims; 2-opt $\le$ NN; cover none; deadline gives DNF\\
+I nearest & 15 & known pair; tie rule; 60 random point sets; pooled sites; Karatsuba vs Python integers; zeros; malformed numbers\\
+campaign & 10 & all checks pass on five cases; closures per day; skipped trips; no loading on day 7; storm rounding; multipliers; penalties; traps detected\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Whole-master sweep.} A separate script checks every one of the 3\,622 master cases: the tier-S
+optima that each group computed by exhaustive search (cargo, window count and value, drum, tour, cover),
+every stored phrase count, the edit bound with a replayed script, the planted safety assignment, ration
+selection, sensor cover and tour (with verifiers written apart from \texttt{src/}), the group's solvers on
+the planted problems under a 20\,s limit, and the reachability of every target. All 44\,794 checks pass
+in 446\,s, with no time-out. The modules therefore reproduce all 1\,429 tier-S optima of 75 groups, and the
+group found no defective case to report (Section~4.3).
+
+\textbf{Fault injection.} \tab{tab:faults} lists five deliberate faults, each applied by replacing one
+function. The suite fails on every one. One weakness was found: the ``penalty of the source'' fault is
+caught by the unit and reference tests but not by the campaign tests, because the campaign's route check
+uses the same (faulty) map builder as the route itself.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\caption{Fault-injection results on the master dataset (\texttt{results/fault\_injection\_report.txt}).}\label{tab:faults}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Fault & Kind & Failing tests\\
+\midrule
+touching windows rejected (\texttt{>} instead of \texttt{>=}) & wrong boundary & 4\\
+equal priorities released latest first & wrong tie rule & 5\\
+crate validation removed & missing validation check & 7\\
+penalty charged to the location left & wrong cost model & 2\\
+knapsack capacity loop ascending (crates reused) & wrong loop direction & 8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------ 6
+\section{Experiments and analysis}\label{sec:exp}
+\textbf{Method.} The final results (Round~3) were measured on one machine (AMD Ryzen~5 5500U laptop,
+7.3\,GB, Windows~11, CPython 3.13.7) with one thread, on the master dataset. For every configuration the
+instance is built first and is not timed; one warm-up run is discarded (its operation counts are
+recorded, since they are deterministic), then the median and interquartile range of five
+\texttt{perf\_counter} runs are reported. One extra run under \texttt{tracemalloc} gives the peak memory
+beyond the input. A size whose run is predicted to exceed 300\,s is recorded as DNF with the predicted
+time. Growth claims rest on at least five sizes and a least-squares fit (log-log for polynomial, semi-log
+for exponential) with a 95\% confidence interval, $R^2$ and the relative error of a leave-last-out
+prediction. Rounds~1 and~2 had been measured on the group's own workbook before the master dataset was
+released; Round~3 repeats every experiment on the master data (73\,min). Each round has a prediction entry
+in \texttt{prediction\_log.md}, written before the run.
+
+\textbf{Clash: an unstable clock.} The synthetic instances (B1, B3, F1, F2, G2b, H4, H4c) and the chain
+DP (G1) perform \emph{exactly} the same operations in Round~3 as in Round~1, yet the time ratio between
+the rounds ranged from 1.5 (short runs) to 6.2 (G1 at $n=512$: 22\,369\,536 split evaluations, 3.55\,s
+then, 21.9\,s now) and 8.8 (B3 Bellman-Ford at $V=8\,000$). The five repetitions of one measurement agree
+(IQR mostly below 20\%), so each slowdown lasted for a whole measurement: a mobile processor that boosts
+above its 2.1\,GHz base clock only in short bursts, on the ``Balanced'' power plan, possibly with other
+load. The group therefore bases every growth claim on the \emph{operation-count} fit, which does not
+depend on the clock, quotes times only where the algorithms differ by much more than~2$\times$, and does
+not use three time comparisons that flipped between rounds (B1, F1, F2). Re-running on a desktop machine
+would remove the clash; the group chose to document it instead.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Growth fits against size on the master dataset (selected; all 57 fits are in \texttt{results/tables/fits.md}). The operation-count fit is the evidence; the time fit is shown for comparison.}\label{tab:fits}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Exp. & Algorithm & Theory & Ops fit (95\% CI), $R^2$ & Time fit (95\% CI)\\
+\midrule
+A1 & knapsack DP ($W\propto n$) & slope 2 & 2.020 [1.980, 2.060], 0.9997 & 1.849 [1.726, 1.972]\\
+A2 & exhaustive & base 2 & 2.000 [2.000, 2.000], 1.0000 & 1.980 [1.867, 2.100]\\
+B1 & Dijkstra, random maps & $\approx$1 (ops) & 1.002 [0.998, 1.005], 1.0000 & 1.144 [1.125, 1.164]\\
+B3 & Bellman-Ford, corridor maps & slope 2 & 1.993 [1.968, 2.018], 0.9999 & 2.370 [1.806, 2.934]\\
+C1 & weighted DP & $\approx$1.1 & 1.143 [1.135, 1.152], 0.9999 & 1.121 [1.091, 1.151]\\
+D1 & binary heap / linear scan & 1.1 / 2 & 1.161 / 1.912 [1.893, 1.932] & 1.252 / 2.020\\
+E3 & edit DP & slope 2 & 2.000 [2.000, 2.000], 1.0000 & 2.056 [1.935, 2.177]\\
+F1 & Kruskal & $\approx$1.1 & 1.112 [1.099, 1.125], 0.9999 & 1.175 [0.958, 1.392]\\
+G1 & matrix-chain DP & slope 3 & 3.001 [3.000, 3.002], 1.0000 & 3.251 [2.825, 3.677]\\
+H3 & Held-Karp & base $\approx$2 ($n^22^n$) & 2.518 [2.383, 2.660], 0.9982 & 2.163 [2.034, 2.301]\\
+I1 & D\&C / brute closest pair & 1.1 / 2 & 1.190 / 2.002 [2.001, 2.003] & 1.314 / 1.995\\
+I2 & Karatsuba / schoolbook & 1.585 / 2 & 1.589 [1.584, 1.595] / 2.000 & 1.587 / 1.995\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Growth against theory.} Every operation-count fit matches theory (\tab{tab:fits}): 2.020 for the
+knapsack, 1.993 for Bellman-Ford on corridors, 3.001 for the chain DP, 1.589 for Karatsuba and 2.000 for
+schoolbook multiplication. The Held-Karp state count grows with base 2.52 over $n=6..16$ because the
+$n^2$ factor still matters at these sizes. Time fits agree with theory where the runs were short, and
+deviate where the clock clash struck (B3 2.37, G1 3.25). Exponential methods behave as expected: the
+knapsack exhaustive search has base 1.98 per crate, brute-force SAT was DNF at 29 switches on case 2-28
+(more than 300\,s; on the group's own 29-switch case it had finished in 51.5\,s, presumably because the first
+satisfying assignment comes much later in 2-28's counting order), and brute-force cover was DNF from
+28~nodes (average degree~3) and 30~nodes (degree~6).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{A1_knapsack_scaling.png}\caption{A1}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{D1_queue_scaling.png}\caption{D1}\end{subfigure}
+\caption{(a) Knapsack DP against the value-per-kg greedy on crates pooled from 1-40 (capacity 40\% of the
+total weight): the DP's cell count grows as $n^2$ because $W$ grows with $n$; the greedy loses less than
+1\% on ordinary crates. (b) Alarm queue on alarms pooled from 1-20: the heap grows as $n\log n$ and the
+linear scan as $n^2$, 42 times slower at 16\,000 alarms, because the backlog grows to 33\% of the alarms.
+Medians of 5 runs, error bars IQR, dashed lines least-squares fits.}\label{fig:ad}
+\end{figure}
+
+\textbf{Primary against baseline.} \fig{fig:ad}, \fig{fig:route} and \fig{fig:ehi} compare each primary
+algorithm with its baseline on identical inputs. The heap beats the scan from 500 alarms (D1), divide and
+conquer beats brute force from 125 sites (13.7$\times$ at 3\,900, with 1.19 against 2.00 as ops slopes),
+Karatsuba beats schoolbook from 128 digits (4.6$\times$ at 8\,192), and KMP does 13.7 times fewer
+character comparisons than naive search on the binary near-miss log of trap 2-49 (\fig{fig:ehi}a). On
+ordinary logs both searches do about one comparison per symbol and their times are within 10\%. On the
+dock-order trap 1-46, first-pivot quicksort is only 3.6 times slower than merge sort: group~1 ordered the
+dock by weight, expiry and serial, and the experiment sorts by value per kg, the greedy's key, which is
+only 97\% sorted (recursion depth 104). On the group's own trap 35-46 the same experiment gave 27$\times$.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{B1_route_scaling.png}\caption{B1, random maps}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{B3_route_corridor.png}\caption{B3, corridor maps}\end{subfigure}
+\caption{Routing. (a) On random maps (random tree plus $V$ extra roads) early-exit Bellman-Ford needs only a
+few rounds and stays close to Dijkstra in time although it does more operations. (b) On corridor maps,
+the landslide shape, Bellman-Ford needs about $V/4$ rounds; its relaxations grow as $V^2$ (ops slope
+1.99), and it is 758 times slower than Dijkstra at $V=8\,000$.}\label{fig:route}
+\end{figure}
+
+\textbf{Clash: theory against measurement in routing.} Round~1 predicted Bellman-Ford to be about ten times
+slower than Dijkstra on random maps; it was 1.4 times \emph{faster}, because each relaxation is a step of a
+flat loop while each Dijkstra step is a heap method call, and random maps have logarithmic hop depth. In
+Round~3 the order flipped again (Dijkstra 1.34$\times$ faster), within the clock clash, so the group does
+not rank them on random maps. On corridor maps the answer is unambiguous: Bellman-Ford's relaxation count
+is quadratic and it is 758 times slower. The group keeps Dijkstra, whose cost does not depend on the hop
+depth of the map.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{E2_search_trap49.png}\caption{E2}\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{H3_tour_exact.png}\caption{H3}\end{subfigure}\hfill
+\begin{subfigure}{0.32\textwidth}\includegraphics[width=\linewidth]{I2_multiply_scaling.png}\caption{I2}\end{subfigure}
+\caption{(a) Phrase search on the near-miss trap 2-49 (two symbols, pattern of 40): KMP stays linear with
+at most $2n$ comparisons, naive search does 13.7 times more. (b) Tours on sites pooled from 1-00: Held-Karp
+solves 16 sites in 0.95\,s; brute force grows factorially. (c) Serial products: Karatsuba ops slope 1.589
+against schoolbook 2.000.}\label{fig:ehi}
+\end{figure}
+
+\textbf{Solution quality.} \fig{fig:quality} shows how much the simple baselines lose, and that the answer
+depends on who generated the data. The ratio greedy loses less than 1\% on pooled crates but loads only
+42.6\% of the optimum on trap 7-47, and 21.3\% on its storm day. Value-greedy windows reach 61--92\% of the
+optimal value on pooled windows and 21--100\% on the campaign days. Left-to-right bracketing costs only
+1.33--2.0 times the optimum on the chain pooled from 1-40 (its first dimension, 4, is nearly the smallest),
+against 14.5 times on the group's own chain. The greedy drum cut is optimal on the master prices and loses
+at most 0.25\% on noisy proportional prices. NN + 2-opt stays within 1.1\% of the optimal tour for
+$n\le16$, and the 2-approximation cover used 1.26--1.85 times the minimum.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{Q1_baseline_quality.png}\caption{baseline quality}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{H4c_cover_dense.png}\caption{H4c}\end{subfigure}
+\caption{(a) Quality of the baselines relative to the exact method on identical inputs (1.0 = optimal;
+for Huffman, size relative to the 6-bit code). (b) Sensor cover on random graphs with average degree 6:
+the bounded search tree grows mildly (at most 361 search nodes up to 54 nodes) while brute force is DNF
+from 30 nodes.}\label{fig:quality}
+\end{figure}
+
+\textbf{Prediction log against outcomes.} Round~3 predicted, before any timed run on the master data, that
+the synthetic experiments would repeat their operation counts exactly, which held for all of them except
+Karatsuba (its work depends on carries and leading zeros, so it varies by up to 3.9\% with the digits).
+Solution-quality predictions held almost everywhere, including Huffman exactly 1/6 of the fixed code on the
+two-symbol log of 2-49. The wrong predictions were of two kinds. Absolute times, scaled from Round~1 by a
+fixed machine factor of 1.3, failed wherever the clock clash struck. Two data predictions failed because
+other groups built their data differently: quicksort's dock-order penalty (predicted at least 5$\times$,
+measured 3.6$\times$) and the left-to-right bracketing loss (predicted 5--50$\times$, measured 1.33--2.0$\times$).
+Rounds~1 and~2 on the group's own data had shown the same pattern on a smaller scale: growth predictions
+right, constant factors and baseline losses wrong.
+
+% ------------------------------------------------------------------ 7
+\section{Campaign results}\label{sec:campaign}
+The campaign played seven days on six master cases chosen from the seed samples (\tab{tab:camp}): tier S,
+tier M (a landslide corridor), two tier-L cases (one a landslide corridor) and two trap cases. Every day ran
+modules B, F, A, C and D and their baselines and printed the input, the decisions, the constraint checks
+and the timings. All 42 days passed all 372 of their checks; 20 trips were made and 22 skipped because the
+destination was cut off.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Seven-day campaign on master cases: trips made and baseline results relative to the primary algorithm on the same days.}\label{tab:camp}
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+Case & Tier, study & Trips & Load: greedy/DP & Windows: greedy/DP & Fewest/cheapest & Cut-off days\\
+\midrule
+1-00 & S, Delta Flood & 6/7 & 0.950--0.973 & 0.87--1.00 & up to 1.07$\times$ & 7\\
+1-34 & M, Landslide Corridor & 1/7 & 0.996 & 0.66--0.95 & 1.00 & 2--7\\
+1-40 & L, Landslide Corridor & 1/7 & 1.000 & 0.54--0.71 & 1.003 & 2--7\\
+2-41 & L, Outbreak Camp & 4/7 & 1.000 & 0.52--0.69 & up to 1.17$\times$ & 3, 6, 7\\
+7-47 & X, trap 47 & 2/7 & \textbf{0.213--0.426} & 0.53--0.57 & up to 1.15$\times$ & 3--7\\
+4-48 & X, trap 48 & 6/7 & 1.000 & 0.21--0.25 & \textbf{up to 3.37$\times$} & 6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Difficult scenarios.} On trap 7-47 the value-per-kg greedy fills the 20\,kg truck with light
+``bait'' crates: on day~1 it loads value 40 against the DP's 94, and on the storm day, when tool crates
+are worth twice as much, 40 against 188 (21.3\%). The DP examines every capacity and cannot be baited; its
+remaining limitation is time and memory proportional to $nW$. On trap 4-48 the fewest-roads route to
+location 258 has 3 roads and costs 187 (199 on the dangerous day~4), while the cheapest route has 38 roads
+and costs 59. On the landslide cases 1-34 and 1-40 the waves isolate the HQ from day~2 (1-40 keeps 2 to 27
+of 710 locations reachable); the engine reports each trip as skipped instead of inventing a route, and the
+cable layout still links exactly the reachable part. The remaining limitation is that the engine has no
+fallback destination. The heap and the linear scan always released the alarms in the same order; the scan
+took 0.7 times the heap's time on the 34 alarms of 1-00 and 3.7--12 times on the tier L and X cases.
+
+% ------------------------------------------------------------------ 8
+\section{Screenshots of the program}\label{sec:shots}
+\fig{fig:shot1} and \fig{fig:shot2} show unedited console output of the command-line interface
+(\texttt{experiments/screenshots.py} reruns each command and renders its output).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{06_campaign_case40_days1to3.png}
+\caption{Campaign on the tier-L landslide case 1-40, days 1--3: each day shows the input, the route
+(cheapest and fewest roads), the cable layout, the load, the windows, the alarm queue, the timings of
+primary and baseline and the constraint checks. From day 2 the destination is unreachable and the trip is
+skipped.}\label{fig:shot1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{02_module_A_case47.png}\caption{Module A on trap 47}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{03_module_B_case48.png}\caption{Module B on trap 48}\end{subfigure}\\[2mm]
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{05_module_H_case40.png}\caption{Module H on 1-40}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{09_tests.png}\\[1mm]\includegraphics[width=0.75\linewidth]{08_invalid_case.png}\caption{test suite; invalid input}\end{subfigure}
+\caption{(a) The greedy load reaches 42.6\% of the optimum on the best-looking-crate trap 7-47. (b) Cheapest
+and fewest-roads routes on the shortest-looks-cheapest trap 4-48, and the effect of closing all waves.
+(c) The four hard questions on the tier-L case 1-40. (d) The test suite (156 passed), and a clear message
+for an unknown case.}\label{fig:shot2}
+\end{figure}
+
+% ------------------------------------------------------------------ 9
+\section{Recommendation for the lead designer}\label{sec:rec}
+\tab{tab:rec} gives, for each module, the algorithm the group would ship, the evidence from its own
+measurements, the assumption it rests on, and the measurement that would show the recommendation
+becoming wrong.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Recommendation (Problem N). The experiment tags refer to Section~\ref{sec:exp}.}\label{tab:rec}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright}p{2.3cm}>{\raggedright}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Module & Ship & Evidence (master dataset) & Becomes wrong when (signal to watch)\\
+\midrule
+A & knapsack DP & A1: 2.25\,s, 18\,MB at 2\,048 crates, ops slope 2.02; campaign 7-47: greedy 21\% & capacity in fine units: watch $n\cdot W$; above $5\cdot10^7$ cells (${\approx}6$\,s, 50\,MB) use branch and bound\\
+B & heap Dijkstra + BFS & B3: 758$\times$ faster than Bellman-Ford on corridors; 4-48: cheapest route 3.2$\times$ cheaper than fewest roads & a negative step cost appears (rejected by validation): then Bellman-Ford\\
+C & earliest finish; weighted DP & C1: 0.14\,s at 16\,000 windows; value greedy down to 21\% & more than one team: watch the maximum overlap depth (multi-machine scheduling)\\
+D & binary heap & D1: 42$\times$ faster than the scan at 16\,000 alarms, scan ops slope 1.91 & starvation, not speed: watch the maximum wait of priority $\le3$ alarms (3\,226 ticks on 1-40); add ageing\\
+E & KMP; edit DP; Huffman & E2: 13.7$\times$ fewer comparisons on near misses; E3: 1.47\,s, 149\,MB at 2\,048 & reports beyond ${\sim}3\,000$ symbols: watch length and memory; use Hirschberg\\
+F & Kruskal + union-find & F1/F2: same cost as Prim at every size, equal ops slopes & very dense maps: watch $E/V$; above $V/4$ try array Prim\\
+G & interval DP; drum DP & G1: ops slope 3.00; left-to-right 1.33--14.5$\times$ costlier depending on the data & chains of 1\,000 stages (${\approx}8\times$ the time at 512): watch $n$\\
+H & DPLL; subset DP; Held-Karp $\le 16$ then NN+2-opt; bounded search & H1b $\le$58 nodes on 54 cases of 14 groups; H3 0.95\,s at 16; H4b 1 node on every real graph & unplanted or threshold instances, 17+ sites: watch search nodes and DNF reports\\
+I & D\&C; Karatsuba, cutoff 32 & I1: 13.7$\times$; I2: 4.6$\times$; I2b: best cutoff 32 & numbers under ${\sim}100$ digits: watch the digit count\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Failure modes of the whole engine, ranked.}
+(1)~\emph{Cut-off destinations stop relief:} on 22 of 42 campaign days the destination was unreachable,
+and the engine has no fallback; measure the share of reachable targets per day.
+(2)~\emph{Starvation in the alarm queue:} strict urgency order with more than one arrival per tick lets
+low-priority alarms wait thousands of ticks; measure the maximum wait per priority band.
+(3)~\emph{Baselines that look safe on one group's data fail on another's:} the greedy load ranged from
+100\% to 21\% of the optimum, quicksort's dock-order penalty from 27$\times$ to 3.6$\times$ and the
+left-to-right chain loss from 14.5$\times$ to 1.33$\times$, depending on the generating group; rerun the
+master sweep and the experiments on every new release and compare the ratios per group.
+
+% ------------------------------------------------------------------ 10
+\section{Limitations and conclusion}\label{sec:concl}
+Timings on the test laptop are unstable for long measurements, so growth claims rest on operation counts
+and three time comparisons are not used; a re-run on a desktop machine would settle them. Absolute times
+are CPython times, so they compare algorithms within one language. The edit-distance table is quadratic in
+memory (Hirschberg is not implemented), array-based Prim is not implemented, Held-Karp is exact only up to
+16 sites, the drum module is trivial on the master prices, module~E compares only the first report pair of
+a case, and the campaign has neither a fallback destination nor queue ageing. The group learned three
+things. Operation counts are far more stable evidence than wall time, especially on a laptop. Written
+predictions exposed wrong mental models, such as heap cost in Python, the branching vector of the cover
+search and Karatsuba's dependence on the digits. And conclusions drawn from one's own generator do not
+transfer: on other groups' data the same baselines lost far more, or far less, than on the group's own.
+
+% ------------------------------------------------------------------ 11
+\section{Work division}
+\tab{tab:work} follows the module ownership stated on page~2 of the Iteration~1 proposal. Every member
+reviewed the whole code base and can explain and modify every module.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Work division in Iteration 2.}\label{tab:work}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Member & Modules, tests, experiments and report sections\\
+\midrule
+Muhammad Sohaib Hayat Rana (24I-0010, A) & Modules A, C, D with their unit, reference and fault-injection tests (window boundary, tie rule, knapsack loop); experiments A1--A3, C1--C2, D1; campaign loading, windows and queue steps; report Sections 5 and 7.\\
+Maaz Bilal (24I-3035, A) & Modules B, E, F; data loader and validation layer; their tests (penalty fault, missing validation); experiments B1--B3, E1--E5, F1--F2; campaign routing and cable steps; report Sections 2, 4 and 9.\\
+Muhammad Umer (24I-3034, A) & Modules G, H, I; pools and synthetic graphs; experiment runner, fits and plots; experiments G1--G2b, H1--H4c, I1--I2b; report Sections 3, 6 and 10.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------------------------ refs
+\begin{thebibliography}{9}\small
+\bibitem{clrs} T.\,H. Cormen, C.\,E. Leiserson, R.\,L. Rivest, C. Stein. \emph{Introduction to Algorithms}, 3rd ed. MIT Press, 2009.
+\bibitem{kt} J. Kleinberg, \'E. Tardos. \emph{Algorithm Design}. Pearson, 2005.
+\bibitem{kmp} D.\,E. Knuth, J.\,H. Morris, V.\,R. Pratt. Fast pattern matching in strings. \emph{SIAM J. Comput.} 6(2), 1977.
+\bibitem{huffman} D.\,A. Huffman. A method for the construction of minimum-redundancy codes. \emph{Proc. IRE} 40(9), 1952.
+\bibitem{dpll} M. Davis, G. Logemann, D. Loveland. A machine program for theorem-proving. \emph{Commun. ACM} 5(7), 1962.
+\bibitem{heldkarp} M. Held, R.\,M. Karp. A dynamic programming approach to sequencing problems. \emph{J. SIAM} 10(1), 1962.
+\bibitem{lin} S. Lin. Computer solutions of the traveling salesman problem. \emph{Bell Syst. Tech. J.} 44, 1965.
+\bibitem{karatsuba} A. Karatsuba, Yu. Ofman. Multiplication of multidigit numbers on automata. \emph{Soviet Physics Doklady} 7, 1963.
+\bibitem{downey} R.\,G. Downey, M.\,R. Fellows. \emph{Parameterized Complexity}. Springer, 1999 (bounded search tree, Buss kernel).
+\end{thebibliography}
+{\footnotesize AI assistance: Claude (Anthropic) was used as a coding and writing assistant. Every line was run, tested and checked by the group, which is responsible for all code, results and claims.\par}
+
+\end{document}

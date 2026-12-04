@@ -1,0 +1,7 @@
+data source : /home/claude/proj/24I-3035-A_24I-0010-A_24I-3034-A/data/cases.xlsx
+sha256      : bf29188f05b8ef2cbf64b8f9ca2fc83270eafe5c592b29d7c2d328c31be4fa70
+version     : n/a (group workbook)
+tier S: 20 cases; sample(N=5, s=35) = ['35-00', '35-07', '35-14']
+tier M: 20 cases; sample(N=5, s=35) = ['35-20', '35-27', '35-34']
+tier L: 6 cases; sample(N=5, s=35) = ['35-40']
+tier X: 4 cases; sample(N=5, s=35) = ['35-46']

@@ -1,0 +1,5 @@
+Module B on case 35-48 (tier X, scenario 1)
+  target 833: cheapest cost 6640 via [0, 1136, 1374, 1021, 1899, 1919, 949, 1802, 1399, 934, 683, 869, ... (1381 total)]; fewest roads cost 37562 via [0, 1374, 1899, 949, 1399, 683, 1095, 713, 1691, 1653, 266, 730, ... (691 total)]
+  target 555: cheapest cost 9404 via [0, 1136, 1374, 1021, 1899, 1919, 949, 1802, 1399, 934, 683, 869, ... (1949 total)]; fewest roads cost 52982 via [0, 1374, 1899, 949, 1399, 683, 1095, 713, 1691, 1653, 266, 730, ... (975 total)]
+  target 1910: cheapest cost 9103 via [0, 1136, 1374, 1021, 1899, 1919, 949, 1802, 1399, 934, 683, 869, ... (1889 total)]; fewest roads cost 51306 via [0, 1374, 1899, 949, 1399, 683, 1095, 713, 1691, 1653, 266, 730, ... (945 total)]
+  with ALL waves closed: 2 of 1949 locations reachable; target 833 UNREACHABLE

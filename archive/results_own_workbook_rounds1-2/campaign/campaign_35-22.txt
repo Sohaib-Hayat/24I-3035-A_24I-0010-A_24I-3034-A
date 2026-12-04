@@ -1,0 +1,108 @@
+==============================================================================
+LIFELINE seven-day campaign  case 35-22  tier M  scenario 5  V=138 E=144 crates=114 windows=110 alarms=666
+targets [112, 100, 128], capacity 192, waves {1: 3, 2: 13, 3: 7}
+==============================================================================
+
+Day 1 - Normal
+  INPUT     destination 112; closed roads: 0 ; minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 138 of 138
+            cheapest (Dijkstra): cost 997 via 0 -> 48 -> 21 -> 30 -> 89 -> 114 -> ... -> 113 -> 78 -> 1 -> 40 -> 112 (38 roads)
+            fewest roads (BFS) : cost 997 via 0 -> 48 -> 21 -> 30 -> 89 -> 114 -> ... -> 113 -> 78 -> 1 -> 40 -> 112 (38 roads)
+  CABLE     Kruskal: 137 roads, cable cost 6536, links 138 locations (Prim baseline cost 6536)
+  LOAD      DP: value 1478, weight 192/192, 29 crates [Food 7, Water 7, Medicine 6, Tool 7, Rare 2]
+            greedy baseline: value 1478 (100.0% of DP)
+  WINDOWS   88 available; most windows: 13 (EF greedy); most value: 942 with 12 windows (DP); value-greedy baseline: 709
+  ALARMS    666 alarms released over ticks 0..667; mean wait 98.9 ticks, max wait 613, priority>=9 mean wait 0.3, max backlog 231
+  TIME (s)  route 0.0002 (BF 0.0007) | cable 0.0005 (Prim 0.0004) | load 0.0012 (greedy 0.0002) | windows 0.0005 (greedy 0.0003) | queue 0.0019 (scan 0.0043)
+  CHECKS    11/11 passed
+
+Day 2 - Storm
+  INPUT     destination 100; closed roads: 3 (0,46,133); minutes x1.5; penalties as given; value multipliers {'Tool': 'x2'}; extra alarms [9]
+  ROUTE     reachable locations 110 of 138
+            cheapest (Dijkstra): cost 197 via 0 -> 48 -> 21 -> 30 -> 89 -> 64 -> 100
+            fewest roads (BFS) : cost 197 via 0 -> 48 -> 21 -> 30 -> 89 -> 64 -> 100
+  CABLE     Kruskal: 109 roads, cable cost 5249, links 110 locations (Prim baseline cost 5249)
+  LOAD      DP: value 2187, weight 192/192, 26 crates [Food 2, Water 3, Medicine 4, Tool 15, Rare 2]
+            greedy baseline: value 2181 (99.7% of DP)
+  WINDOWS   88 available; most windows: 13 (EF greedy); most value: 957 with 13 windows (DP); value-greedy baseline: 631
+  ALARMS    667 alarms released over ticks 0..667; mean wait 98.8 ticks, max wait 613, priority>=9 mean wait 0.3, max backlog 231; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0001 (BF 0.0004) | cable 0.0004 (Prim 0.0004) | load 0.0012 (greedy 0.0002) | windows 0.0005 (greedy 0.0002) | queue 0.0020 (scan 0.0042)
+  CHECKS    11/11 passed
+
+Day 3 - Food shortage
+  INPUT     destination 128; closed roads: 13 (1,2,11,28,31,38,56,61,72,75...); minutes as given; penalties as given; value multipliers {'Food': 'x2'}; extra alarms none
+  ROUTE     reachable locations 31 of 138
+            destination 128 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 30 roads, cable cost 1585, links 31 locations (Prim baseline cost 1585)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   88 available; most windows: 14 (EF greedy); most value: 974 with 13 windows (DP); value-greedy baseline: 869
+  ALARMS    666 alarms released over ticks 0..667; mean wait 98.9 ticks, max wait 613, priority>=9 mean wait 0.3, max backlog 231
+  TIME (s)  route 0.0000 (BF 0.0001) | cable 0.0003 (Prim 0.0003) | load - | windows 0.0005 (greedy 0.0003) | queue 0.0018 (scan 0.0045)
+  CHECKS    7/7 passed
+
+Day 4 - Dangerous area
+  INPUT     destination 112; closed roads: 7 (16,24,32,65,85,129,143); minutes as given; penalties doubled if >= 2; value multipliers none; extra alarms none
+  ROUTE     reachable locations 66 of 138
+            destination 112 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 65 roads, cable cost 3072, links 66 locations (Prim baseline cost 3072)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   88 available; most windows: 13 (EF greedy); most value: 943 with 13 windows (DP); value-greedy baseline: 677
+  ALARMS    666 alarms released over ticks 0..667; mean wait 98.9 ticks, max wait 613, priority>=9 mean wait 0.3, max backlog 231
+  TIME (s)  route 0.0001 (BF 0.0002) | cable 0.0004 (Prim 0.0012) | load - | windows 0.0005 (greedy 0.0002) | queue 0.0018 (scan 0.0046)
+  CHECKS    7/7 passed
+
+Day 5 - Medical emergency
+  INPUT     destination 100; closed roads: 3 (0,46,133); minutes as given; penalties as given; value multipliers {'Medicine': 'x3'}; extra alarms [10]
+  ROUTE     reachable locations 110 of 138
+            cheapest (Dijkstra): cost 134 via 0 -> 48 -> 21 -> 30 -> 89 -> 64 -> 100
+            fewest roads (BFS) : cost 134 via 0 -> 48 -> 21 -> 30 -> 89 -> 64 -> 100
+  CABLE     Kruskal: 109 roads, cable cost 5249, links 110 locations (Prim baseline cost 5249)
+  LOAD      DP: value 3238, weight 192/192, 22 crates [Water 1, Medicine 19, Tool 1, Rare 1]
+            greedy baseline: value 3238 (100.0% of DP)
+  WINDOWS   88 available; most windows: 12 (EF greedy); most value: 899 with 11 windows (DP); value-greedy baseline: 776
+  ALARMS    667 alarms released over ticks 0..667; mean wait 98.8 ticks, max wait 613, priority>=9 mean wait 0.3, max backlog 231; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0001 (BF 0.0005) | cable 0.0004 (Prim 0.0004) | load 0.0011 (greedy 0.0002) | windows 0.0005 (greedy 0.0002) | queue 0.0018 (scan 0.0043)
+  CHECKS    11/11 passed
+
+Day 6 - Flood
+  INPUT     destination 128; closed roads: 23 (0,1,2,11,16,24,28,31,32,38...); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 26 of 138
+            destination 128 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 25 roads, cable cost 1286, links 26 locations (Prim baseline cost 1286)
+  LOAD      none (trip skipped (destination unreachable))
+  WINDOWS   88 available; most windows: 13 (EF greedy); most value: 942 with 12 windows (DP); value-greedy baseline: 709
+  ALARMS    666 alarms released over ticks 0..667; mean wait 98.9 ticks, max wait 613, priority>=9 mean wait 0.3, max backlog 231
+  TIME (s)  route 0.0000 (BF 0.0001) | cable 0.0003 (Prim 0.0002) | load - | windows 0.0005 (greedy 0.0002) | queue 0.0018 (scan 0.0058)
+  CHECKS    7/7 passed
+
+Day 7 - Evacuation
+  INPUT     destination 112; closed roads: 23 (0,1,2,11,16,24,28,31,32,38...); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 26 of 138
+            destination 112 is UNREACHABLE today -> trip skipped, truck not loaded
+  CABLE     Kruskal: 25 roads, cable cost 1286, links 26 locations (Prim baseline cost 1286)
+  LOAD      none (no loading on day 7)
+  WINDOWS   88 available; most windows: 13 (EF greedy); most value: 957 with 13 windows (DP); value-greedy baseline: 631
+  ALARMS    666 alarms released over ticks 0..667; mean wait 98.9 ticks, max wait 613, priority>=9 mean wait 0.3, max backlog 231
+  TIME (s)  route 0.0001 (BF 0.0001) | cable 0.0005 (Prim 0.0005) | load - | windows 0.0008 (greedy 0.0004) | queue 0.0032 (scan 0.0063)
+  CHECKS    7/7 passed
+
+SUMMARY (primary vs baseline)
+  day  trip  route cost (Dij/BFS)   load value (DP/greedy)   window value (DP/greedy)   queue time s (heap/scan)
+    1  yes   997/997                1478/1478                942/709                    0.0019/0.0043
+    2  yes   197/197                2187/2181                957/631                    0.0020/0.0042
+    3  no    skipped                -                        974/869                    0.0018/0.0045
+    4  no    skipped                -                        943/677                    0.0018/0.0046
+    5  yes   134/134                3238/3238                899/776                    0.0018/0.0043
+    6  no    skipped                -                        942/709                    0.0018/0.0058
+    7  no    skipped                -                        957/631                    0.0032/0.0063
+
+DIFFICULT SITUATIONS DETECTED
+  - day 1: value-greedy windows reach only 75.3% of the optimal value
+  - day 2: value-greedy windows reach only 65.9% of the optimal value
+  - day 3: destination 128 unreachable after closures; trip skipped instead of returning a fake route
+  - day 4: destination 112 unreachable after closures; trip skipped instead of returning a fake route
+  - day 4: value-greedy windows reach only 71.8% of the optimal value
+  - day 6: destination 128 unreachable after closures; trip skipped instead of returning a fake route
+  - day 6: value-greedy windows reach only 75.3% of the optimal value
+  - day 7: destination 112 unreachable after closures; trip skipped instead of returning a fake route
+  - day 7: value-greedy windows reach only 65.9% of the optimal value

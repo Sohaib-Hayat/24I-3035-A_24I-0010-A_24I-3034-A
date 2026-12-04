@@ -1,0 +1,108 @@
+==============================================================================
+LIFELINE seven-day campaign  case 35-03  tier S  scenario 4  V=9 E=23 crates=8 windows=13 alarms=39
+targets [5, 7, 8], capacity 48, waves {1: 1, 2: 2, 3: 4, 4: 1}
+==============================================================================
+
+Day 1 - Normal
+  INPUT     destination 5; closed roads: 0 ; minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 9 of 9
+            cheapest (Dijkstra): cost 18 via 0 -> 8 -> 4 -> 5
+            fewest roads (BFS) : cost 102 via 0 -> 3 -> 5
+  CABLE     Kruskal: 8 roads, cable cost 146, links 9 locations (Prim baseline cost 146)
+  LOAD      DP: value 280, weight 45/48, 4 crates [Food 1, Water 1, Rare 2]
+            greedy baseline: value 270 (96.4% of DP)
+  WINDOWS   11 available; most windows: 6 (EF greedy); most value: 447 with 6 windows (DP); value-greedy baseline: 447
+  ALARMS    39 alarms released over ticks 0..39; mean wait 10.6 ticks, max wait 30, priority>=9 mean wait 0.2, max backlog 25
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0001 (Prim 0.0001) | load 0.0000 (greedy 0.0000) | windows 0.0001 (greedy 0.0000) | queue 0.0001 (scan 0.0001)
+  CHECKS    11/11 passed
+
+Day 2 - Storm
+  INPUT     destination 7; closed roads: 1 (3); minutes x1.5; penalties as given; value multipliers {'Tool': 'x2'}; extra alarms [9]
+  ROUTE     reachable locations 9 of 9
+            cheapest (Dijkstra): cost 23 via 0 -> 2 -> 7
+            fewest roads (BFS) : cost 23 via 0 -> 2 -> 7
+  CABLE     Kruskal: 8 roads, cable cost 146, links 9 locations (Prim baseline cost 146)
+  LOAD      DP: value 320, weight 47/48, 5 crates [Food 1, Water 1, Tool 1, Rare 2]
+            greedy baseline: value 320 (100.0% of DP)
+  WINDOWS   10 available; most windows: 5 (EF greedy); most value: 326 with 5 windows (DP); value-greedy baseline: 326
+  ALARMS    40 alarms released over ticks 0..39; mean wait 10.3 ticks, max wait 30, priority>=9 mean wait 0.2, max backlog 25; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0001 (Prim 0.0001) | load 0.0000 (greedy 0.0000) | windows 0.0001 (greedy 0.0000) | queue 0.0001 (scan 0.0001)
+  CHECKS    11/11 passed
+
+Day 3 - Food shortage
+  INPUT     destination 8; closed roads: 2 (0,20); minutes as given; penalties as given; value multipliers {'Food': 'x2'}; extra alarms none
+  ROUTE     reachable locations 9 of 9
+            cheapest (Dijkstra): cost 55 via 0 -> 6 -> 8
+            fewest roads (BFS) : cost 59 via 0 -> 3 -> 8
+  CABLE     Kruskal: 8 roads, cable cost 146, links 9 locations (Prim baseline cost 146)
+  LOAD      DP: value 375, weight 45/48, 4 crates [Food 1, Water 1, Rare 2]
+            greedy baseline: value 365 (97.3% of DP)
+  WINDOWS   10 available; most windows: 6 (EF greedy); most value: 443 with 6 windows (DP); value-greedy baseline: 383
+  ALARMS    39 alarms released over ticks 0..39; mean wait 10.6 ticks, max wait 30, priority>=9 mean wait 0.2, max backlog 25
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0001 (Prim 0.0001) | load 0.0000 (greedy 0.0000) | windows 0.0001 (greedy 0.0000) | queue 0.0001 (scan 0.0001)
+  CHECKS    11/11 passed
+
+Day 4 - Dangerous area
+  INPUT     destination 5; closed roads: 4 (2,4,9,14); minutes as given; penalties doubled if >= 2; value multipliers none; extra alarms none
+  ROUTE     reachable locations 9 of 9
+            cheapest (Dijkstra): cost 43 via 0 -> 8 -> 5
+            fewest roads (BFS) : cost 108 via 0 -> 3 -> 5
+  CABLE     Kruskal: 8 roads, cable cost 146, links 9 locations (Prim baseline cost 146)
+  LOAD      DP: value 280, weight 45/48, 4 crates [Food 1, Water 1, Rare 2]
+            greedy baseline: value 270 (96.4% of DP)
+  WINDOWS   10 available; most windows: 4 (EF greedy); most value: 314 with 4 windows (DP); value-greedy baseline: 314
+  ALARMS    39 alarms released over ticks 0..39; mean wait 10.6 ticks, max wait 30, priority>=9 mean wait 0.2, max backlog 25
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0001 (Prim 0.0001) | load 0.0000 (greedy 0.0000) | windows 0.0001 (greedy 0.0000) | queue 0.0001 (scan 0.0001)
+  CHECKS    11/11 passed
+
+Day 5 - Medical emergency
+  INPUT     destination 7; closed roads: 1 (6); minutes as given; penalties as given; value multipliers {'Medicine': 'x3'}; extra alarms [10]
+  ROUTE     reachable locations 9 of 9
+            cheapest (Dijkstra): cost 16 via 0 -> 2 -> 7
+            fewest roads (BFS) : cost 16 via 0 -> 2 -> 7
+  CABLE     Kruskal: 8 roads, cable cost 146, links 9 locations (Prim baseline cost 146)
+  LOAD      DP: value 332, weight 48/48, 5 crates [Food 1, Medicine 1, Tool 1, Rare 2]
+            greedy baseline: value 301 (90.7% of DP)
+  WINDOWS   11 available; most windows: 5 (EF greedy); most value: 369 with 5 windows (DP); value-greedy baseline: 309
+  ALARMS    40 alarms released over ticks 0..39; mean wait 10.3 ticks, max wait 30, priority>=9 mean wait 0.2, max backlog 25; added alarm(s) released at tick [0]
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0001 (Prim 0.0001) | load 0.0000 (greedy 0.0000) | windows 0.0001 (greedy 0.0000) | queue 0.0001 (scan 0.0001)
+  CHECKS    11/11 passed
+
+Day 6 - Flood
+  INPUT     destination 8; closed roads: 8 (0,2,3,4,6,9,14,20); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 9 of 9
+            cheapest (Dijkstra): cost 59 via 0 -> 3 -> 8
+            fewest roads (BFS) : cost 59 via 0 -> 3 -> 8
+  CABLE     Kruskal: 8 roads, cable cost 146, links 9 locations (Prim baseline cost 146)
+  LOAD      DP: value 280, weight 45/48, 4 crates [Food 1, Water 1, Rare 2]
+            greedy baseline: value 270 (96.4% of DP)
+  WINDOWS   11 available; most windows: 6 (EF greedy); most value: 447 with 6 windows (DP); value-greedy baseline: 447
+  ALARMS    39 alarms released over ticks 0..39; mean wait 10.6 ticks, max wait 30, priority>=9 mean wait 0.2, max backlog 25
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0001 (Prim 0.0001) | load 0.0000 (greedy 0.0000) | windows 0.0001 (greedy 0.0000) | queue 0.0001 (scan 0.0001)
+  CHECKS    11/11 passed
+
+Day 7 - Evacuation
+  INPUT     destination 5; closed roads: 8 (0,2,3,4,6,9,14,20); minutes as given; penalties as given; value multipliers none; extra alarms none
+  ROUTE     reachable locations 9 of 9
+            cheapest (Dijkstra): cost 75 via 0 -> 2 -> 4 -> 5
+            fewest roads (BFS) : cost 102 via 0 -> 3 -> 5
+  CABLE     Kruskal: 8 roads, cable cost 146, links 9 locations (Prim baseline cost 146)
+  LOAD      none (no loading on day 7)
+  WINDOWS   10 available; most windows: 5 (EF greedy); most value: 326 with 5 windows (DP); value-greedy baseline: 326
+  ALARMS    39 alarms released over ticks 0..39; mean wait 10.6 ticks, max wait 30, priority>=9 mean wait 0.2, max backlog 25
+  TIME (s)  route 0.0000 (BF 0.0000) | cable 0.0001 (Prim 0.0001) | load - | windows 0.0001 (greedy 0.0000) | queue 0.0001 (scan 0.0001)
+  CHECKS    9/9 passed
+
+SUMMARY (primary vs baseline)
+  day  trip  route cost (Dij/BFS)   load value (DP/greedy)   window value (DP/greedy)   queue time s (heap/scan)
+    1  yes   18/102                 280/270                  447/447                    0.0001/0.0001
+    2  yes   23/23                  320/320                  326/326                    0.0001/0.0001
+    3  yes   55/59                  375/365                  443/383                    0.0001/0.0001
+    4  yes   43/108                 280/270                  314/314                    0.0001/0.0001
+    5  yes   16/16                  332/301                  369/309                    0.0001/0.0001
+    6  yes   59/59                  280/270                  447/447                    0.0001/0.0001
+    7  yes   75/102                 -                        326/326                    0.0001/0.0001
+
+DIFFICULT SITUATIONS DETECTED
+  - day 1: fewest-roads route costs 102 = 5.67x the cheapest route 18 (shortest looks cheapest trap)
+  - day 4: fewest-roads route costs 108 = 2.51x the cheapest route 43 (shortest looks cheapest trap)

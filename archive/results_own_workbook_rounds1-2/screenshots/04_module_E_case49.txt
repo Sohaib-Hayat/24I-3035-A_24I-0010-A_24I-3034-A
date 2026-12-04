@@ -1,0 +1,9 @@
+Module E on case 35-49 (tier X, scenario 2)
+  pattern 0 (len 2): 71100 occurrences [0, 1, 2, 3, 4, 5, 6, 7, ... (71100 total)] (stored count 71100)
+  pattern 1 (len 4): 9 occurrences [12817, 18005, 27006, 34017, 41472, 47236, 63976, 68187, ... (9 total)] (stored count 9)
+  pattern 2 (len 8): 0 occurrences [] (stored count 0)
+  pattern 3 (len 12): 0 occurrences [] (stored count 0)
+  pattern 4 (len 20): 0 occurrences [] (stored count 0)
+  pattern 5 (len 40): 0 occurrences [] (stored count 0)
+  edit distance 38 (edit_bound 38); script: I17 R51 R87 R104 R105 R127 D149 I181 D201 D235 R245 I248 D251 I281 D283 R286 I315 R322 R324 D337 D342 R359 I397 D403 R417 I443 D447 R454 I468 I490 I560 I579 R601 I657 R706 I719 R737 R738
+  Huffman: 71611 bits vs fixed 6-bit 427524 bits (16.8%), 29 distinct symbols
